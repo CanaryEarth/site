@@ -805,6 +805,7 @@ a{ color:inherit }
 .price-body{ padding:clamp(var(--s-6),4vw,var(--s-7)) }
 .price-figure{ display:flex; align-items:baseline; gap:var(--s-3); flex-wrap:wrap }
 .price-now{ font-family:var(--font-display); font-weight:800; font-size:clamp(2.6rem,6vw,3.4rem); letter-spacing:-.04em; line-height:1 }
+.price-cur{ font-family:var(--font-mono); font-size:1.05rem; font-weight:700; color:var(--muted); letter-spacing:.04em }
 .price-was{ font-family:var(--font-mono); font-size:1.1rem; color:var(--muted); text-decoration:line-through }
 .price-save{
   font-family:var(--font-display); font-weight:700; font-size:.85rem;
