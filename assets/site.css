@@ -491,20 +491,32 @@ a{ color:inherit }
 .rail::-webkit-scrollbar{ height:8px }
 .rail::-webkit-scrollbar-thumb{ background:var(--line); border-radius:99px }
 .card{
-  position:relative; flex:0 0 84%; max-width:530px; scroll-snap-align:start;
+  position:relative; display:flex; flex-direction:column;
+  flex:0 0 84%; max-width:530px; scroll-snap-align:start;
   border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-md);
-  background:var(--ink);
+  background:#121415;
 }
+.card picture{ display:block }
 @media (min-width:640px){ .card{ flex-basis:56% } }
 @media (min-width:1024px){ .card{ flex-basis:40% } }
-/* The sources are mostly 2.16:1, so the crop opens up as the viewport grows:
-   nearly square on a phone, properly landscape on a desktop. */
-.card img{ width:100%; aspect-ratio:1/1; object-fit:cover; object-position:50% 50% }
-@media (min-width:640px){  .card img{ aspect-ratio:4/3 } }
-@media (min-width:1024px){ .card img{ aspect-ratio:16/10 } }
+/* Portrait on a phone, landscape on a desktop: a 3/4 card fills a hand-held
+   screen the way a photograph should, and 4/3 suits the three-across rail.
+   The sources are mostly 2.16:1, so both crops take a slice of the middle;
+   object-position is per-card below where the subject is off centre. */
+.card img{ width:100%; aspect-ratio:3/4; object-fit:cover; object-position:50% 50% }
+@media (min-width:640px){ .card img{ aspect-ratio:4/3 } }
+/* The caption starts over the photograph and runs a little past its bottom
+   edge, so the last line sits on solid dark instead of competing with the
+   picture. The fade is measured from the bottom of the caption: the part
+   below the image stays opaque, then it dissolves into the photograph. */
 .card figcaption{
-  position:absolute; inset:auto 0 0 0; padding:var(--s-6) var(--s-5) var(--s-5);
-  background:linear-gradient(to top, rgb(18 20 21 / .92) 12%, rgb(18 20 21 / .72) 48%, rgb(18 20 21 / 0));
+  position:relative; margin-top:-5.5rem;
+  padding:var(--s-6) var(--s-5) var(--s-5);
+  background:linear-gradient(to top,
+    #121415 0, #121415 2.6rem,
+    rgb(18 20 21 / .93) 4.2rem,
+    rgb(18 20 21 / .6) 6rem,
+    rgb(18 20 21 / 0) 8rem);
   color:var(--cream);
 }
 .card h3{ font-size:1.28rem; color:var(--cream) }
