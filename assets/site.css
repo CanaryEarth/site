@@ -1231,6 +1231,20 @@ html:has(.fb[open]){ overflow:hidden }
 }
 @media (min-width:700px){  .why-card{ flex-basis:46% } }
 @media (min-width:1050px){ .why-card{ flex-basis:31% } }
+/* On a phone the six measurements stack and scroll with the page instead of
+   sitting in a sideways rail. A rail asks for a swipe, and a reader skimming
+   downward never makes it: five of the six cards go unread. Sideways still
+   suits the tablet and desktop widths, where two or three are visible at once
+   and the rail is obviously a rail. */
+@media (max-width:699px){
+  #whyRail{
+    display:grid; gap:var(--s-4);
+    overflow:visible; padding-bottom:0;
+    padding-inline:var(--rail-pad);
+  }
+  #whyRail .why-card{ flex:1 1 auto; max-width:none }
+  #why .carousel-nav{ display:none }
+}
 .why-card .sensor-tag{ margin-bottom:0 }
 .why-card h3{ font-size:1.12rem; line-height:1.25 }
 .why-card p{ color:var(--muted); font-size:.97rem; margin:0 }
