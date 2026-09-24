@@ -166,87 +166,60 @@
           each one is, and why it is worth watching.</p> 
 		  <!-- I cut this last sentence for length, but I kina love it. Maybe I can add it somewhere else: "Put it on a desk, a nightstand or a nursery shelf and it just keeps watch." -->
       </div>
-      <div class="carousel-nav">
-        <button type="button" data-rail-prev="whyRail" aria-controls="whyRail"><span class="visually-hidden">Previous measurement</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <button type="button" data-rail-next="whyRail" aria-controls="whyRail"><span class="visually-hidden">Next measurement</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
     </div>
   </div>
 
   <div class="rail" id="whyRail" data-rail tabindex="0" role="region" aria-label="What Canary measures and why: scrollable cards">
-    <details class="why-card reveal" open>
-      <summary>
-        <span class="why-card-label">
-          <span class="sensor-tag">Carbon dioxide</span>
-          <h3>The stuffiness you cannot smell.</h3>
-        </span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
+    <article class="why-card reveal">
+      <span class="sensor-tag">Carbon dioxide</span>
+      <h3>The stuffiness you cannot smell.</h3>
       <p>You breathe it out, and behind a shut door it has nowhere to go. Outdoor air sits near 420&nbsp;ppm; a closed bedroom or a full meeting room passes 1,000&nbsp;ppm easily, which is roughly where people start reporting stuffiness and poor concentration. There is nothing to smell. Canary shows the climb, and how fast an open door undoes it.</p>
-    </details>
+    </article>
 
-    <details class="why-card reveal" open>
-      <summary>
-        <span class="why-card-label">
-          <span class="sensor-tag">Particulate matter</span>
-          <h3>Smoke and dust too small to see.</h3>
-        </span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
+    <article class="why-card reveal">
+      <span class="sensor-tag">Particulate matter</span>
+      <h3>Smoke and dust too small to see.</h3>
       <p>Particles smaller than 2.5 micrometres reach deep into the lungs: wildfire smoke, pollen, road dust. The World Health Organization&rsquo;s guideline is 15&nbsp;&micro;g/m&sup3;, and frying a steak can take a kitchen past it. What matters is the recovery: a spike that clears in twenty minutes means your extractor works; three hours means it does not.</p>
-    </details>
+    </article>
 
-    <details class="why-card reveal" open>
-      <summary>
-        <span class="why-card-label">
-          <span class="sensor-tag">Relative humidity</span>
-          <h3>Too dry, too damp, and the narrow band between.</h3>
-        </span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
+    <article class="why-card reveal">
+      <span class="sensor-tag">Relative humidity</span>
+      <h3>Too dry, too damp, and the narrow band between.</h3>
       <p>Below about 30% and skin, sinuses and wooden instruments all start to complain. Above 60% and you are inviting mould and dust mites. Canary shows which way your rooms drift over a day, and how far.</p>
-    </details>
+    </article>
 
-    <details class="why-card reveal" open>
-      <summary>
-        <span class="why-card-label">
-          <span class="sensor-tag">Temperature</span>
-          <h3>Your thermostat is measuring the hallway.</h3>
-        </span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
+    <article class="why-card reveal">
+      <span class="sensor-tag">Temperature</span>
+      <h3>Your thermostat is measuring the hallway.</h3>
       <p>One number for a whole home hides a lot: a nursery on an outside wall, a top&#8209;floor bedroom in August. Sleep researchers tend to point at 16 to 19&nbsp;&deg;C (61 to 66&nbsp;&deg;F) for a bedroom, cooler than most people keep them. Canary reads the room it is actually in, and keeps the overnight curve.</p>
-    </details>
+    </article>
 
-    <details class="why-card reveal" open>
-      <summary>
-        <span class="why-card-label">
-          <span class="sensor-tag">Ambient pressure</span>
-          <h3>Weather you feel before you see it.</h3>
-        </span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
+    <article class="why-card reveal">
+      <span class="sensor-tag">Ambient pressure</span>
+      <h3>Weather you feel before you see it.</h3>
       <p>Barometric pressure falls ahead of a weather front, often a day before the rain arrives. Plenty of people with migraines or aching joints say they can tell; what they have never been able to do is check. Canary keeps the curve, so a suspicion becomes something you can point at.</p>
-    </details>
+    </article>
 
-    <details class="why-card reveal" open>
-      <summary>
-        <span class="why-card-label">
-          <span class="sensor-tag">Ultraviolet</span>
-          <h3>Sunburn has little to do with brightness.</h3>
-        </span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
+    <article class="why-card reveal">
+      <span class="sensor-tag">Ultraviolet</span>
+      <h3>Sunburn has little to do with brightness.</h3>
       <p>UV&#8209;B is the narrow band, 240 to 320&nbsp;nm, that burns skin and drives vitamin&nbsp;D. It has little to do with how bright a day looks: a cool overcast afternoon can carry most of the ultraviolet of a clear one, and a sunny window blocks nearly all of it. Canary reads that band itself.</p>
-    </details>
+    </article>
   </div>
 
+  <!-- The arrows sit under the cards: beside the heading they read as
+       decoration, and a thumb reaching for them covered the first card. -->
   <div class="wrap">
+    <div class="carousel-nav carousel-nav--under reveal">
+      <button type="button" data-rail-prev="whyRail" aria-controls="whyRail"><span class="visually-hidden">Previous measurement</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+      <button type="button" data-rail-next="whyRail" aria-controls="whyRail"><span class="visually-hidden">Next measurement</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </div>
   </div>
+
 </section>
 
 <!-- =========================== PRODUCT ============================ -->

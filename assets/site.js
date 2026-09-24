@@ -120,28 +120,6 @@
     });
   });
 
-  /* ---------- "six things you cannot see" cards ----------
-     The six are <details open> in the markup, so the text is there for a
-     reader without JavaScript and for anything that prints or indexes the
-     page. On a phone they stack rather than sitting in a rail nobody swipes,
-     and stacked in full they ran four screens, so below 700px they close:
-     six statements in about a screen, each a tap from its paragraph. Anything
-     wider keeps the rail, where they stay open. */
-  var whyRail = document.getElementById("whyRail");
-  if(whyRail){
-    var whyCards = [].slice.call(whyRail.querySelectorAll("details.why-card"));
-    var narrow = window.matchMedia("(max-width: 699px)");
-    var fitWhy = function(){
-      whyCards.forEach(function(card, i){
-        /* the first stays open, so the pattern explains itself */
-        card.open = !narrow.matches || i === 0;
-      });
-    };
-    if(narrow.addEventListener){ narrow.addEventListener("change", fitWhy); }
-    else if(narrow.addListener){ narrow.addListener(fitWhy); }
-    fitWhy();
-  }
-
   /* ---------- business floor plan ----------
      The dashboard's floor plan view, rebuilt for business.html. Six Canaries
      sit where they sit in the demo, and a slider moves through the working
