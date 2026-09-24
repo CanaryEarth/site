@@ -494,7 +494,7 @@ a{ color:inherit }
   position:relative; display:flex; flex-direction:column;
   flex:0 0 84%; max-width:530px; scroll-snap-align:start;
   border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-md);
-  background:#121415;
+  background:#000;
 }
 .card picture{ display:block }
 @media (min-width:640px){ .card{ flex-basis:56% } }
@@ -513,12 +513,14 @@ a{ color:inherit }
   position:relative; margin-top:-5.5rem;
   padding:var(--s-6) var(--s-5) var(--s-5);
   background:linear-gradient(to top,
-    #121415 0, #121415 2.6rem,
-    rgb(18 20 21 / .93) 4.2rem,
-    rgb(18 20 21 / .6) 6rem,
-    rgb(18 20 21 / 0) 8rem);
+    #000 0, #000 3.7rem,
+    rgb(0 0 0 / .6) 5rem,
+    rgb(0 0 0 / 0) 6rem);
   color:var(--cream);
 }
+/* Wider screens put the sentence on one line, so the caption needs less
+   of the photograph behind it. */
+@media (min-width:640px){ .card figcaption{ margin-top:-4rem } }
 .card h3{ font-size:1.28rem; color:var(--cream) }
 .card p{ color:#D6DAD7; font-size:.94rem; margin-top:.3rem; line-height:1.45 }
 
