@@ -1231,18 +1231,37 @@ html:has(.fb[open]){ overflow:hidden }
 }
 @media (min-width:700px){  .why-card{ flex-basis:46% } }
 @media (min-width:1050px){ .why-card{ flex-basis:31% } }
+/* Each card is a <details>, open in the markup so a reader without
+   JavaScript loses nothing. site.js closes them below 700px only. */
+.why-card > summary{ list-style:none; display:block }
+.why-card > summary::-webkit-details-marker{ display:none }
+.why-card .why-card-label{ display:flex; flex-direction:column; gap:var(--s-3); min-width:0 }
+.why-card > summary .chev{ display:none }
+
 /* On a phone the six measurements stack and scroll with the page instead of
    sitting in a sideways rail. A rail asks for a swipe, and a reader skimming
-   downward never makes it: five of the six cards go unread. Sideways still
-   suits the tablet and desktop widths, where two or three are visible at once
-   and the rail is obviously a rail. */
+   downward never makes it: five of the six cards go unread. Stacked in full
+   they ran four screens tall, so here each one collapses to its name and its
+   line, the six fit a screen, and a tap opens the paragraph. Tablet and
+   desktop keep the rail, where two or three cards are visible at once. */
 @media (max-width:699px){
   #whyRail{
-    display:grid; gap:var(--s-4);
+    display:grid; gap:var(--s-3);
     overflow:visible; padding-bottom:0;
     padding-inline:var(--rail-pad);
   }
-  #whyRail .why-card{ flex:1 1 auto; max-width:none }
+  #whyRail .why-card{ flex:1 1 auto; max-width:none; padding:var(--s-4) var(--s-5) }
+  #whyRail .why-card > summary{
+    display:flex; align-items:center; justify-content:space-between; gap:var(--s-4);
+    cursor:pointer; min-height:56px;
+  }
+  #whyRail .why-card > summary .chev{
+    display:block; width:20px; height:20px; flex:none; color:var(--muted);
+    transition:transform var(--dur) var(--ease);
+  }
+  #whyRail .why-card[open] > summary .chev{ transform:rotate(180deg) }
+  #whyRail .why-card .why-card-label{ gap:var(--s-1) }
+  #whyRail .why-card[open] > p{ margin-top:var(--s-3) }
   #why .carousel-nav{ display:none }
 }
 .why-card .sensor-tag{ margin-bottom:0 }
