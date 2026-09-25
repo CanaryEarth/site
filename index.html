@@ -336,6 +336,13 @@
                  sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-clock-420.jpg 420w, assets/img/scr-clock-620.jpg 620w, assets/img/scr-clock-900.jpg 900w"
                  alt="Canary showing 6:00 PM and the date, Sunday August 23rd 2026.">
           </picture>
+          <picture>
+            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-web-420.webp 420w, assets/img/scr-web-620.webp 620w, assets/img/scr-web-900.webp 900w">
+            <img class="device-screen" data-slide="8" src="assets/img/scr-web-620.jpg"
+                 width="800" height="480" loading="lazy" decoding="async"
+                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-web-420.jpg 420w, assets/img/scr-web-620.jpg 620w, assets/img/scr-web-900.jpg 900w"
+                 alt="Canary showing minus 6 degrees outside in Willowdale, tonight&rsquo;s moon phase, sunset at 4:41 PM and tomorrow&rsquo;s high and low, all pulled off the web.">
+          </picture>
           <span class="device-well" aria-hidden="true"></span>
         </div>
         <picture>
@@ -365,6 +372,8 @@
              loading="lazy" decoding="async" alt="Canary displaying a dithered black and white photograph of a bird beside a robot.">
         <img src="assets/img/scr-clock-620.jpg" width="800" height="480"
              loading="lazy" decoding="async" alt="Canary showing 6:00 PM and the date, Sunday August 23rd 2026.">
+        <img src="assets/img/scr-web-620.jpg" width="800" height="480"
+             loading="lazy" decoding="async" alt="Canary showing minus 6 degrees outside in Willowdale, tonight&rsquo;s moon phase, sunset at 4:41 PM and tomorrow&rsquo;s high and low, all pulled off the web.">
       </div>
 
       <div class="rd-caps">
@@ -408,6 +417,11 @@
           <h3>And the rest of the time, it is a clock.</h3>
           <p>Nothing to unlock, nothing to swipe away. When you are not asking it anything, Canary is a quiet desk clock that happens to be logging every reading in the background.</p>
         </div>
+        <div class="rd-cap" data-cap="8">
+          <span class="sensor-tag">From the web</span>
+          <h3>Or anything you point it at.</h3>
+          <p>Lay out a screen in your browser, then tie any part of it to a page you like: give it the address and the piece you want. Canary fetches that piece on the schedule you choose, every few seconds or once a day at seven, and redraws itself. The temperature outside beside the one inside, tomorrow&rsquo;s pollen count, the next departure from your stop, a price you are watching.</p>
+        </div>
       </div>
 
       <p class="visually-hidden" data-status role="status" aria-live="polite"></p>
@@ -442,6 +456,9 @@
           </button>
           <button type="button" data-dot="7" aria-current="false">
             <span class="visually-hidden">Show clock</span>
+          </button>
+          <button type="button" data-dot="8" aria-current="false">
+            <span class="visually-hidden">Show a screen fetched from the web</span>
           </button>
         </div>
         <span class="rd-count" data-count aria-hidden="true"></span>
@@ -572,65 +589,6 @@
       <button type="button" data-rail-next="rail" aria-controls="rail"><span class="visually-hidden">Next</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
-    </div>
-  </div>
-</section>
-
-<!-- ========================== THE SCREEN ========================== -->
-<section class="section band" id="screen" aria-labelledby="screen-h">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2 id="screen-h">The screen is yours.</h2>
-      <p class="lede">Seven sensors keep the display busy most of the time. When you want it to show something else, it will show almost anything you can point it at.</p>
-    </div>
-
-    <div class="split">
-      <div class="reveal">
-        <div class="device-stage">
-          <div class="device">
-            <div class="device-window">
-              <picture>
-                <source type="image/webp" sizes="(min-width:900px) 44vw, 88vw"
-                        srcset="assets/img/scr-web-420.webp 420w, assets/img/scr-web-620.webp 620w, assets/img/scr-web-900.webp 900w">
-                <img class="device-screen" data-active src="assets/img/scr-web-620.jpg"
-                     width="800" height="480" loading="lazy" decoding="async"
-                     sizes="(min-width:900px) 44vw, 88vw"
-                     srcset="assets/img/scr-web-420.jpg 420w, assets/img/scr-web-620.jpg 620w, assets/img/scr-web-900.jpg 900w"
-                     alt="A Canary showing minus 6 degrees outside in Willowdale, tonight&rsquo;s moon phase, sunset at 4:41 PM and tomorrow&rsquo;s high and low, all pulled off the web.">
-              </picture>
-              <span class="device-well" aria-hidden="true"></span>
-            </div>
-            <picture>
-              <source type="image/webp" sizes="(min-width:900px) 44vw, 88vw"
-                      srcset="assets/img/device-frame-520.webp 520w, assets/img/device-frame-760.webp 760w, assets/img/device-frame-1100.webp 1100w">
-              <img class="device-frame" src="assets/img/device-frame-760.png" width="948" height="578"
-                   loading="lazy" decoding="async" sizes="(min-width:900px) 44vw, 88vw"
-                   srcset="assets/img/device-frame-520.png 520w, assets/img/device-frame-760.png 760w, assets/img/device-frame-1100.png 1100w"
-                   alt="" aria-hidden="true">
-            </picture>
-          </div>
-        </div>
-      </div>
-
-      <div class="split-body reveal d1">
-        <h3>Give it a page, and it draws what it finds.</h3>
-        <p class="lede">Lay the screen out in a browser, then tie any part of it to a live source: the address of a page and the piece of it you want. Canary fetches that piece on the schedule you set and redraws itself.</p>
-        <ul class="point-list">
-          <li>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/></svg>
-            <div><b>Anything a page will tell you</b><p>The temperature outside beside the one inside, tomorrow&rsquo;s pollen count, tonight&rsquo;s moon phase, the next departure from your stop, a currency, a share price, the surf report.</p></div>
-          </li>
-          <li>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.25l3.5 2"/></svg>
-            <div><b>On your schedule</b><p>Every few seconds, once at a time you choose, or every weekday at seven. Between refreshes the e&#8209;paper holds the last image and draws nothing to keep it there.</p></div>
-          </li>
-          <li>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l4.5-4.5 3.5 3.5 3-2.5L20 17"/></svg>
-            <div><b>Or a picture instead</b><p>Upload a photograph and it takes over the screen. Send one to a Canary in another city and it turns up on a shelf in someone else&rsquo;s kitchen.</p></div>
-          </li>
-        </ul>
-        <p class="lede">It all happens in a browser, it costs nothing, and none of it is required. Canary measures your air whether you ever open it or not.</p>
-      </div>
     </div>
   </div>
 </section>
