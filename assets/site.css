@@ -522,12 +522,12 @@ a{ color:inherit }
    of the photograph behind it. */
 @media (min-width:640px){ .card figcaption{ margin-top:-4rem } }
 
-/* Motion cards: the clips keep their own shape rather than being cropped to
-   the card, so one file serves any container. They sit centred in the card's
-   black, letterboxed the way a film still is, and the caption lands below
-   them rather than over them. */
-.card--clip picture{ flex:1 1 auto; display:flex; min-height:0 }
-.card--clip img{ aspect-ratio:auto; height:100%; object-fit:contain }
+/* The fetched price is wider than a phone card can hold, so that crop starts
+   further right and gives up the dollar sign rather than the last digit. A
+   wide card has room for the clock beside it, which is half the point. */
+.card--price img{ object-position:80% 50% }
+@media (min-width:640px){ .card--price img{ object-position:62% 50% } }
+
 .card h3{ font-size:1.28rem; color:var(--cream) }
 .card p{ color:#D6DAD7; font-size:.94rem; margin-top:.3rem; line-height:1.45 }
 
