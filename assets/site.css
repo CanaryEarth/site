@@ -525,8 +525,15 @@ a{ color:inherit }
 /* The fetched price is wider than a phone card can hold, so that crop starts
    further right and gives up the dollar sign rather than the last digit. A
    wide card has room for the clock beside it, which is half the point. */
-.card--price img{ object-position:80% 50% }
+.card--price img{ object-position:60% 50% }
 @media (min-width:640px){ .card--price img{ object-position:62% 50% } }
+/* The two clips are wider than a phone card, so on a phone they are padded
+   down to their own shape rather than cropped to the bone. The bars above
+   and below are the card's black, and the crop keeps the whole device. */
+@media (max-width:639.98px){
+  .card--price img{ padding:80px 0 }
+  .card--dance img{ padding:70px 0 }
+}
 
 .card h3{ font-size:1.28rem; color:var(--cream) }
 .card p{ color:#D6DAD7; font-size:.94rem; margin-top:.3rem; line-height:1.45 }
