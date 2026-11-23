@@ -23,9 +23,8 @@
   ===================================================================
 -->
 
-<link rel="preload" as="image" fetchpriority="high"
-      imagesrcset="assets/img/hero-1000.webp 1000w, assets/img/hero-1600.webp 1600w, assets/img/hero-2400.webp 2400w"
-      imagesizes="100vw">
+<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-wide.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-tall.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 
@@ -96,22 +95,31 @@
 
 <main id="main">
 
-<!-- ============================= HERO ============================= -->
-<section class="hero hero--home wrap" id="top">
-  <h1>Know what you are<br><span class="stroke-gold">actually breathing.</span></h1>
-  <p class="lede">Canary is a pocketable environmental monitor with an e&#8209;paper display. Seven sensors, a full day of history on screen, and nothing to subscribe to.</p>
-
-
-  <div class="hero-media">
-    <picture>
-      <source type="image/webp" sizes="100vw"
-              srcset="assets/img/hero-1000.webp 1000w, assets/img/hero-1600.webp 1600w, assets/img/hero-2400.webp 2400w">
-      <img src="assets/img/hero-1600.jpg" width="4000" height="1848" fetchpriority="high" decoding="async"
-           sizes="100vw"
-           srcset="assets/img/hero-1000.jpg 1000w, assets/img/hero-1600.jpg 1600w, assets/img/hero-2400.jpg 2400w"
-           alt="Three Canary monitors on a wooden desk, each showing a different e-paper readout: particulate matter, carbon dioxide and ambient pressure, plotted over the last day.">
-    </picture>
+<!-- ============================= HERO =============================
+     The sunbeam (storyboard concept 2, 21 November): the Blender render of
+     a Canary standing in late sun in a dark room (round 6, 4096 samples),
+     with the dust in the shafts drawn live over it by assets/dust.js,
+     through the render's own camera (assets/img/hero/scene.json). The
+     words sit on the dark side; the header floats over the picture. The
+     photo of three Canaries this replaced is assets/img/hero-*.webp. -->
+<section class="hero hero--sun" id="top" data-dust="assets/img/hero/">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/hero/sunbeam-tall.webp" width="900" height="1600">
+    <img class="hero-pic" data-dust-img src="assets/img/hero/sunbeam-wide.webp" width="1600" height="900" fetchpriority="high"
+         alt="A black Canary on a walnut table in a dark room, crossed by late sunbeams. Its screen reads 7.34 PM2.5, particulate matter, with the last day drawn underneath.">
+  </picture>
+  <canvas class="hero-dust" data-dust-canvas aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1>Know what you are<br><span class="hl">actually breathing.</span></h1>
+    <p class="lede">Canary is a pocketable environmental monitor with an e&#8209;paper display. Seven sensors, a full day of history on screen, and nothing to subscribe to.</p>
   </div>
+  <button class="hero-pause" type="button" data-dust-pause aria-pressed="false" hidden>
+    <span class="visually-hidden" data-dust-pause-label>Pause the dust</span>
+    <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.5.5 0 0 0 .77.42l10-6.5a.5.5 0 0 0 0-.84l-10-6.5A.5.5 0 0 0 8 5.5z"/></svg>
+  </button>
+  <span class="hero-tag">Render</span>
+  <span class="hero-end" aria-hidden="true"></span>
 </section>
 
 <!-- ============================ SPECS ============================= -->
@@ -1291,5 +1299,6 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/dust.js" defer></script>
 </body>
 </html>

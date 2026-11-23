@@ -314,6 +314,104 @@ a{ color:inherit }
   .hero--home .hero-media{ margin-top:var(--s-5) }
 }
 
+/* --- hero: the sunbeam ------------------------------------------
+   Storyboard concept 2 on the home page. The render fills the first
+   screen and slides up under the header, which floats over it (below).
+   The picture is cropped from the side the words are on, so the Canary
+   keeps clear of them at any shape of window; assets/dust.js reads the
+   same object-position, so its dust stays in the shafts. The announcement
+   bar is 44px, the header 69px (57px below 1024). */
+.hero--sun{
+  --head-h:69px;
+  position:relative; isolation:isolate; overflow:hidden;
+  margin-top:calc(-1 * var(--head-h)); padding:0;
+  min-height:max(calc(100svh - 44px), 48vw);
+  display:flex; align-items:center; text-align:left;
+  background:#0B0B0C; color:var(--cream);
+}
+@media (max-width:1023px){ .hero--sun{ --head-h:57px } }
+.hero-pic,.hero-dust{ position:absolute; inset:0; width:100%; height:100%; max-width:none }
+.hero-pic{ object-fit:cover; object-position:30% 60%; z-index:-2; user-select:none; -webkit-user-drag:none }
+/* a little more dark behind the words; the dust is drawn over it */
+.hero--sun::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(90deg, rgb(8 9 10 / .55), rgb(8 9 10 / .15) 45%, rgb(8 9 10 / 0) 65%);
+}
+/* the dust, fainter where the words are so it does not crowd them */
+.hero-dust{
+  z-index:-1; mix-blend-mode:screen; pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 22%, #000 48%);
+          mask-image:linear-gradient(90deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 22%, #000 48%);
+}
+/* The words line up with the page's column (the header's links) until
+   the screen is so wide the column would walk into the Canary, which is
+   always about 40% across the picture; from there they keep 10% from the
+   edge. They sit above the middle, clear of the Canary's top. */
+.hero-copy{
+  position:relative; width:100%;
+  padding-inline:min(max(1.25rem, (100% - var(--wrap)) / 2), 10vw) 1.25rem;
+  padding-block:calc(var(--head-h) + var(--s-6)) clamp(var(--s-8), 16vh, 11rem);
+}
+.hero--sun h1{ margin-bottom:var(--s-5); color:var(--cream) }
+/* the storyboard's size on a wide screen; on a phone the site's shared
+   two-line headline size (above) stands */
+@media (min-width:641px){ .hero--sun h1{ font-size:clamp(2.5rem, 4.6vw, 4.2rem) } }
+.hero--sun .hl{ color:var(--gold) }
+.hero--sun .lede{ margin:0; max-width:min(27rem, 32vw); color:rgb(239 242 236 / .84) }
+.hero--sun :focus-visible{ outline-color:var(--gold) }
+/* The dust moves, so it can be stopped; it is still anyway under reduced
+   motion. Bottom left, with the Render label: the testing panel takes the
+   bottom right on test.canary.earth and on this machine. */
+.hero-pause{
+  position:absolute; left:1.25rem; bottom:.85rem; z-index:1;
+  width:2.25rem; height:2.25rem; padding:0; border-radius:50%; cursor:pointer;
+  display:grid; place-items:center;
+  background:rgb(8 9 10 / .3); color:var(--cream); border:1.5px solid rgb(239 242 236 / .4);
+}
+.hero-pause:hover{ border-color:var(--cream) }
+.hero-pause .i-play,
+.hero-pause[aria-pressed=true] .i-pause{ display:none }
+.hero-pause[aria-pressed=true] .i-play{ display:block }
+@media (prefers-reduced-motion:reduce){ .hero-pause{ display:none } }
+.hero-tag{
+  position:absolute; left:4.25rem; bottom:1.55rem; z-index:1;
+  font:500 .68rem/1 var(--font-mono); letter-spacing:.12em; text-transform:uppercase;
+  color:rgb(239 242 236 / .5);
+}
+/* where the header stops floating over the hero (site.js) */
+.hero-end{ position:absolute; left:0; bottom:var(--head-h); width:1px; height:1px; pointer-events:none }
+/* Tall windows get the tall render: the words at the top, in the dark,
+   the Canary at the foot of the picture. */
+@media (max-aspect-ratio:1/1){
+  .hero--sun{ align-items:flex-start }
+  .hero-pic{ object-position:50% 90% }
+  .hero--sun::before{ background:linear-gradient(180deg, rgb(8 9 10 / .6), rgb(8 9 10 / .2) 45%, rgb(8 9 10 / 0) 62%) }
+  .hero-dust{
+    -webkit-mask-image:linear-gradient(180deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 20%, #000 50%);
+            mask-image:linear-gradient(180deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 20%, #000 50%);
+  }
+  .hero-copy{ padding-inline:1.25rem; padding-block:calc(var(--head-h) + var(--s-5)) var(--s-6) }
+  .hero--sun .lede{ max-width:34rem }
+}
+@media (max-width:640px){ .hero--sun h1{ margin-bottom:var(--s-4) } }
+
+/* Over the sunbeam the header drops its frosted ground: the room shows
+   through and its words turn light. The Join button goes solid gold, as
+   its usual pale tint would read as a dark smudge on the dark picture.
+   It takes its ground back once the hero has scrolled out from under it. */
+.header{ transition:background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease) }
+.header.is-over{
+  background:transparent; border-bottom-color:transparent; color:var(--cream);
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+.header.is-over .nav-link,
+.header.is-over .icon-btn{ color:var(--cream) }
+.header.is-over .icon-btn:hover{ background:rgb(239 242 236 / .1) }
+.header.is-over .brand path{ stroke:var(--cream) }
+.header.is-over .nav-cta{ --btn-bg:var(--gold); --btn-bd:transparent }
+.header.is-over :focus-visible{ outline-color:var(--gold) }
+@media (prefers-reduced-motion:reduce){ .header{ transition:none } }
+
 /* --- inline email form ------------------------------------------ */
 .hero-form{ max-width:34rem; margin-inline:auto }
 /* The landing hero runs headline, photo, sensor strip, then the form. The

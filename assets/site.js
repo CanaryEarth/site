@@ -6,6 +6,21 @@
   var yearEl = document.getElementById("year");
   if(yearEl){ yearEl.textContent = new Date().getFullYear(); }
 
+  /* ---------- header over the sunbeam ----------
+     On the home page the header floats over the hero's picture (its dust
+     is assets/dust.js): no frosted ground and light words while the hero
+     is under it, its ground back once the hero has gone. .hero-end marks
+     the hero's bottom less the header's height; while it is on screen, or
+     still below it, the header is over the picture. */
+  var header = document.querySelector(".header"), heroEnd = document.querySelector(".hero-end");
+  if(header && heroEnd && "IntersectionObserver" in window){
+    header.classList.add("is-over");
+    new IntersectionObserver(function(en){
+      var e = en[0];
+      header.classList.toggle("is-over", e.isIntersecting || e.boundingClientRect.top > 0);
+    }).observe(heroEnd);
+  }
+
   /* ---------- mobile menu ---------- */
   var menu = document.getElementById("mobileMenu");
   var openBtn = document.getElementById("menuOpen");
@@ -1031,6 +1046,15 @@
       repaintModel();
       syncChrome();
     });
+
+    /* Lab pages: work in progress that is not part of the site yet, kept
+       one click away for whoever is testing. lab/dust/ is the live dust
+       over the sunbeam hero render, with its own tuning panel. */
+    var labLink = document.createElement("a");
+    labLink.className = "test-link";
+    labLink.href = "lab/dust/";
+    labLink.textContent = "Dust test";
+    panel.appendChild(labLink);
 
     document.body.appendChild(panel);
 

@@ -125,6 +125,14 @@
   max-width:11rem;
 }
 .test-tools select:focus-visible{ outline:2px solid var(--ink); outline-offset:1px }
+.test-tools .test-link{
+  display:flex; align-items:center; min-height:32px; padding:.3rem .4rem;
+  font-family:var(--font-mono); font-size:.72rem; color:var(--ink);
+  text-decoration:none; border-radius:var(--radius-control);
+}
+.test-tools .test-link::after{ content:"\2192"; margin-left:auto; padding-left:.6rem }
+.test-tools .test-link:hover{ text-decoration:underline }
+.test-tools .test-link:focus-visible{ outline:2px solid var(--ink); outline-offset:1px }
 
 /* ==================================================================
    Contrast, every palette. "live" is botanical, read from site.css.

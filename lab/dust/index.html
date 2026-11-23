@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dust test</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  :root {
+    --paper: #ECEAE3;
+    --ink: #14171A;
+    --ink-2: #4A4F52;
+    --line: #C9C6BC;
+    --canary: #FFD21E;
+    --night: #0B0C0D;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--night); color: var(--paper); }
+  body { font: 500 15px/1.4 "Plus Jakarta Sans", system-ui, sans-serif; overflow: hidden; }
+
+  /* the hero: the render, and the dust drawn over it */
+  .hero { position: fixed; inset: 0; overflow: hidden; touch-action: pan-y; }
+  .hero img, .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero img { object-fit: cover; object-position: 50% 50%; user-select: none; -webkit-user-drag: none; }
+  .hero canvas { mix-blend-mode: screen; pointer-events: none; }
+  .hero[data-fit="contain"] img { object-fit: contain; }
+  .tag {
+    position: absolute; right: 16px; bottom: 14px; z-index: 2;
+    font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase;
+    color: rgba(236, 234, 227, .55);
+  }
+
+  /* the test controls */
+  .panel {
+    position: fixed; left: 16px; bottom: 16px; z-index: 3; width: min(300px, calc(100vw - 32px));
+    background: rgba(236, 234, 227, .95); color: var(--ink); border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  .panel summary {
+    list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: baseline; gap: 10px;
+    font: 600 18px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: .02em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .panel summary::-webkit-details-marker { display: none; }
+  .panel summary .read {
+    margin-left: auto; overflow: hidden; text-overflow: ellipsis;
+    font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: 0; text-transform: none; color: var(--ink-2);
+  }
+  .panel summary:focus-visible, .panel button:focus-visible, .panel input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 64px 1fr 44px; align-items: center; gap: 10px; margin-top: 12px; }
+  .row label { font-weight: 600; font-size: 14px; }
+  .row output { font: 500 12px/1 "JetBrains Mono", monospace; text-align: right; color: var(--ink-2); }
+  input[type=range] { width: 100%; accent-color: var(--ink); }
+  .seg { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .seg button, .toggles button {
+    font: 600 13px/1 "Plus Jakarta Sans", sans-serif; color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 11px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"], .toggles button[aria-pressed="true"] { background: var(--canary); border-color: var(--canary); }
+  .toggles { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .note { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); }
+  .note b { color: var(--ink); font-weight: 600; }
+  .note.foot { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .note.foot a, .plain { color: var(--ink); font: 600 13px/1.4 "Plus Jakarta Sans", sans-serif; }
+  .plain { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+  .plain:focus-visible, .note.foot a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (max-width: 520px) { .panel:not([open]) { width: auto; } }
+</style>
+</head>
+<body>
+<main class="hero" id="hero" data-fit="cover" data-dust="" data-dust-lab>
+  <img id="scene" alt="A black Canary on a walnut table, in a dark room crossed by late sunbeams" src="scene-4096-wide.webp" data-dust-img>
+  <canvas id="dust" aria-hidden="true" data-dust-canvas></canvas>
+  <span class="tag">Render</span>
+</main>
+
+<details class="panel" id="panel" open>
+  <summary>Dust test <span class="read" id="read" aria-live="off">…</span></summary>
+  <div class="body">
+    <div class="row">
+      <label for="density">Dust</label>
+      <input id="density" type="range" min="0.25" max="3" step="0.05" value="1.45">
+      <output for="density" id="density-out">1.45×</output>
+    </div>
+    <div class="row">
+      <label for="stir">Stir</label>
+      <input id="stir" type="range" min="0" max="3" step="0.05" value="1.85">
+      <output for="stir" id="stir-out">1.85×</output>
+    </div>
+    <div class="row">
+      <label for="glow">Glow</label>
+      <input id="glow" type="range" min="0.25" max="3" step="0.05" value="1.3">
+      <output for="glow" id="glow-out">1.30×</output>
+    </div>
+    <div class="seg" role="group" aria-label="Samples">
+      <button type="button" data-render="1024" aria-pressed="false">1024 samples</button>
+      <button type="button" data-render="4096" aria-pressed="true">4096 samples</button>
+    </div>
+    <div class="seg" role="group" aria-label="Frame">
+      <button type="button" data-frame="auto" aria-pressed="true">Auto frame</button>
+      <button type="button" data-frame="wide" aria-pressed="false">Desktop</button>
+      <button type="button" data-frame="tall" aria-pressed="false">Phone</button>
+    </div>
+    <div class="toggles">
+      <button type="button" id="ref" aria-pressed="false">Render's dust</button>
+      <button type="button" id="unlit" aria-pressed="false">Unlit motes</button>
+      <button type="button" id="geo" aria-pressed="false">Geometry</button>
+      <button type="button" id="pause" aria-pressed="false">Pause</button>
+    </div>
+    <p class="note" id="note">Sweep the cursor through a beam. Slow movement leaves the dust alone; a quick pass stirs it.</p>
+    <p class="note">Round 6 at two sample counts. Press <b>R</b> to switch between them without moving the cursor.</p>
+    <p class="note foot"><button type="button" id="reset" class="plain">Reset to 1.45 / 1.85 / 1.30</button>
+      <a href="../../" id="back">Back to the site</a></p>
+  </div>
+</details>
+
+<script src="../../assets/dust.js"></script>
+</body>
+</html>
