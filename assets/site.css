@@ -360,7 +360,8 @@ a{ color:inherit }
 /* the storyboard's size on a wide screen; on a phone the site's shared
    two-line headline size (above) stands */
 @media (min-width:641px){ .hero--sun h1{ font-size:clamp(2.5rem, 4.6vw, 4.2rem) } }
-.hero--sun .hl{ color:var(--gold) }
+/* his yellow for the headline (2026-11-23), brighter than the site's gold */
+.hero--sun .hl{ color:#FFEF00 }
 .hero--sun .lede{ margin:0; max-width:min(27rem, 32vw); color:rgb(239 242 236 / .84) }
 .hero--sun :focus-visible{ outline-color:var(--gold) }
 /* where the header stops floating over the hero (site.js) */
