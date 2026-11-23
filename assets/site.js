@@ -13,6 +13,18 @@
      the hero's bottom less the header's height; while it is on screen, or
      still below it, the header is over the picture. */
   var header = document.querySelector(".header"), heroEnd = document.querySelector(".hero-end");
+  /* The hero fills the screen below the announcement bar, which wraps to
+     two lines on a phone: its real height goes into --announce-h, so the
+     bottom of the picture, with the reflections, lands on the screen's. */
+  var announce = document.querySelector(".announce");
+  if(heroEnd && announce){
+    var barHeight = function(){
+      document.documentElement.style.setProperty("--announce-h", announce.offsetHeight + "px");
+    };
+    barHeight();
+    if("ResizeObserver" in window){ new ResizeObserver(barHeight).observe(announce); }
+    else { window.addEventListener("resize", barHeight); }
+  }
   if(header && heroEnd && "IntersectionObserver" in window){
     header.classList.add("is-over");
     new IntersectionObserver(function(en){

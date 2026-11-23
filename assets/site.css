@@ -319,19 +319,23 @@ a{ color:inherit }
    screen and slides up under the header, which floats over it (below).
    The picture is cropped from the side the words are on, so the Canary
    keeps clear of them at any shape of window; assets/dust.js reads the
-   same object-position, so its dust stays in the shafts. The announcement
-   bar is 44px, the header 69px (57px below 1024). */
+   same object-position, so its dust stays in the shafts. The wide render
+   is 2.4:1, wider than any usual window, so only its dark sides are ever
+   cropped and the reflections under the Canary stay. The hero fills the
+   screen below the announcement bar (its height, which wraps on a phone,
+   is measured by site.js into --announce-h); the header is 69px (57px
+   below 1024) and floats over it. */
 .hero--sun{
   --head-h:69px;
   position:relative; isolation:isolate; overflow:hidden;
   margin-top:calc(-1 * var(--head-h)); padding:0;
-  min-height:max(calc(100svh - 44px), 48vw);
+  min-height:max(calc(100svh - var(--announce-h, 44px)), 41.7vw);
   display:flex; align-items:center; text-align:left;
   background:#0B0B0C; color:var(--cream);
 }
 @media (max-width:1023px){ .hero--sun{ --head-h:57px } }
 .hero-pic,.hero-dust{ position:absolute; inset:0; width:100%; height:100%; max-width:none }
-.hero-pic{ object-fit:cover; object-position:30% 60%; z-index:-2; user-select:none; -webkit-user-drag:none }
+.hero-pic{ object-fit:cover; object-position:40% 100%; z-index:-2; user-select:none; -webkit-user-drag:none }
 /* a little more dark behind the words; the dust is drawn over it */
 .hero--sun::before{
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
@@ -359,32 +363,13 @@ a{ color:inherit }
 .hero--sun .hl{ color:var(--gold) }
 .hero--sun .lede{ margin:0; max-width:min(27rem, 32vw); color:rgb(239 242 236 / .84) }
 .hero--sun :focus-visible{ outline-color:var(--gold) }
-/* The dust moves, so it can be stopped; it is still anyway under reduced
-   motion. Bottom left, with the Render label: the testing panel takes the
-   bottom right on test.canary.earth and on this machine. */
-.hero-pause{
-  position:absolute; left:1.25rem; bottom:.85rem; z-index:1;
-  width:2.25rem; height:2.25rem; padding:0; border-radius:50%; cursor:pointer;
-  display:grid; place-items:center;
-  background:rgb(8 9 10 / .3); color:var(--cream); border:1.5px solid rgb(239 242 236 / .4);
-}
-.hero-pause:hover{ border-color:var(--cream) }
-.hero-pause .i-play,
-.hero-pause[aria-pressed=true] .i-pause{ display:none }
-.hero-pause[aria-pressed=true] .i-play{ display:block }
-@media (prefers-reduced-motion:reduce){ .hero-pause{ display:none } }
-.hero-tag{
-  position:absolute; left:4.25rem; bottom:1.55rem; z-index:1;
-  font:500 .68rem/1 var(--font-mono); letter-spacing:.12em; text-transform:uppercase;
-  color:rgb(239 242 236 / .5);
-}
 /* where the header stops floating over the hero (site.js) */
 .hero-end{ position:absolute; left:0; bottom:var(--head-h); width:1px; height:1px; pointer-events:none }
 /* Tall windows get the tall render: the words at the top, in the dark,
    the Canary at the foot of the picture. */
 @media (max-aspect-ratio:1/1){
   .hero--sun{ align-items:flex-start }
-  .hero-pic{ object-position:50% 90% }
+  .hero-pic{ object-position:50% 100% }
   .hero--sun::before{ background:linear-gradient(180deg, rgb(8 9 10 / .6), rgb(8 9 10 / .2) 45%, rgb(8 9 10 / 0) 62%) }
   .hero-dust{
     -webkit-mask-image:linear-gradient(180deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 20%, #000 50%);

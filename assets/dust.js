@@ -130,13 +130,16 @@
   function camera(c) {
     const M = c.matrix, W = c.res[0], H = c.res[1], big = Math.max(W, H);
     const f = c.lens / 1000, fstop = c.fstop || 1e6;
+    // Which way the sensor spans the picture, as Blender's sensor fit has it: AUTO, the long side; VERTICAL, the
+    // height (the 2.4:1 hero keeps the 16:9 frame's vertical view that way); HORIZONTAL, the width.
+    const [span, across] = c.fit === 'VERTICAL' ? [c.sensor_h, H] : c.fit === 'HORIZONTAL' ? [c.sensor, W] : [c.sensor, big];
     return {
       t: [M[0][3], M[1][3], M[2][3]],
       right: [M[0][0], M[1][0], M[2][0]], up: [M[0][1], M[1][1], M[2][1]], back: [M[0][2], M[1][2], M[2][2]],
-      W, H, fpx: (c.lens / c.sensor) * big,                      // sensor fit AUTO: the sensor spans the long side
+      W, H, fpx: (c.lens / span) * across,
       shx: -c.shift[0] * big, shy: c.shift[1] * big,
       focus: c.focus,
-      coc: ((f * f) / (fstop * (c.focus - f)) / (c.sensor / 1000)) * big,   // blur diameter, render px, per |d−s|/d
+      coc: ((f * f) / (fstop * (c.focus - f)) / (span / 1000)) * across,   // blur diameter, render px, per |d−s|/d
     };
   }
 
