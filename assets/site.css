@@ -382,9 +382,11 @@ a{ color:inherit }
 @media (max-width:640px){ .hero--sun h1{ margin-bottom:var(--s-4) } }
 
 /* Over the sunbeam the header drops its frosted ground: the room shows
-   through and its words turn light. The Join button goes solid gold, as
-   its usual pale tint would read as a dark smudge on the dark picture.
-   It takes its ground back once the hero has scrolled out from under it. */
+   through and its words turn light. The Join button, whose usual pale
+   gold tint would read as a dark smudge on the dark picture, becomes an
+   outline in the headline's white (his call, 2026-11-23) and fills white
+   when pointed at. The header takes its ground back, and Join its gold,
+   once the hero has scrolled out from under it. */
 .header{ transition:background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease) }
 .header.is-over{
   background:transparent; border-bottom-color:transparent; color:var(--cream);
@@ -394,7 +396,8 @@ a{ color:inherit }
 .header.is-over .icon-btn{ color:var(--cream) }
 .header.is-over .icon-btn:hover{ background:rgb(239 242 236 / .1) }
 .header.is-over .brand path{ stroke:var(--cream) }
-.header.is-over .nav-cta{ --btn-bg:var(--gold); --btn-bd:transparent }
+.header.is-over .nav-cta{ --btn-bg:transparent; --btn-fg:var(--cream); --btn-bd:var(--cream) }
+.header.is-over .nav-cta:hover{ background:var(--cream); color:var(--ink); border-color:var(--cream) }
 .header.is-over :focus-visible{ outline-color:var(--gold) }
 @media (prefers-reduced-motion:reduce){ .header{ transition:none } }
 
