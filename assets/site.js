@@ -125,8 +125,10 @@
       start();
     }
 
-    root.classList.add("is-live");
+    // the captions take their places without fading over each other on load
+    root.classList.add("is-live", "is-settling");
     place(1, true);
+    window.requestAnimationFrame(function(){ window.requestAnimationFrame(function(){ root.classList.remove("is-settling"); }); });
 
     prev.addEventListener("click", function(){ show(active - 1, -1, true); start(); });
     next.addEventListener("click", function(){ show(active + 1, 1, true); start(); });

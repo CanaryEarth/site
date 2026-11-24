@@ -98,8 +98,11 @@ a{ color:inherit }
 /* --- layout ----------------------------------------------------- */
 .wrap{ width:min(100% - 2.5rem, var(--wrap)); margin-inline:auto }
 @media (min-width:768px){ .wrap{ width:min(100% - 4rem, var(--wrap)) } }
-.section{ padding-block:clamp(var(--s-8),9vw,var(--s-10)) }
-.section--tight{ padding-block:clamp(var(--s-7),6vw,var(--s-9)) }
+/* Space between sections (tightened 2026-11-24, from 64-128px to 48-96px a
+   side): still clearly more than the space inside one, which is what tells
+   the reader where a subject ends. */
+.section{ padding-block:clamp(var(--s-7),7vw,var(--s-9)) }
+.section--tight{ padding-block:clamp(var(--s-6),5vw,var(--s-8)) }
 .band{ background:var(--cream-2) }
 .dark{ background:var(--ink); color:var(--cream) }
 .dark h1,.dark h2,.dark h3{ color:var(--cream) }
@@ -534,9 +537,11 @@ a{ color:inherit }
 .dark .point-list p{ color:var(--muted-dark) }
 
 /* --- sensor labels ---------------------------------------------- */
+/* a label, but not a footnote: at 11px it read smaller than the text under
+   it (his note, 2026-11-24) */
 .sensor-tag{
-  font-family:var(--font-mono); font-size:.7rem; font-weight:700;
-  letter-spacing:.16em; text-transform:uppercase; color:var(--sage);
+  font-family:var(--font-mono); font-size:1rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--sage);
   display:block; margin-bottom:var(--s-2);
 }
 
@@ -1386,7 +1391,7 @@ html:has(.fb[open]){ overflow:hidden }
 .flow-cap p{ color:var(--muted); margin:0 }
 
 .flow.is-live .flow-stage{
-  padding-block:.25rem var(--s-7);
+  padding-block:.25rem 2.5rem;           /* room for the frame's shadow, which the mask would cut */
   -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
           mask-image:linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
@@ -1431,6 +1436,7 @@ html:has(.fb[open]){ overflow:hidden }
   transition:opacity .4s ease, visibility 0s linear .4s;
 }
 .flow.is-live .flow-cap[data-active]{ opacity:1; visibility:visible; transition-delay:0s }
+.flow.is-settling .flow-cap{ transition:none }
 
 .flow.is-live .flow-ctl{
   display:flex; align-items:center; justify-content:center; gap:var(--s-2); margin-top:var(--s-5);
