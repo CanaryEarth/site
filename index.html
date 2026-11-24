@@ -101,7 +101,8 @@
      2.4:1 so a window of any usual shape crops only its dark sides),
      with the dust in the shafts drawn live over it by assets/dust.js,
      through the render's own camera (assets/img/hero/scene.json). The
-     words sit on the dark side; the header floats over the picture. The
+     words sit on the dark side; the header sits over the top of the
+     picture and scrolls away with it. The
      photo of three Canaries this replaced is assets/img/hero-*.webp. -->
 <section class="hero hero--sun" id="top" data-dust="assets/img/hero/">
   <picture>
@@ -125,7 +126,7 @@
       <li><b>PM<sub>2.5</sub></b><span>Fine dust</span></li>
       <li><b>PM<sub>10</sub></b><span>Pollen</span></li>
       <li><b>CO<sub>2</sub></b><span>Stale air</span></li>
-      <li><b><sub></sub>UV&#8209;B</b><span>240&ndash;320&nbsp;nm</span></li>
+      <li><b><sub></sub>UV&#8209;B</b><span>Sunburn</span></li>
       <li><b><sub></sub>&deg;C&nbsp;/&nbsp;&deg;F</b><span>Temperature</span></li>
       <li><b><sub></sub>%RH</b><span>Humidity</span></li>
       <li><b><sub></sub>kPa&nbsp;/&nbsp;inHg</b><span>Pressure</span></li>
@@ -158,7 +159,7 @@
 </section>
 
 <!-- ============================ WHY =============================== -->
-<section class="section band" id="why" aria-labelledby="why-h">
+<section class="section band six" id="why" aria-labelledby="why-h">
   <div class="wrap">
     <div class="carousel-head carousel-head--center reveal">
       <div class="section-head" style="margin-bottom:0">
@@ -172,54 +173,110 @@
     </div>
   </div>
 
-  <div class="rail" id="whyRail" data-rail tabindex="0" role="region" aria-label="What Canary measures and why: scrollable cards">
-    <article class="why-card reveal">
-      <span class="sensor-tag">Carbon dioxide</span>
-      <h3>The stuffiness you cannot smell.</h3>
-      <p>You breathe it out, and behind a shut door it has nowhere to go. Outdoor air sits near 420&nbsp;ppm; a closed bedroom or a full meeting room passes 1,000&nbsp;ppm easily, which is roughly where people start reporting stuffiness and poor concentration. There is nothing to smell. Canary shows the climb, and how fast an open door undoes it.</p>
-    </article>
+  <!-- The six measurements on the device (the redesign's carousel, his pick,
+       24 November): the frame stands still and the pages turn behind its
+       window, the two either side in view. The screens are the firmware's own
+       pages drawn from the prototype's log of 1 and 2 February 2025, and the
+       frame is the RevA front in the hero's black soft-touch: both from
+       tools/six-screens.py. Without script it is a plain grid of the six
+       screens over their captions; site.js adds .is-live. -->
+  <div class="flow" data-flow role="group" aria-roledescription="carousel" aria-label="The six measurements">
+    <div class="flow-stage">
+      <div class="flow-device">
+        <div class="flow-window">
+          <figure class="flow-card" data-slide>
+            <img src="assets/img/six/screen-co2-720.webp" width="800" height="480" loading="lazy" decoding="async"
+                 srcset="assets/img/six/screen-co2-480.webp 480w, assets/img/six/screen-co2-720.webp 720w, assets/img/six/screen-co2-960.webp 960w"
+                 sizes="(min-width:780px) 27rem, 61vw"
+                 alt="Canary&rsquo;s carbon dioxide page at 11:30: 709&nbsp;ppm. The day&rsquo;s curve climbs through the night to 1,327&nbsp;ppm and drops sharply at ten in the morning.">
+          </figure>
+          <figure class="flow-card" data-slide>
+            <img src="assets/img/six/screen-particles-720.webp" width="800" height="480" loading="lazy" decoding="async"
+                 srcset="assets/img/six/screen-particles-480.webp 480w, assets/img/six/screen-particles-720.webp 720w, assets/img/six/screen-particles-960.webp 960w"
+                 sizes="(min-width:780px) 27rem, 61vw"
+                 alt="Canary&rsquo;s particle page at 6:45&nbsp;PM: 2.59 PM2.5, with two sharp spikes late in the afternoon that settle again quickly.">
+          </figure>
+          <figure class="flow-card" data-slide>
+            <img src="assets/img/six/screen-humidity-720.webp" width="800" height="480" loading="lazy" decoding="async"
+                 srcset="assets/img/six/screen-humidity-480.webp 480w, assets/img/six/screen-humidity-720.webp 720w, assets/img/six/screen-humidity-960.webp 960w"
+                 sizes="(min-width:780px) 27rem, 61vw"
+                 alt="Canary&rsquo;s humidity page at 07:00: 29.1 percent. The air fell to 11 percent the afternoon before and climbed back to 31 overnight.">
+          </figure>
+          <figure class="flow-card" data-slide>
+            <img src="assets/img/six/screen-temperature-720.webp" width="800" height="480" loading="lazy" decoding="async"
+                 srcset="assets/img/six/screen-temperature-480.webp 480w, assets/img/six/screen-temperature-720.webp 720w, assets/img/six/screen-temperature-960.webp 960w"
+                 sizes="(min-width:780px) 27rem, 61vw"
+                 alt="Canary&rsquo;s temperature page at 7:15&nbsp;PM: 67.3 degrees Fahrenheit, with a peak of 86 in the morning sun and sharp dips through the afternoon.">
+          </figure>
+          <figure class="flow-card" data-slide>
+            <img src="assets/img/six/screen-pressure-720.webp" width="800" height="480" loading="lazy" decoding="async"
+                 srcset="assets/img/six/screen-pressure-480.webp 480w, assets/img/six/screen-pressure-720.webp 720w, assets/img/six/screen-pressure-960.webp 960w"
+                 sizes="(min-width:780px) 27rem, 61vw"
+                 alt="Canary&rsquo;s pressure page at 15:00: 99.6&nbsp;kPa, falling since the night before, beside a bird in a woolly hat and earmuffs in the snow.">
+          </figure>
+          <figure class="flow-card" data-slide>
+            <img src="assets/img/six/screen-uv-720.webp" width="800" height="480" loading="lazy" decoding="async"
+                 srcset="assets/img/six/screen-uv-480.webp 480w, assets/img/six/screen-uv-720.webp 720w, assets/img/six/screen-uv-960.webp 960w"
+                 sizes="(min-width:780px) 27rem, 61vw"
+                 alt="Canary&rsquo;s UV page at 7:40&nbsp;PM, after sunset: the day&rsquo;s light rising at seven, bright all morning, and a small ultraviolet curve under it at midday.">
+          </figure>
+        </div>
+        <span class="flow-well" aria-hidden="true"></span>
+        <img class="flow-frame" alt="" aria-hidden="true" width="1400" height="893" loading="lazy" decoding="async"
+             src="assets/img/six/front-1000.webp"
+             srcset="assets/img/six/front-600.webp 600w, assets/img/six/front-1000.webp 1000w, assets/img/six/front-1400.webp 1400w"
+             sizes="(min-width:780px) 34rem, 76vw">
+      </div>
+    </div>
 
-    <article class="why-card reveal">
-      <span class="sensor-tag">Particulate matter</span>
-      <h3>Smoke and dust too small to see.</h3>
-      <p>Particles smaller than 2.5 micrometres reach deep into the lungs: wildfire smoke, pollen, road dust. The World Health Organization&rsquo;s guideline is 15&nbsp;&micro;g/m&sup3;, and frying a steak can take a kitchen past it. What matters is the recovery: a spike that clears in twenty minutes means your extractor works; three hours means it does not.</p>
-    </article>
+    <div class="flow-caps">
+      <div class="flow-cap" data-cap data-active>
+        <span class="sensor-tag">Carbon dioxide</span>
+        <h3>The stuffiness you cannot smell.</h3>
+        <p>You breathe it out, and behind a shut door it has nowhere to go. Outdoor air sits near 420&nbsp;ppm; a closed bedroom or a full meeting room passes 1,000&nbsp;ppm easily, which is roughly where people start reporting stuffiness and poor concentration. There is nothing to smell. Canary shows the climb, and how fast an open door undoes it.</p>
+      </div>
+      <div class="flow-cap" data-cap>
+        <span class="sensor-tag">Particulate matter</span>
+        <h3>Smoke and dust too small to see.</h3>
+        <p>Particles smaller than 2.5 micrometres reach deep into the lungs: wildfire smoke, pollen, road dust. The World Health Organization&rsquo;s guideline is 15&nbsp;&micro;g/m&sup3;, and frying a steak can take a kitchen past it. What matters is the recovery: a spike that clears in twenty minutes means your extractor works; three hours means it does not.</p>
+      </div>
+      <div class="flow-cap" data-cap>
+        <span class="sensor-tag">Relative humidity</span>
+        <h3>Too dry, too damp, and the narrow band between.</h3>
+        <p>Below about 30% and skin, sinuses and wooden instruments all start to complain. Above 60% and you are inviting mould and dust mites. Canary shows which way your rooms drift over a day, and how far.</p>
+      </div>
+      <div class="flow-cap" data-cap>
+        <span class="sensor-tag">Temperature</span>
+        <h3>Your thermostat is measuring the hallway.</h3>
+        <p>One number for a whole home hides a lot: a nursery on an outside wall, a top&#8209;floor bedroom in August. Sleep researchers tend to point at 16 to 19&nbsp;&deg;C (61 to 66&nbsp;&deg;F) for a bedroom, cooler than most people keep them. Canary reads the room it is actually in, and keeps the overnight curve.</p>
+      </div>
+      <div class="flow-cap" data-cap>
+        <span class="sensor-tag">Ambient pressure</span>
+        <h3>Weather you feel before you see it.</h3>
+        <p>Barometric pressure falls ahead of a weather front, often a day before the rain arrives. Plenty of people with migraines or aching joints say they can tell; what they have never been able to do is check. Canary keeps the curve, so a suspicion becomes something you can point at.</p>
+      </div>
+      <div class="flow-cap" data-cap>
+        <span class="sensor-tag">Ultraviolet</span>
+        <h3>Sunburn has little to do with brightness.</h3>
+        <p>UV&#8209;B is the narrow band, 240 to 320&nbsp;nm, that burns skin and drives vitamin&nbsp;D. It has little to do with how bright a day looks: a cool overcast afternoon can carry most of the ultraviolet of a clear one, and a sunny window blocks nearly all of it. Canary reads that band itself.</p>
+      </div>
+    </div>
 
-    <article class="why-card reveal">
-      <span class="sensor-tag">Relative humidity</span>
-      <h3>Too dry, too damp, and the narrow band between.</h3>
-      <p>Below about 30% and skin, sinuses and wooden instruments all start to complain. Above 60% and you are inviting mould and dust mites. Canary shows which way your rooms drift over a day, and how far.</p>
-    </article>
+    <p class="visually-hidden" data-status role="status" aria-live="polite"></p>
 
-    <article class="why-card reveal">
-      <span class="sensor-tag">Temperature</span>
-      <h3>Your thermostat is measuring the hallway.</h3>
-      <p>One number for a whole home hides a lot: a nursery on an outside wall, a top&#8209;floor bedroom in August. Sleep researchers tend to point at 16 to 19&nbsp;&deg;C (61 to 66&nbsp;&deg;F) for a bedroom, cooler than most people keep them. Canary reads the room it is actually in, and keeps the overnight curve.</p>
-    </article>
-
-    <article class="why-card reveal">
-      <span class="sensor-tag">Ambient pressure</span>
-      <h3>Weather you feel before you see it.</h3>
-      <p>Barometric pressure falls ahead of a weather front, often a day before the rain arrives. Plenty of people with migraines or aching joints say they can tell; what they have never been able to do is check. Canary keeps the curve, so a suspicion becomes something you can point at.</p>
-    </article>
-
-    <article class="why-card reveal">
-      <span class="sensor-tag">Ultraviolet</span>
-      <h3>Sunburn has little to do with brightness.</h3>
-      <p>UV&#8209;B is the narrow band, 240 to 320&nbsp;nm, that burns skin and drives vitamin&nbsp;D. It has little to do with how bright a day looks: a cool overcast afternoon can carry most of the ultraviolet of a clear one, and a sunny window blocks nearly all of it. Canary reads that band itself.</p>
-    </article>
-  </div>
-
-  <!-- The arrows sit under the cards: beside the heading they read as
-       decoration, and a thumb reaching for them covered the first card. -->
-  <div class="wrap">
-    <div class="carousel-nav carousel-nav--under reveal">
-      <button type="button" data-rail-prev="whyRail" aria-controls="whyRail"><span class="visually-hidden">Previous measurement</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-      <button type="button" data-rail-next="whyRail" aria-controls="whyRail"><span class="visually-hidden">Next measurement</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    <div class="flow-ctl">
+      <button class="flow-btn" type="button" data-prev><span class="visually-hidden">Previous measurement</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="flow-dots">
+        <button type="button" data-dot aria-current="true"><span class="visually-hidden">Show carbon dioxide</span></button>
+        <button type="button" data-dot aria-current="false"><span class="visually-hidden">Show particulate matter</span></button>
+        <button type="button" data-dot aria-current="false"><span class="visually-hidden">Show relative humidity</span></button>
+        <button type="button" data-dot aria-current="false"><span class="visually-hidden">Show temperature</span></button>
+        <button type="button" data-dot aria-current="false"><span class="visually-hidden">Show ambient pressure</span></button>
+        <button type="button" data-dot aria-current="false"><span class="visually-hidden">Show ultraviolet</span></button>
+      </div>
+      <span class="flow-count" data-count aria-hidden="true"></span>
+      <button class="flow-btn" type="button" data-next><span class="visually-hidden">Next measurement</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="flow-btn flow-btn--soft" type="button" data-play aria-pressed="false"><span class="visually-hidden" data-play-label>Pause the carousel</span><svg data-icon-pause width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg data-icon-play width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M8 5.5v13a.5.5 0 0 0 .77.42l10-6.5a.5.5 0 0 0 0-.84l-10-6.5A.5.5 0 0 0 8 5.5z"/></svg></button>
     </div>
   </div>
 

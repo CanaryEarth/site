@@ -7,11 +7,14 @@
   if(yearEl){ yearEl.textContent = new Date().getFullYear(); }
 
   /* ---------- header over the sunbeam ----------
-     On the home page the header floats over the hero's picture (its dust
-     is assets/dust.js): no frosted ground and light words while the hero
-     is under it, its ground back once the hero has gone. .hero-end marks
-     the hero's bottom less the header's height; while it is on screen, or
-     still below it, the header is over the picture. */
+     On the home page the header sits on the top of the hero's picture (its
+     dust is assets/dust.js), with no frosted ground and light words, and
+     scrolls away with it (.is-over). Once the hero has gone it slides back
+     down with its ground (.is-back); heading back into the hero, it slides
+     up and away first (.is-going), unless its place on the picture is
+     still in view. .hero-end marks the hero's bottom less the header's
+     height; while it is on screen, or still below it, the hero is not yet
+     gone. */
   var header = document.querySelector(".header"), heroEnd = document.querySelector(".hero-end");
   /* The hero fills the screen below the announcement bar, which wraps to
      two lines on a phone: its real height goes into --announce-h, so the
@@ -27,11 +30,135 @@
   }
   if(header && heroEnd && "IntersectionObserver" in window){
     header.classList.add("is-over");
+    var settle = function(e){
+      if(e.target !== header){ return; }
+      if(header.classList.contains("is-going")){
+        header.classList.remove("is-going");
+        header.classList.add("is-over");
+      }
+      header.classList.remove("is-back");
+    };
+    header.addEventListener("animationend", settle);
     new IntersectionObserver(function(en){
-      var e = en[0];
-      header.classList.toggle("is-over", e.isIntersecting || e.boundingClientRect.top > 0);
+      var e = en[0], over = e.isIntersecting || e.boundingClientRect.top > 0;
+      if(!over){
+        if(!header.classList.contains("is-over") && !header.classList.contains("is-going")){ return; }
+        header.classList.remove("is-over", "is-going");
+        if(!reduce.matches){ header.classList.add("is-back"); }
+      } else if(!header.classList.contains("is-over") && !header.classList.contains("is-going")){
+        header.classList.remove("is-back");
+        var home = (announce ? announce.offsetHeight : 0) + header.offsetHeight;
+        if(reduce.matches || window.scrollY < home){ header.classList.add("is-over"); }
+        else { header.classList.add("is-going"); }
+      }
     }).observe(heroEnd);
   }
+
+  /* ---------- the six measurements on the device ----------
+     (from the redesign) The frame stands still; the pages move behind its
+     window, and the two either side stay in view. Every change writes each
+     card's final place, so hammering the buttons cannot strand one half
+     way. It turns by itself every 7 seconds while on screen, and stops for
+     a pointer, focus, the pause button or reduced motion. */
+  document.querySelectorAll("[data-flow]").forEach(function(root){
+    var cards = [].slice.call(root.querySelectorAll("[data-slide]"));
+    var caps  = [].slice.call(root.querySelectorAll("[data-cap]"));
+    var dots  = [].slice.call(root.querySelectorAll("[data-dot]"));
+    var prev = root.querySelector("[data-prev]"), next = root.querySelector("[data-next]");
+    var play = root.querySelector("[data-play]"), playLabel = root.querySelector("[data-play-label]");
+    var iPause = root.querySelector("[data-icon-pause]"), iPlay = root.querySelector("[data-icon-play]");
+    var status = root.querySelector("[data-status]"), count = root.querySelector("[data-count]");
+    var n = cards.length;
+    if(n < 5){ return; }
+    var active = 0, timer = null, userPaused = false, onScreen = false, REACH = 2, DELAY = 7000;
+
+    function offset(i){ var d = ((i - active) % n + n) % n; return d > n / 2 ? d - n : d; }
+    function park(card, pos){
+      card.classList.add("is-parked");
+      card.setAttribute("data-pos", String(pos));
+      void card.offsetHeight;                 // flush, so the next change animates
+      card.classList.remove("is-parked");
+    }
+    function place(dir, first){
+      cards.forEach(function(card, i){
+        var o = offset(i), was = parseInt(card.getAttribute("data-pos"), 10);
+        var hiddenNow = Math.abs(o) > REACH, wasHidden = isNaN(was) || Math.abs(was) > REACH;
+        var to;
+        if(hiddenNow){
+          // leave on the side it was on; if it was already away, wait where it will come in
+          to = wasHidden ? (dir >= 0 ? REACH + 1 : -REACH - 1) : (was < 0 || (was === 0 && dir > 0) ? -REACH - 1 : REACH + 1);
+          if(wasHidden || first){ park(card, to); } else { card.setAttribute("data-pos", String(to)); }
+        } else {
+          if(first){ park(card, o); }
+          else {
+            if(wasHidden){ park(card, o < 0 ? -REACH - 1 : REACH + 1); }
+            card.setAttribute("data-pos", String(o));
+          }
+        }
+        card.setAttribute("aria-hidden", o === 0 ? "false" : "true");
+      });
+      caps.forEach(function(c, k){ if(k === active){ c.setAttribute("data-active", ""); } else { c.removeAttribute("data-active"); } });
+      dots.forEach(function(d, k){ d.setAttribute("aria-current", k === active ? "true" : "false"); });
+      if(count){ count.textContent = (active + 1) + " / " + n; }
+    }
+    function show(i, dir, announceIt){
+      i = ((i % n) + n) % n;
+      if(i === active){ return; }
+      active = i;
+      place(dir, false);
+      if(announceIt && status){
+        var tag = caps[active] && caps[active].querySelector(".sensor-tag");
+        status.textContent = (active + 1) + " of " + n + ": " + (tag ? tag.textContent : "");
+      }
+    }
+    function stop(){ window.clearInterval(timer); timer = null; }
+    function start(){
+      stop();
+      if(userPaused || reduce.matches || !onScreen){ return; }
+      timer = window.setInterval(function(){ show(active + 1, 1, false); }, DELAY);
+    }
+    function setPaused(p){
+      userPaused = p;
+      play.setAttribute("aria-pressed", String(p));
+      playLabel.textContent = p ? "Play the carousel" : "Pause the carousel";
+      iPause.style.display = p ? "none" : ""; iPlay.style.display = p ? "" : "none";
+      start();
+    }
+
+    root.classList.add("is-live");
+    place(1, true);
+
+    prev.addEventListener("click", function(){ show(active - 1, -1, true); start(); });
+    next.addEventListener("click", function(){ show(active + 1, 1, true); start(); });
+    dots.forEach(function(d, k){ d.addEventListener("click", function(){ show(k, offset(k) < 0 ? -1 : 1, true); start(); }); });
+    cards.forEach(function(card, k){
+      card.addEventListener("click", function(){ var o = offset(k); if(o){ show(k, o < 0 ? -1 : 1, true); start(); } });
+    });
+    play.addEventListener("click", function(){ setPaused(!userPaused); });
+
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", function(e){ if(!root.contains(e.relatedTarget)){ start(); } });
+    root.addEventListener("keydown", function(e){
+      if(e.key === "ArrowLeft"){ e.preventDefault(); show(active - 1, -1, true); }
+      else if(e.key === "ArrowRight"){ e.preventDefault(); show(active + 1, 1, true); }
+    });
+
+    var dragX = null, stage = root.querySelector(".flow-stage");
+    stage.addEventListener("pointerdown", function(e){ dragX = e.clientX; });
+    stage.addEventListener("pointerup", function(e){
+      if(dragX === null){ return; }
+      var dx = e.clientX - dragX; dragX = null;
+      if(Math.abs(dx) > 40){ show(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, true); start(); }
+    });
+    stage.addEventListener("pointercancel", function(){ dragX = null; });
+
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(en){ onScreen = en[0].isIntersecting; start(); }, { threshold: 0.5 }).observe(stage);
+    } else { onScreen = true; start(); }
+    if(reduce.addEventListener){ reduce.addEventListener("change", start); }
+  });
 
   /* ---------- mobile menu ---------- */
   var menu = document.getElementById("mobileMenu");
