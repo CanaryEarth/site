@@ -59,8 +59,8 @@
   const FADE_IN = 1.6;              // seconds: a mote that has just been placed appears gently
   // The words' plane, as a fraction of the distance from the lens to the Canary's screen (where the lens focuses):
   // motes nearer than this are drawn in front of the words. 0.9 puts them 4 cm in front of the screen in the wide
-  // frame, 3 cm in the tall one.
-  const FRONT = parseFloat(hero.dataset.dustFront || '0.9');
+  // frame, 3 cm in the tall one. data-dust-plane on the hero can change it.
+  const FRONT = parseFloat(hero.dataset.dustPlane || '0.9');
 
   // ---- the air ----
   const DRIFT = [0.0012, 0.0006, 0.0010];   // m/s: a slow drift, rising a little in the warm light
