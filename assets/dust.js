@@ -8,7 +8,11 @@
    (data-dust-canvas); data-dust is where scene.json is. With data-dust-lab it is the test page (lab/dust/): its panel,
    its saved tweaks, and it chooses the picture itself. Without, it is the site's hero: the tuning below, the picture
    the browser chose from its <picture> (the dust follows it, -tall or -wide, and its object-position), a pause button
-   (data-dust-pause), and no work while the hero is off screen. */
+   (data-dust-pause), and no work while the hero is off screen.
+
+   A second canvas (data-dust-front), above the hero's words, takes the motes nearer the lens than the words' plane,
+   which stands a little in front of the Canary's screen (FRONT). So some of the dust drifts in front of the words
+   and the rest behind them, as if they hung in the room's air. Without one, every mote is drawn behind. */
 (() => {
   'use strict';
 
@@ -19,6 +23,8 @@
   const img = hero.querySelector('[data-dust-img]');
   const cv = hero.querySelector('[data-dust-canvas]');
   const ctx = cv.getContext('2d');
+  const cvF = hero.querySelector('[data-dust-front]');
+  const ctxF = cvF ? cvF.getContext('2d') : null;
   const read = document.getElementById('read');
   const note = document.getElementById('note');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,6 +57,10 @@
   const GAIN = 4.0;                 // a sunlit mote, against the white of the page (matched by eye to the render)
   const KICK_GAIN = 0.55;           // the kick on a mote, against the sun
   const FADE_IN = 1.6;              // seconds: a mote that has just been placed appears gently
+  // The words' plane, as a fraction of the distance from the lens to the Canary's screen (where the lens focuses):
+  // motes nearer than this are drawn in front of the words. 0.9 puts them 4 cm in front of the screen in the wide
+  // frame, 3 cm in the tall one.
+  const FRONT = parseFloat(hero.dataset.dustFront || '0.9');
 
   // ---- the air ----
   const DRIFT = [0.0012, 0.0006, 0.0010];   // m/s: a slow drift, rising a little in the warm light
@@ -70,7 +80,7 @@
   let dpr = 1, cw = 0, ch = 0, sc = 1, ox = 0, oy = 0;
   let N = 0;
   let px, py, pz, vx, vy, vz, jx, jy, jz, rr, ee, age, tw, tf, ta, sx, sy, sd, ang, spin, op, sk, bk;
-  let t = 0, last = 0, raf = 0, fps = 60, drawn = 0, shown = 0;
+  let t = 0, last = 0, raf = 0, fps = 60, drawn = 0, shown = 0, inFront = 0;
   const still = () => reduce.matches || (!LAB && (opt.paused || !inView));
 
   // ---- small helpers ----
@@ -465,28 +475,33 @@
       }
     }
   }
-  // Stamps a shape centred at (x, y), w across its own length and h across its width, turned by a.
-  function stamp(img, x, y, w, h, a, alpha) {
+  // Stamps a shape on canvas g centred at (x, y), w across its own length and h across its width, turned by a.
+  function stamp(g, img, x, y, w, h, a, alpha) {
     if (alpha < 0.004) return;
     const c = Math.cos(a), s = Math.sin(a);
-    ctx.setTransform(dpr * c * w, dpr * s * w, -dpr * s * h, dpr * c * h, dpr * x, dpr * y);
-    ctx.globalAlpha = alpha > 1 ? 1 : alpha;
-    ctx.drawImage(img, -0.5, -0.5, 1, 1);
+    g.setTransform(dpr * c * w, dpr * s * w, -dpr * s * h, dpr * c * h, dpr * x, dpr * y);
+    g.globalAlpha = alpha > 1 ? 1 : alpha;
+    g.drawImage(img, -0.5, -0.5, 1, 1);
   }
 
+  const layers = () => (ctxF ? [ctx, ctxF] : [ctx]);
   function draw() {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.globalAlpha = 1;
-    ctx.clearRect(0, 0, cw, ch);
-    drawn = 0;
+    for (const g of layers()) {
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = 1;
+      g.clearRect(0, 0, cw, ch);
+    }
+    drawn = 0; inFront = 0;
     if (opt.ref || !C) return;
-    const g = GAIN * opt.glow, k = C.fpx * sc, cam = C.t;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(ox, oy, C.W * sc, C.H * sc);         // only over the picture, never the bars round a fitted frame
-    ctx.clip();
-    ctx.globalCompositeOperation = 'lighter';
+    const gain = GAIN * opt.glow, k = C.fpx * sc, cam = C.t, plane = C.focus * FRONT;
+    for (const g of layers()) {
+      g.save();
+      g.beginPath();
+      g.rect(ox, oy, C.W * sc, C.H * sc);         // only over the picture, never the bars round a fitted frame
+      g.clip();
+      g.globalCompositeOperation = 'lighter';
+    }
     for (let i = 0; i < N; i++) {
       const x = px[i], y = py[i], z = pz[i];
       if (!project(x, y, z) || !inFrame()) { place(i, false); continue; }
@@ -498,7 +513,7 @@
       const rp = (rr[i] * k) / d;                                     // the mote itself, CSS px
       const blur = 0.5 * C.coc * (Math.abs(d - C.focus) / d) * sc;   // its blur, CSS px
       const R = Math.sqrt(rp * rp + blur * blur + 0.36);             // never sharper than a fuzzy 0.6 px
-      let I = (L * g * rp * rp) / (R * R);
+      let I = (L * gain * rp * rp) / (R * R);
       I *= (1 + ta[i] * Math.sin(tw[i] + tf[i] * t)) * sstep(age[i] / FADE_IN) * op[i];
       if (I * R * R < 0.0025) continue;
       const tcx = cam[0] - x, tcy = cam[1] - y, tcz = cam[2] - z, tl = Math.hypot(tcx, tcy, tcz);
@@ -509,12 +524,14 @@
       let smear = age[i] > 0.1 ? Math.hypot(mdx, mdy) * 0.5 : 0;
       if (smear > 14) smear = 14;
       const moving = smear > 0.6, ma = moving ? Math.atan2(mdy, mdx) : 0;
+      const front = ctxF && d < plane, out = front ? ctxF : ctx;     // in front of the words, or behind them
+      if (front) inFront++;
       if (m < 1) {
         const sp = SPECKS[sk[i]], base = (SPECK_PX * R) / SPECK_CORE;
         // it tumbles: its length shortens and lengthens as it turns toward and away from the lens
         const len = base * (0.45 + 0.55 * Math.abs(Math.cos(tw[i] * 0.7 + tf[i] * 0.35 * t)));
-        if (moving) stamp(sp.c, X, Y, len + smear * 2, base, ma, (1 - m) * tone * sp.norm * len / (len + smear * 2));
-        else stamp(sp.c, X, Y, len, base, ang[i], (1 - m) * tone * sp.norm);
+        if (moving) stamp(out, sp.c, X, Y, len + smear * 2, base, ma, (1 - m) * tone * sp.norm * len / (len + smear * 2));
+        else stamp(out, sp.c, X, Y, len, base, ang[i], (1 - m) * tone * sp.norm);
       }
       if (m > 0) {
         const pair = DISCS[bk[i]], base = (DISC_PX * R) / DISC_R;
@@ -525,14 +542,16 @@
         const a = moving ? ma : Math.atan2(ry, rx) + Math.PI / 2;
         const w = moving ? base + smear * 2 : base, keepLight = base / w;
         const crisp = sstep((R - 5) / 9);                             // blade edges only on big blur
-        if (crisp < 1) stamp(pair.soft.c, X, Y, w, base * squeeze, a, m * (1 - crisp) * tone * pair.soft.norm * keepLight);
-        if (crisp > 0) stamp(pair.crisp.c, X, Y, w, base * squeeze, a, m * crisp * tone * pair.crisp.norm * keepLight);
+        if (crisp < 1) stamp(out, pair.soft.c, X, Y, w, base * squeeze, a, m * (1 - crisp) * tone * pair.soft.norm * keepLight);
+        if (crisp > 0) stamp(out, pair.crisp.c, X, Y, w, base * squeeze, a, m * crisp * tone * pair.crisp.norm * keepLight);
       }
       drawn++;
     }
-    ctx.restore();
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.globalAlpha = 1;
+    for (const g of layers()) {
+      g.restore();
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = 1;
+    }
     shown = drawn;
     if (opt.unlit) {                            // where the unseen motes are: the air kept moving round the beams
       ctx.fillStyle = 'rgba(120, 200, 255, 0.45)';
@@ -588,6 +607,7 @@
     cw = r.width; ch = r.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    if (cvF) { cvF.width = cv.width; cvF.height = cv.height; }
     let key, fit, pos = [0.5, 0.5];
     if (LAB) {
       key = opt.frame === 'auto' ? (ch > cw ? 'tall' : 'wide') : opt.frame;
@@ -733,7 +753,7 @@
   }
 
   // for checking by hand in the console: where the motes are on screen, and how fast they move
-  window.dustLab = { opt, trace, motes: () => ({ N, sx, sy, sd, vx, vy, vz, ee }) };
+  window.dustLab = { opt, trace, motes: () => ({ N, sx, sy, sd, vx, vy, vz, ee }), lit: () => ({ shown, inFront }) };
 
   new ResizeObserver(layout).observe(hero);
   fetch(BASE + 'scene.json')

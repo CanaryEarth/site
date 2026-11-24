@@ -347,6 +347,9 @@ a{ color:inherit }
   -webkit-mask-image:linear-gradient(90deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 22%, #000 48%);
           mask-image:linear-gradient(90deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 22%, #000 48%);
 }
+/* the motes nearer the lens than the words (dust.js): over them, at full
+   strength, as if the words hung in the air a little in front of the Canary */
+.hero-dust.hero-dust--front{ z-index:1; -webkit-mask-image:none; mask-image:none }
 /* The words line up with the page's column (the header's links) until
    the screen is so wide the column would walk into the Canary, which is
    always about 40% across the picture; from there they keep 10% from the
