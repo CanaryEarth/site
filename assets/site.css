@@ -341,15 +341,13 @@ a{ color:inherit }
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
   background:linear-gradient(90deg, rgb(8 9 10 / .55), rgb(8 9 10 / .15) 45%, rgb(8 9 10 / 0) 65%);
 }
-/* the dust, fainter where the words are so it does not crowd them */
-.hero-dust{
-  z-index:-1; mix-blend-mode:screen; pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 22%, #000 48%);
-          mask-image:linear-gradient(90deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 22%, #000 48%);
-}
-/* the motes nearer the lens than the words (dust.js): over them, at full
-   strength, as if the words hung in the air a little in front of the Canary */
-.hero-dust.hero-dust--front{ z-index:1; -webkit-mask-image:none; mask-image:none }
+/* the dust (dust.js draws it fainter behind the words, so it does not
+   crowd them) */
+.hero-dust{ z-index:-1; mix-blend-mode:screen; pointer-events:none }
+/* the motes nearer the lens than the words, over them, as if the words
+   hung in the air in line with the Canary's screen; dust.js sizes and
+   places this one round the words */
+.hero-dust.hero-dust--front{ z-index:1; inset:auto }
 /* The words line up with the page's column (the header's links) until
    the screen is so wide the column would walk into the Canary, which is
    always about 40% across the picture; from there they keep 10% from the
@@ -375,10 +373,6 @@ a{ color:inherit }
   .hero--sun{ align-items:flex-start }
   .hero-pic{ object-position:50% 100% }
   .hero--sun::before{ background:linear-gradient(180deg, rgb(8 9 10 / .6), rgb(8 9 10 / .2) 45%, rgb(8 9 10 / 0) 62%) }
-  .hero-dust{
-    -webkit-mask-image:linear-gradient(180deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 20%, #000 50%);
-            mask-image:linear-gradient(180deg, rgb(0 0 0 / .3), rgb(0 0 0 / .3) 20%, #000 50%);
-  }
   .hero-copy{ padding-inline:1.25rem; padding-block:calc(var(--head-h) + var(--s-5)) var(--s-6) }
   .hero--sun .lede{ max-width:34rem }
 }

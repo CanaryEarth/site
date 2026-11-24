@@ -10,9 +10,15 @@
    the browser chose from its <picture> (the dust follows it, -tall or -wide, and its object-position), a pause button
    (data-dust-pause), and no work while the hero is off screen.
 
-   A second canvas (data-dust-front), above the hero's words, takes the motes nearer the lens than the words' plane,
-   which stands a little in front of the Canary's screen (FRONT). So some of the dust drifts in front of the words
-   and the rest behind them, as if they hung in the room's air. Without one, every mote is drawn behind. */
+   A second canvas (data-dust-front), above the hero's words (data-dust-words), takes the motes nearer the lens than
+   the words' plane, which stands in line with the Canary's screen (FRONT). So some of the dust drifts in front of the
+   words and the rest behind them, as if they hung in the room's air. The motes behind are fainter across the words
+   (VEIL), so they do not crowd them. Without a front canvas, every mote is drawn behind.
+
+   Kept light: the motes are drawn with WebGL, every mote on a canvas in one call (a 2D canvas, one call a mote, where
+   the browser has no WebGL, or with ?dust2d in the address to compare); the frame rate drops to 30 while the air is
+   calm (the drift is slow), and is full only for a moment after a stir; the room's swirls are worked out for a
+   quarter of the motes each frame, as they change slowly; and the front canvas covers only the words. */
 (() => {
   'use strict';
 
@@ -22,9 +28,8 @@
   const BASE = hero.dataset.dust || '';
   const img = hero.querySelector('[data-dust-img]');
   const cv = hero.querySelector('[data-dust-canvas]');
-  const ctx = cv.getContext('2d');
   const cvF = hero.querySelector('[data-dust-front]');
-  const ctxF = cvF ? cvF.getContext('2d') : null;
+  const words = hero.querySelector('[data-dust-words]');
   const read = document.getElementById('read');
   const note = document.getElementById('note');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,9 +63,19 @@
   const KICK_GAIN = 0.55;           // the kick on a mote, against the sun
   const FADE_IN = 1.6;              // seconds: a mote that has just been placed appears gently
   // The words' plane, as a fraction of the distance from the lens to the Canary's screen (where the lens focuses):
-  // motes nearer than this are drawn in front of the words. 0.9 puts them 4 cm in front of the screen in the wide
-  // frame, 3 cm in the tall one. data-dust-plane on the hero can change it.
-  const FRONT = parseFloat(hero.dataset.dustPlane || '0.9');
+  // motes nearer than this are drawn in front of the words. 1: in line with the screen (his choice, 23 November).
+  // data-dust-plane on the hero can change it.
+  const FRONT = parseFloat(hero.dataset.dustPlane || '1');
+  // Behind the words the dust is this faint, out to the first fraction of the hero's width (its height, in the tall
+  // frame, where the words sit at the top), and full strength from the second.
+  const VEIL = { faint: 0.3, wide: [0.22, 0.48], tall: [0.20, 0.50] };
+  const WORDS_MARGIN = 24;          // CSS px round the words where a near mote is drawn over them
+  const FRONT_PAD = 96;             // and the front canvas's room beyond that, for the biggest blurred discs
+
+  // ---- the frame rate ----
+  const FPS_CALM = 30;              // the drift is slow: 30 frames a second look the same, for half the work
+  const FPS_STIR = 60;              // a quick cursor gets the full rate
+  const STIR_HOLD = 2;              // seconds at the full rate after the last stir, while the stirred air settles
 
   // ---- the air ----
   const DRIFT = [0.0012, 0.0006, 0.0010];   // m/s: a slow drift, rising a little in the warm light
@@ -79,13 +94,20 @@
   let frameKey = '';
   let dpr = 1, cw = 0, ch = 0, sc = 1, ox = 0, oy = 0;
   let N = 0;
-  let px, py, pz, vx, vy, vz, jx, jy, jz, rr, ee, age, tw, tf, ta, sx, sy, sd, ang, spin, op, sk, bk;
-  let t = 0, last = 0, raf = 0, fps = 60, drawn = 0, shown = 0, inFront = 0;
+  let px, py, pz, vx, vy, vz, jx, jy, jz, rr, ee, age, tw, tf, ta, sx, sy, sd, ang, spin, op, sk, bk, fwx, fwy, fwz;
+  let t = 0, last = 0, raf = 0, fps = 60, drawn = 0, shown = 0, inFront = 0, tick = 0, lively = -1;
+  // where the words are, in CSS px within the hero: near motes inside `route` go on the front canvas
+  const fr = { route: [0, 0, 0, 0] };
+  let veilKey = 'wide';
   const still = () => reduce.matches || (!LAB && (opt.paused || !inView));
 
   // ---- small helpers ----
   const sstep = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
   const gauss = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) * 1.732;
+  // a table of them, read from a fresh random place each frame: the wander needs three a mote a frame
+  const GN = 1 << 16, GT = new Float32Array(GN);
+  for (let i = 0; i < GN; i++) GT[i] = gauss();
+  let gi = 0;
   function mulberry(a) {
     return () => {
       a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -261,8 +283,19 @@
     const F = () => new Float32Array(N);
     px = F(); py = F(); pz = F(); vx = F(); vy = F(); vz = F(); jx = F(); jy = F(); jz = F();
     rr = F(); ee = F(); age = F(); tw = F(); tf = F(); ta = F(); sx = F(); sy = F(); sd = F();
-    ang = F(); spin = F(); op = F(); sk = new Uint8Array(N); bk = new Uint8Array(N);
+    ang = F(); spin = F(); op = F(); sk = new Uint8Array(N); bk = new Uint8Array(N); fwx = F(); fwy = F(); fwz = F();
     for (let i = 0; i < N; i++) place(i, true);
+  }
+  // The room's swirls where mote i is now. They change over tens of centimetres and seconds, so each mote's is
+  // worked out every fourth frame (and when it is placed) and kept in between.
+  function flow(i) {
+    const x = px[i], y = py[i], z = pz[i];
+    let ux = 0, uy = 0, uz = 0;
+    for (let m = 0; m < MODES.length; m++) {
+      const o = MODES[m], c = Math.cos(o.kx * x + o.ky * y + o.kz * z + o.w * t + o.p) * o.u;
+      ux += c * o.fx; uy += c * o.fy; uz += c * o.fz;
+    }
+    fwx[i] = ux; fwy[i] = uy; fwz[i] = uz;
   }
   function place(i, settled) {
     let x, y, z, n = 0;
@@ -272,6 +305,7 @@
       z = BOX.z0 + Math.random() * (BOX.z1 - BOX.z0);
     } while (!keep(x, y, z) && ++n < 400);
     px[i] = x; py[i] = y; pz[i] = z;
+    flow(i);
     sx[i] = ox + P3[0] * sc; sy[i] = oy + P3[1] * sc; sd[i] = P3[2];
     vx[i] = vy[i] = vz[i] = jx[i] = jy[i] = jz[i] = ee[i] = 0;
     age[i] = settled ? FADE_IN : 0;
@@ -328,21 +362,21 @@
   // ---- one step of the air ----
   function step(dt) {
     const st = sweep();
+    if (st) lively = t + STIR_HOLD;
     const calm = Math.exp(-dt / SETTLE_BACK), ecalm = Math.exp(-dt / 2), jk = Math.exp(-dt);
     const jsig = Math.sqrt(1 - jk * jk);
     const cr = C.right, cu = C.up, cb = C.back;
+    const phase = tick++ & 3, GM = GN - 1;
+    gi = (Math.random() * GN) | 0;
     for (let i = 0; i < N; i++) {
       const x = px[i], y = py[i], z = pz[i];
       const big = rr[i] / R_MAX;
-      let ux = DRIFT[0], uy = DRIFT[1], uz = DRIFT[2] - SETTLE * big * big;
-      for (let m = 0; m < MODES.length; m++) {
-        const o = MODES[m], c = Math.cos(o.kx * x + o.ky * y + o.kz * z + o.w * t + o.p) * o.u;
-        ux += c * o.fx; uy += c * o.fy; uz += c * o.fz;
-      }
+      if ((i & 3) === phase) flow(i);
+      const ux = DRIFT[0] + fwx[i], uy = DRIFT[1] + fwy[i], uz = DRIFT[2] - SETTLE * big * big + fwz[i];
       const js = (JITTER + 0.012 * ee[i]) * jsig;
-      jx[i] = jx[i] * jk + js * gauss();
-      jy[i] = jy[i] * jk + js * gauss();
-      jz[i] = jz[i] * jk + js * gauss();
+      jx[i] = jx[i] * jk + js * GT[gi = (gi + 1) & GM];
+      jy[i] = jy[i] * jk + js * GT[gi = (gi + 1) & GM];
+      jz[i] = jz[i] * jk + js * GT[gi = (gi + 1) & GM];
       if (st && sd[i] > NEAR) {
         // how far the mote sits, on screen, from the cursor's path this frame
         const qx = sx[i] - st.ax, qy = sy[i] - st.ay;
@@ -475,33 +509,238 @@
       }
     }
   }
-  // Stamps a shape on canvas g centred at (x, y), w across its own length and h across its width, turned by a.
-  function stamp(g, img, x, y, w, h, a, alpha) {
-    if (alpha < 0.004) return;
-    const c = Math.cos(a), s = Math.sin(a);
-    g.setTransform(dpr * c * w, dpr * s * w, -dpr * s * h, dpr * c * h, dpr * x, dpr * y);
-    g.globalAlpha = alpha > 1 ? 1 : alpha;
-    g.drawImage(img, -0.5, -0.5, 1, 1);
+  // All the shapes on one canvas, a little apart: WebGL draws every mote from it in one call.
+  const ATLAS = (() => {
+    const all = [...SPECKS, ...DISCS.flatMap((d) => [d.soft, d.crisp])];
+    const W = 1024, GAP = 4;
+    let x = GAP, y = GAP, row = 0;
+    for (const s of all) {
+      const n = s.c.width;
+      if (x + n + GAP > W) { x = GAP; y += row + GAP; row = 0; }
+      s.x = x; s.y = y; s.n = n;
+      x += n + GAP; row = Math.max(row, n);
+    }
+    const a = canvas(W);
+    a.height = y + row + GAP;
+    const g = a.getContext('2d');
+    for (const s of all) g.drawImage(s.c, s.x, s.y);
+    return a;
+  })();
+  // ---- the canvases ----
+  // Each canvas is a surface. With WebGL, a stamp is nine numbers in a list, and the whole list is drawn in one call,
+  // each mote a little square of the atlas, turned and stretched on the graphics card. Without, the 2D canvas stamps
+  // them one by one. Both add the light up ('lighter'), so the picture is the same.
+  const FORCE_2D = /[?&]dust2d\b/.test(location.search);
+  const VS = `#version 300 es
+in vec2 corner;
+in vec4 pos;      // centre x, y; length, width (CSS px)
+in vec2 turn;     // angle, alpha
+in vec3 cell;     // the shape's corner in the atlas, and its size (atlas px)
+uniform vec2 view, atlas;
+out vec2 uv;
+out float alpha;
+void main() {
+  float c = cos(turn.x), s = sin(turn.x);
+  vec2 q = corner * pos.zw;
+  vec2 p = pos.xy + vec2(c * q.x - s * q.y, s * q.x + c * q.y);
+  gl_Position = vec4(p.x / view.x * 2.0 - 1.0, 1.0 - p.y / view.y * 2.0, 0.0, 1.0);
+  uv = (cell.xy + (corner + 0.5) * cell.z) / atlas;
+  alpha = turn.y;
+}`;
+  const FS = `#version 300 es
+precision highp float;
+uniform sampler2D tex;
+in vec2 uv;
+in float alpha;
+out vec4 color;
+void main() { color = texture(tex, uv) * alpha; }`;
+  const STRIDE = 9;
+
+  function glSurface(canvas) {
+    const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false,
+                                             stencil: false, failIfMajorPerformanceCaveat: true });
+    if (!gl) return null;
+    let prog, vao, ibuf, uView, cap = 0, data = new Float32Array(4096 * STRIDE);
+    function init() {
+      const shader = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+      prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      gl.useProgram(prog);
+      vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      const quad = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5]), gl.STATIC_DRAW);
+      const at = (name) => gl.getAttribLocation(prog, name);
+      gl.enableVertexAttribArray(at('corner'));
+      gl.vertexAttribPointer(at('corner'), 2, gl.FLOAT, false, 0, 0);
+      ibuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, ibuf);
+      cap = data.length / STRIDE;
+      gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+      for (const [name, size, off] of [['pos', 4, 0], ['turn', 2, 4], ['cell', 3, 6]]) {
+        gl.enableVertexAttribArray(at(name));
+        gl.vertexAttribPointer(at(name), size, gl.FLOAT, false, STRIDE * 4, off * 4);
+        gl.vertexAttribDivisor(at(name), 1);
+      }
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ATLAS);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(gl.getUniformLocation(prog, 'tex'), 0);
+      gl.uniform2f(gl.getUniformLocation(prog, 'atlas'), ATLAS.width, ATLAS.height);
+      uView = gl.getUniformLocation(prog, 'view');
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      return true;
+    }
+    if (!init()) { console.warn('dust: WebGL shaders failed', gl.getProgramInfoLog(prog)); return null; }
+    canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+    canvas.addEventListener('webglcontextrestored', () => { init(); draw(); });
+    let n = 0, clip = null;
+    const me = {
+      canvas, o: [0, 0], w: 1, h: 1,
+      resize(w, h) { me.w = w; me.h = h; canvas.width = Math.max(1, Math.round(w * dpr)); canvas.height = Math.max(1, Math.round(h * dpr)); },
+      begin(c) { n = 0; clip = c; },
+      stamp(sh, x, y, w, h, a, alpha) {
+        if (alpha < 0.004) return;
+        if ((n + 1) * STRIDE > data.length) { const d = new Float32Array(data.length * 2); d.set(data); data = d; }
+        const j = n++ * STRIDE;
+        data[j] = x - me.o[0]; data[j + 1] = y - me.o[1]; data[j + 2] = w; data[j + 3] = h;
+        data[j + 4] = a; data[j + 5] = alpha > 1 ? 1 : alpha;
+        data[j + 6] = sh.x; data[j + 7] = sh.y; data[j + 8] = sh.n;
+      },
+      end() {
+        if (gl.isContextLost()) return;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.disable(gl.SCISSOR_TEST);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        if (!clip || !n) return;
+        // only over the picture, never the bars round a fitted frame
+        const x0 = Math.round((clip[0] - me.o[0]) * dpr), x1 = Math.round((clip[0] + clip[2] - me.o[0]) * dpr);
+        const y0 = Math.round((clip[1] - me.o[1]) * dpr), y1 = Math.round((clip[1] + clip[3] - me.o[1]) * dpr);
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(x0, canvas.height - y1, Math.max(0, x1 - x0), Math.max(0, y1 - y0));
+        gl.useProgram(prog);
+        gl.bindVertexArray(vao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, ibuf);
+        if (data.length / STRIDE > cap) { cap = data.length / STRIDE; gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW); }
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * STRIDE);
+        gl.uniform2f(uView, me.w, me.h);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+      },
+    };
+    return me;
+  }
+  function flatSurface(canvas) {
+    const g = canvas.getContext('2d');
+    let clip = null;
+    const me = {
+      canvas, g, o: [0, 0], w: 1, h: 1,
+      resize(w, h) { me.w = w; me.h = h; canvas.width = Math.max(1, Math.round(w * dpr)); canvas.height = Math.max(1, Math.round(h * dpr)); },
+      begin(c) {
+        clip = c;
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = 1;
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        if (!clip) return;
+        g.save();
+        g.setTransform(dpr, 0, 0, dpr, -dpr * me.o[0], -dpr * me.o[1]);
+        g.beginPath();
+        g.rect(clip[0], clip[1], clip[2], clip[3]);    // only over the picture, never the bars round a fitted frame
+        g.clip();
+        g.globalCompositeOperation = 'lighter';
+      },
+      // shape sh centred at (x, y), w across its own length and h across its width, turned by a (x, y: CSS px in the hero)
+      stamp(sh, x, y, w, h, a, alpha) {
+        if (alpha < 0.004) return;
+        const c = Math.cos(a), sn = Math.sin(a);
+        g.setTransform(dpr * c * w, dpr * sn * w, -dpr * sn * h, dpr * c * h, dpr * (x - me.o[0]), dpr * (y - me.o[1]));
+        g.globalAlpha = alpha > 1 ? 1 : alpha;
+        g.drawImage(ATLAS, sh.x, sh.y, sh.n, sh.n, -0.5, -0.5, 1, 1);
+      },
+      end() {
+        if (!clip) return;
+        g.restore();
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = 1;
+      },
+    };
+    return me;
+  }
+  // WebGL if it works on this canvas; if it fails after taking the canvas, a fresh copy of the canvas gets the 2D one
+  function surface(canvas) {
+    if (!FORCE_2D) {
+      try {
+        const s = glSurface(canvas);
+        if (s) return s;
+      } catch (e) { console.warn('dust: WebGL failed, drawing in 2D', e); }
+      if (canvas.getContext('2d') === null) {
+        const fresh = canvas.cloneNode(false);
+        canvas.replaceWith(fresh);
+        canvas = fresh;
+      }
+    }
+    return flatSurface(canvas);
+  }
+  const main = surface(cv);
+  const front = cvF ? surface(cvF) : null;
+  const surfaces = front ? [main, front] : [main];
+
+  // the lab's overlays (the unseen motes, the scene's outlines) are lines and dots: a 2D canvas, over WebGL's
+  let over2d = null;
+  function overlay() {
+    if (main.g) return main.g;
+    if (!over2d) {
+      const c = document.createElement('canvas');
+      c.setAttribute('aria-hidden', 'true');
+      main.canvas.after(c);
+      over2d = c.getContext('2d');
+      sizeOverlay();
+    }
+    return over2d;
+  }
+  function sizeOverlay() {
+    if (over2d) { over2d.canvas.width = Math.round(cw * dpr); over2d.canvas.height = Math.round(ch * dpr); }
   }
 
-  const layers = () => (ctxF ? [ctx, ctxF] : [ctx]);
+  // how much of a mote behind the words shows, at (X, Y)
+  function veil(X, Y) {
+    if (LAB || !front) return 1;
+    const [a, b] = VEIL[veilKey], u = veilKey === 'tall' ? Y / ch : X / cw;
+    return u <= a ? VEIL.faint : u >= b ? 1 : VEIL.faint + ((1 - VEIL.faint) * (u - a)) / (b - a);
+  }
   function draw() {
-    for (const g of layers()) {
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.globalCompositeOperation = 'source-over';
-      g.globalAlpha = 1;
-      g.clearRect(0, 0, cw, ch);
-    }
     drawn = 0; inFront = 0;
-    if (opt.ref || !C) return;
-    const gain = GAIN * opt.glow, k = C.fpx * sc, cam = C.t, plane = C.focus * FRONT;
-    for (const g of layers()) {
-      g.save();
-      g.beginPath();
-      g.rect(ox, oy, C.W * sc, C.H * sc);         // only over the picture, never the bars round a fitted frame
-      g.clip();
-      g.globalCompositeOperation = 'lighter';
+    const on = !opt.ref && C;
+    const clip = on ? [ox, oy, C.W * sc, C.H * sc] : null;
+    for (const f of surfaces) f.begin(clip);
+    if (on) motes();
+    for (const f of surfaces) f.end();
+    shown = drawn;
+    if (over2d) { over2d.setTransform(1, 0, 0, 1, 0, 0); over2d.clearRect(0, 0, over2d.canvas.width, over2d.canvas.height); }
+    if (on && (opt.unlit || opt.geo)) {
+      const g = overlay();
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (opt.unlit) {                          // where the unseen motes are: the air kept moving round the beams
+        g.fillStyle = 'rgba(120, 200, 255, 0.45)';
+        for (let i = 0; i < N; i++) if (sd[i] > NEAR) g.fillRect(sx[i] - 0.75, sy[i] - 0.75, 1.5, 1.5);
+      }
+      if (opt.geo) geometry(g);
     }
+  }
+  function motes() {
+    const gain = GAIN * opt.glow, k = C.fpx * sc, cam = C.t, plane = C.focus * FRONT;
+    const [rx0, ry0, rx1, ry1] = fr.route;
     for (let i = 0; i < N; i++) {
       const x = px[i], y = py[i], z = pz[i];
       if (!project(x, y, z) || !inFrame()) { place(i, false); continue; }
@@ -524,14 +763,18 @@
       let smear = age[i] > 0.1 ? Math.hypot(mdx, mdy) * 0.5 : 0;
       if (smear > 14) smear = 14;
       const moving = smear > 0.6, ma = moving ? Math.atan2(mdy, mdx) : 0;
-      const front = ctxF && d < plane, out = front ? ctxF : ctx;     // in front of the words, or behind them
-      if (front) inFront++;
+      // In front of the words' plane: full strength, and over the words when near them. Behind it: under the
+      // words, and fainter across them.
+      const near = front && d < plane;
+      const out = near && X > rx0 && X < rx1 && Y > ry0 && Y < ry1 ? front : main;
+      const lit = near ? tone : tone * veil(X, Y);
+      if (near) inFront++;
       if (m < 1) {
         const sp = SPECKS[sk[i]], base = (SPECK_PX * R) / SPECK_CORE;
         // it tumbles: its length shortens and lengthens as it turns toward and away from the lens
         const len = base * (0.45 + 0.55 * Math.abs(Math.cos(tw[i] * 0.7 + tf[i] * 0.35 * t)));
-        if (moving) stamp(out, sp.c, X, Y, len + smear * 2, base, ma, (1 - m) * tone * sp.norm * len / (len + smear * 2));
-        else stamp(out, sp.c, X, Y, len, base, ang[i], (1 - m) * tone * sp.norm);
+        if (moving) out.stamp(sp, X, Y, len + smear * 2, base, ma, (1 - m) * lit * sp.norm * len / (len + smear * 2));
+        else out.stamp(sp, X, Y, len, base, ang[i], (1 - m) * lit * sp.norm);
       }
       if (m > 0) {
         const pair = DISCS[bk[i]], base = (DISC_PX * R) / DISC_R;
@@ -542,55 +785,44 @@
         const a = moving ? ma : Math.atan2(ry, rx) + Math.PI / 2;
         const w = moving ? base + smear * 2 : base, keepLight = base / w;
         const crisp = sstep((R - 5) / 9);                             // blade edges only on big blur
-        if (crisp < 1) stamp(out, pair.soft.c, X, Y, w, base * squeeze, a, m * (1 - crisp) * tone * pair.soft.norm * keepLight);
-        if (crisp > 0) stamp(out, pair.crisp.c, X, Y, w, base * squeeze, a, m * crisp * tone * pair.crisp.norm * keepLight);
+        if (crisp < 1) out.stamp(pair.soft, X, Y, w, base * squeeze, a, m * (1 - crisp) * lit * pair.soft.norm * keepLight);
+        if (crisp > 0) out.stamp(pair.crisp, X, Y, w, base * squeeze, a, m * crisp * lit * pair.crisp.norm * keepLight);
       }
       drawn++;
     }
-    for (const g of layers()) {
-      g.restore();
-      g.globalCompositeOperation = 'source-over';
-      g.globalAlpha = 1;
-    }
-    shown = drawn;
-    if (opt.unlit) {                            // where the unseen motes are: the air kept moving round the beams
-      ctx.fillStyle = 'rgba(120, 200, 255, 0.45)';
-      for (let i = 0; i < N; i++) if (sd[i] > NEAR) ctx.fillRect(sx[i] - 0.75, sy[i] - 0.75, 1.5, 1.5);
-    }
-    if (opt.geo) geometry();
   }
 
-  function line(pts) {                          // world points, joined on screen
-    ctx.beginPath();
+  function line(g, pts) {                       // world points, joined on screen
+    g.beginPath();
     let on = false;
     for (const p of pts) {
       if (!project(p[0], p[1], p[2])) { on = false; continue; }
       const X = ox + P3[0] * sc, Y = oy + P3[1] * sc;
-      if (on) ctx.lineTo(X, Y); else ctx.moveTo(X, Y);
+      if (on) g.lineTo(X, Y); else g.moveTo(X, Y);
       on = true;
     }
-    ctx.stroke();
+    g.stroke();
   }
-  function geometry() {
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = '#FFD21E';
+  function geometry(g) {
+    g.lineWidth = 1.5;
+    g.strokeStyle = '#FFD21E';
     const D = S.dev, h = D.h, R = D.R;
     const corner = (a, b, c) => {
       const l = [a * h[0], b * h[1], c * h[2]];
       return [0, 1, 2].map((r) => R[r][0] * l[0] + R[r][1] * l[1] + R[r][2] * l[2] + D.t[r]);
     };
     for (const a of [-1, 1]) for (const b of [-1, 1]) {
-      line([corner(a, b, -1), corner(a, b, 1)]);
-      line([corner(a, -1, b), corner(a, 1, b)]);
-      line([corner(-1, a, b), corner(1, a, b)]);
+      line(g, [corner(a, b, -1), corner(a, b, 1)]);
+      line(g, [corner(a, -1, b), corner(a, 1, b)]);
+      line(g, [corner(-1, a, b), corner(1, a, b)]);
     }
     const w = S.win;
-    ctx.strokeStyle = '#78C8FF';
+    g.strokeStyle = '#78C8FF';
     for (const x of [w.x - 0.025, w.x + 0.025]) {
-      line([[x, w.y0, w.z0], [x, w.y1, w.z0], [x, w.y1, w.z1], [x, w.y0, w.z1], [x, w.y0, w.z0]]);
+      line(g, [[x, w.y0, w.z0], [x, w.y1, w.z0], [x, w.y1, w.z1], [x, w.y0, w.z1], [x, w.y0, w.z0]]);
     }
     for (const k of S.kicks) {
-      line([k.loc, [k.loc[0] + k.axis[0] * 0.8, k.loc[1] + k.axis[1] * 0.8, k.loc[2] + k.axis[2] * 0.8]]);
+      line(g, [k.loc, [k.loc[0] + k.axis[0] * 0.8, k.loc[1] + k.axis[1] * 0.8, k.loc[2] + k.axis[2] * 0.8]]);
     }
   }
 
@@ -601,13 +833,33 @@
     const v = getComputedStyle(el).objectPosition.split(/\s+/).map((t) => (t in words ? words[t] : parseFloat(t) / 100));
     return [isFinite(v[0]) ? v[0] : 0.5, isFinite(v[1]) ? v[1] : 0.5];
   }
+  // The front canvas covers the words' text (its lines, not the full width of their blocks) and a margin, in the hero.
+  function placeFront(hr) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const range = document.createRange();
+    for (const el of words ? words.children : []) {
+      range.selectNodeContents(el);
+      const b = range.getBoundingClientRect();
+      if (!b.width) continue;
+      x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom);
+    }
+    if (x0 === Infinity) { x0 = x1 = hr.left; y0 = y1 = hr.top; }
+    const m = WORDS_MARGIN, p = WORDS_MARGIN + FRONT_PAD;
+    fr.route = [x0 - hr.left - m, y0 - hr.top - m, x1 - hr.left + m, y1 - hr.top + m];
+    const bx0 = Math.max(0, Math.floor(x0 - hr.left - p)), by0 = Math.max(0, Math.floor(y0 - hr.top - p));
+    const bx1 = Math.min(cw, Math.ceil(x1 - hr.left + p)), by1 = Math.min(ch, Math.ceil(y1 - hr.top + p));
+    front.o = [bx0, by0];
+    Object.assign(front.canvas.style, { left: bx0 + 'px', top: by0 + 'px', width: (bx1 - bx0) + 'px', height: (by1 - by0) + 'px' });
+    front.resize(bx1 - bx0, by1 - by0);
+  }
   function layout() {
     if (!S) return;
     const r = hero.getBoundingClientRect();
     cw = r.width; ch = r.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
-    if (cvF) { cvF.width = cv.width; cvF.height = cv.height; }
+    main.resize(cw, ch);
+    sizeOverlay();
+    if (front) placeFront(r);
     let key, fit, pos = [0.5, 0.5];
     if (LAB) {
       key = opt.frame === 'auto' ? (ch > cw ? 'tall' : 'wide') : opt.frame;
@@ -620,6 +872,7 @@
       fit = 'cover';
       pos = objectPosition(img);
     }
+    veilKey = key;
     const fresh = key !== frameKey;
     if (fresh) { frameKey = key; C = camera(S.raw.cams[key]); }
     sc = fit === 'cover' ? Math.max(cw / C.W, ch / C.H) : Math.min(cw / C.W, ch / C.H);
@@ -628,14 +881,23 @@
     if (still()) draw();
   }
 
+  const cost = { step: 0, draw: 0 };          // ms a frame, smoothed (for checking by hand)
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    let dt = last ? (now - last) / 1000 : 1 / 60;
+    const gap = now - last;
+    // 30 frames a second while calm, the full rate (up to 60) for a moment after a stir; a frame that comes too soon
+    // is skipped, and the screen keeps the last one. (2 ms of slack for the display's own timing.)
+    if (last && gap < 1000 / (t < lively ? FPS_STIR : FPS_CALM) - 2) return;
+    let dt = last ? gap / 1000 : 1 / 60;
     last = now;
     if (dt > 0.05) dt = 0.05;
     if (dt > 0) fps = fps * 0.95 + (1 / dt) * 0.05;
+    const t0 = performance.now();
     if (!opt.paused) { t += dt; step(dt); }
+    const t1 = performance.now();
     draw();
+    const t2 = performance.now();
+    cost.step += (t1 - t0 - cost.step) * 0.05; cost.draw += (t2 - t1 - cost.draw) * 0.05;
   }
   function run() {
     cancelAnimationFrame(raf);
@@ -752,10 +1014,27 @@
   toggle('pause', 'paused');
   }
 
-  // for checking by hand in the console: where the motes are on screen, and how fast they move
-  window.dustLab = { opt, trace, motes: () => ({ N, sx, sy, sd, vx, vy, vz, ee }), lit: () => ({ shown, inFront }) };
+  // for checking by hand in the console: where the motes are on screen, and how fast they move; how many are lit and
+  // in front of the words; whether WebGL draws them; and what a frame costs (bench: n steps, then n draws, ms each)
+  window.dustLab = {
+    opt, trace, gl: !main.g,
+    motes: () => ({ N, sx, sy, sd, vx, vy, vz, ee }),
+    lit: () => ({ shown, inFront }),
+    cost: () => ({ N, fps: Math.round(fps), step: +cost.step.toFixed(2), draw: +cost.draw.toFixed(2) }),
+    bench(n = 120) {
+      const a = performance.now();
+      for (let k = 0; k < n; k++) { t += 1 / 60; step(1 / 60); }
+      const b = performance.now();
+      for (let k = 0; k < n; k++) draw();
+      const c = performance.now();
+      return { step: +((b - a) / n).toFixed(3), draw: +((c - b) / n).toFixed(3) };
+    },
+  };
 
-  new ResizeObserver(layout).observe(hero);
+  const ro = new ResizeObserver(layout);
+  ro.observe(hero);
+  if (words) ro.observe(words);                 // the words can reflow without the hero changing size
+  if (document.fonts) document.fonts.ready.then(layout);
   fetch(BASE + 'scene.json')
     .then((r) => r.json())
     .then((s) => { S = prep(s); layout(); run(); })
