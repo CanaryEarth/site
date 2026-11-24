@@ -10,15 +10,12 @@
    the browser chose from its <picture> (the dust follows it, -tall or -wide, and its object-position), a pause button
    (data-dust-pause), and no work while the hero is off screen.
 
-   A second canvas (data-dust-front), above the hero's words (data-dust-words), takes the motes nearer the lens than
-   the words' plane, which stands in line with the Canary's screen (FRONT). So some of the dust drifts in front of the
-   words and the rest behind them, as if they hung in the room's air. The motes behind are fainter across the words
-   (VEIL), so they do not crowd them. Without a front canvas, every mote is drawn behind.
+   On the site the dust is fainter behind the words (VEIL), so it does not crowd them.
 
    Kept light: the motes are drawn with WebGL, every mote on a canvas in one call (a 2D canvas, one call a mote, where
    the browser has no WebGL, or with ?dust2d in the address to compare); the frame rate drops to 30 while the air is
    calm (the drift is slow), and is full only for a moment after a stir; the room's swirls are worked out for a
-   quarter of the motes each frame, as they change slowly; and the front canvas covers only the words. */
+   quarter of the motes each frame, as they change slowly. */
 (() => {
   'use strict';
 
@@ -28,8 +25,6 @@
   const BASE = hero.dataset.dust || '';
   const img = hero.querySelector('[data-dust-img]');
   const cv = hero.querySelector('[data-dust-canvas]');
-  const cvF = hero.querySelector('[data-dust-front]');
-  const words = hero.querySelector('[data-dust-words]');
   const read = document.getElementById('read');
   const note = document.getElementById('note');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -62,15 +57,9 @@
   const GAIN = 4.0;                 // a sunlit mote, against the white of the page (matched by eye to the render)
   const KICK_GAIN = 0.55;           // the kick on a mote, against the sun
   const FADE_IN = 1.6;              // seconds: a mote that has just been placed appears gently
-  // The words' plane, as a fraction of the distance from the lens to the Canary's screen (where the lens focuses):
-  // motes nearer than this are drawn in front of the words. 1: in line with the screen (his choice, 23 November).
-  // data-dust-plane on the hero can change it.
-  const FRONT = parseFloat(hero.dataset.dustPlane || '1');
   // Behind the words the dust is this faint, out to the first fraction of the hero's width (its height, in the tall
   // frame, where the words sit at the top), and full strength from the second.
   const VEIL = { faint: 0.3, wide: [0.22, 0.48], tall: [0.20, 0.50] };
-  const WORDS_MARGIN = 24;          // CSS px round the words where a near mote is drawn over them
-  const FRONT_PAD = 96;             // and the front canvas's room beyond that, for the biggest blurred discs
 
   // ---- the frame rate ----
   const FPS_CALM = 30;              // the drift is slow: 30 frames a second look the same, for half the work
@@ -95,9 +84,7 @@
   let dpr = 1, cw = 0, ch = 0, sc = 1, ox = 0, oy = 0;
   let N = 0;
   let px, py, pz, vx, vy, vz, jx, jy, jz, rr, ee, age, tw, tf, ta, sx, sy, sd, ang, spin, op, sk, bk, fwx, fwy, fwz;
-  let t = 0, last = 0, raf = 0, fps = 60, drawn = 0, shown = 0, inFront = 0, tick = 0, lively = -1;
-  // where the words are, in CSS px within the hero: near motes inside `route` go on the front canvas
-  const fr = { route: [0, 0, 0, 0] };
+  let t = 0, last = 0, raf = 0, fps = 60, drawn = 0, shown = 0, tick = 0, lively = -1;
   let veilKey = 'wide';
   const still = () => reduce.matches || (!LAB && (opt.paused || !inView));
 
@@ -606,14 +593,14 @@ void main() { color = texture(tex, uv) * alpha; }`;
     canvas.addEventListener('webglcontextrestored', () => { init(); draw(); });
     let n = 0, clip = null;
     const me = {
-      canvas, o: [0, 0], w: 1, h: 1,
+      canvas, w: 1, h: 1,
       resize(w, h) { me.w = w; me.h = h; canvas.width = Math.max(1, Math.round(w * dpr)); canvas.height = Math.max(1, Math.round(h * dpr)); },
       begin(c) { n = 0; clip = c; },
       stamp(sh, x, y, w, h, a, alpha) {
         if (alpha < 0.004) return;
         if ((n + 1) * STRIDE > data.length) { const d = new Float32Array(data.length * 2); d.set(data); data = d; }
         const j = n++ * STRIDE;
-        data[j] = x - me.o[0]; data[j + 1] = y - me.o[1]; data[j + 2] = w; data[j + 3] = h;
+        data[j] = x; data[j + 1] = y; data[j + 2] = w; data[j + 3] = h;
         data[j + 4] = a; data[j + 5] = alpha > 1 ? 1 : alpha;
         data[j + 6] = sh.x; data[j + 7] = sh.y; data[j + 8] = sh.n;
       },
@@ -625,8 +612,8 @@ void main() { color = texture(tex, uv) * alpha; }`;
         gl.clear(gl.COLOR_BUFFER_BIT);
         if (!clip || !n) return;
         // only over the picture, never the bars round a fitted frame
-        const x0 = Math.round((clip[0] - me.o[0]) * dpr), x1 = Math.round((clip[0] + clip[2] - me.o[0]) * dpr);
-        const y0 = Math.round((clip[1] - me.o[1]) * dpr), y1 = Math.round((clip[1] + clip[3] - me.o[1]) * dpr);
+        const x0 = Math.round(clip[0] * dpr), x1 = Math.round((clip[0] + clip[2]) * dpr);
+        const y0 = Math.round(clip[1] * dpr), y1 = Math.round((clip[1] + clip[3]) * dpr);
         gl.enable(gl.SCISSOR_TEST);
         gl.scissor(x0, canvas.height - y1, Math.max(0, x1 - x0), Math.max(0, y1 - y0));
         gl.useProgram(prog);
@@ -644,7 +631,7 @@ void main() { color = texture(tex, uv) * alpha; }`;
     const g = canvas.getContext('2d');
     let clip = null;
     const me = {
-      canvas, g, o: [0, 0], w: 1, h: 1,
+      canvas, g, w: 1, h: 1,
       resize(w, h) { me.w = w; me.h = h; canvas.width = Math.max(1, Math.round(w * dpr)); canvas.height = Math.max(1, Math.round(h * dpr)); },
       begin(c) {
         clip = c;
@@ -654,7 +641,7 @@ void main() { color = texture(tex, uv) * alpha; }`;
         g.clearRect(0, 0, canvas.width, canvas.height);
         if (!clip) return;
         g.save();
-        g.setTransform(dpr, 0, 0, dpr, -dpr * me.o[0], -dpr * me.o[1]);
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
         g.beginPath();
         g.rect(clip[0], clip[1], clip[2], clip[3]);    // only over the picture, never the bars round a fitted frame
         g.clip();
@@ -664,7 +651,7 @@ void main() { color = texture(tex, uv) * alpha; }`;
       stamp(sh, x, y, w, h, a, alpha) {
         if (alpha < 0.004) return;
         const c = Math.cos(a), sn = Math.sin(a);
-        g.setTransform(dpr * c * w, dpr * sn * w, -dpr * sn * h, dpr * c * h, dpr * (x - me.o[0]), dpr * (y - me.o[1]));
+        g.setTransform(dpr * c * w, dpr * sn * w, -dpr * sn * h, dpr * c * h, dpr * x, dpr * y);
         g.globalAlpha = alpha > 1 ? 1 : alpha;
         g.drawImage(ATLAS, sh.x, sh.y, sh.n, sh.n, -0.5, -0.5, 1, 1);
       },
@@ -693,8 +680,6 @@ void main() { color = texture(tex, uv) * alpha; }`;
     return flatSurface(canvas);
   }
   const main = surface(cv);
-  const front = cvF ? surface(cvF) : null;
-  const surfaces = front ? [main, front] : [main];
 
   // the lab's overlays (the unseen motes, the scene's outlines) are lines and dots: a 2D canvas, over WebGL's
   let over2d = null;
@@ -715,17 +700,16 @@ void main() { color = texture(tex, uv) * alpha; }`;
 
   // how much of a mote behind the words shows, at (X, Y)
   function veil(X, Y) {
-    if (LAB || !front) return 1;
+    if (LAB) return 1;
     const [a, b] = VEIL[veilKey], u = veilKey === 'tall' ? Y / ch : X / cw;
     return u <= a ? VEIL.faint : u >= b ? 1 : VEIL.faint + ((1 - VEIL.faint) * (u - a)) / (b - a);
   }
   function draw() {
-    drawn = 0; inFront = 0;
+    drawn = 0;
     const on = !opt.ref && C;
-    const clip = on ? [ox, oy, C.W * sc, C.H * sc] : null;
-    for (const f of surfaces) f.begin(clip);
+    main.begin(on ? [ox, oy, C.W * sc, C.H * sc] : null);
     if (on) motes();
-    for (const f of surfaces) f.end();
+    main.end();
     shown = drawn;
     if (over2d) { over2d.setTransform(1, 0, 0, 1, 0, 0); over2d.clearRect(0, 0, over2d.canvas.width, over2d.canvas.height); }
     if (on && (opt.unlit || opt.geo)) {
@@ -739,8 +723,7 @@ void main() { color = texture(tex, uv) * alpha; }`;
     }
   }
   function motes() {
-    const gain = GAIN * opt.glow, k = C.fpx * sc, cam = C.t, plane = C.focus * FRONT;
-    const [rx0, ry0, rx1, ry1] = fr.route;
+    const gain = GAIN * opt.glow, k = C.fpx * sc, cam = C.t;
     for (let i = 0; i < N; i++) {
       const x = px[i], y = py[i], z = pz[i];
       if (!project(x, y, z) || !inFrame()) { place(i, false); continue; }
@@ -763,18 +746,13 @@ void main() { color = texture(tex, uv) * alpha; }`;
       let smear = age[i] > 0.1 ? Math.hypot(mdx, mdy) * 0.5 : 0;
       if (smear > 14) smear = 14;
       const moving = smear > 0.6, ma = moving ? Math.atan2(mdy, mdx) : 0;
-      // In front of the words' plane: full strength, and over the words when near them. Behind it: under the
-      // words, and fainter across them.
-      const near = front && d < plane;
-      const out = near && X > rx0 && X < rx1 && Y > ry0 && Y < ry1 ? front : main;
-      const lit = near ? tone : tone * veil(X, Y);
-      if (near) inFront++;
+      const lit = tone * veil(X, Y);                   // fainter behind the words
       if (m < 1) {
         const sp = SPECKS[sk[i]], base = (SPECK_PX * R) / SPECK_CORE;
         // it tumbles: its length shortens and lengthens as it turns toward and away from the lens
         const len = base * (0.45 + 0.55 * Math.abs(Math.cos(tw[i] * 0.7 + tf[i] * 0.35 * t)));
-        if (moving) out.stamp(sp, X, Y, len + smear * 2, base, ma, (1 - m) * lit * sp.norm * len / (len + smear * 2));
-        else out.stamp(sp, X, Y, len, base, ang[i], (1 - m) * lit * sp.norm);
+        if (moving) main.stamp(sp, X, Y, len + smear * 2, base, ma, (1 - m) * lit * sp.norm * len / (len + smear * 2));
+        else main.stamp(sp, X, Y, len, base, ang[i], (1 - m) * lit * sp.norm);
       }
       if (m > 0) {
         const pair = DISCS[bk[i]], base = (DISC_PX * R) / DISC_R;
@@ -785,8 +763,8 @@ void main() { color = texture(tex, uv) * alpha; }`;
         const a = moving ? ma : Math.atan2(ry, rx) + Math.PI / 2;
         const w = moving ? base + smear * 2 : base, keepLight = base / w;
         const crisp = sstep((R - 5) / 9);                             // blade edges only on big blur
-        if (crisp < 1) out.stamp(pair.soft, X, Y, w, base * squeeze, a, m * (1 - crisp) * lit * pair.soft.norm * keepLight);
-        if (crisp > 0) out.stamp(pair.crisp, X, Y, w, base * squeeze, a, m * crisp * lit * pair.crisp.norm * keepLight);
+        if (crisp < 1) main.stamp(pair.soft, X, Y, w, base * squeeze, a, m * (1 - crisp) * lit * pair.soft.norm * keepLight);
+        if (crisp > 0) main.stamp(pair.crisp, X, Y, w, base * squeeze, a, m * crisp * lit * pair.crisp.norm * keepLight);
       }
       drawn++;
     }
@@ -833,25 +811,6 @@ void main() { color = texture(tex, uv) * alpha; }`;
     const v = getComputedStyle(el).objectPosition.split(/\s+/).map((t) => (t in words ? words[t] : parseFloat(t) / 100));
     return [isFinite(v[0]) ? v[0] : 0.5, isFinite(v[1]) ? v[1] : 0.5];
   }
-  // The front canvas covers the words' text (its lines, not the full width of their blocks) and a margin, in the hero.
-  function placeFront(hr) {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    const range = document.createRange();
-    for (const el of words ? words.children : []) {
-      range.selectNodeContents(el);
-      const b = range.getBoundingClientRect();
-      if (!b.width) continue;
-      x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom);
-    }
-    if (x0 === Infinity) { x0 = x1 = hr.left; y0 = y1 = hr.top; }
-    const m = WORDS_MARGIN, p = WORDS_MARGIN + FRONT_PAD;
-    fr.route = [x0 - hr.left - m, y0 - hr.top - m, x1 - hr.left + m, y1 - hr.top + m];
-    const bx0 = Math.max(0, Math.floor(x0 - hr.left - p)), by0 = Math.max(0, Math.floor(y0 - hr.top - p));
-    const bx1 = Math.min(cw, Math.ceil(x1 - hr.left + p)), by1 = Math.min(ch, Math.ceil(y1 - hr.top + p));
-    front.o = [bx0, by0];
-    Object.assign(front.canvas.style, { left: bx0 + 'px', top: by0 + 'px', width: (bx1 - bx0) + 'px', height: (by1 - by0) + 'px' });
-    front.resize(bx1 - bx0, by1 - by0);
-  }
   function layout() {
     if (!S) return;
     const r = hero.getBoundingClientRect();
@@ -859,7 +818,6 @@ void main() { color = texture(tex, uv) * alpha; }`;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     main.resize(cw, ch);
     sizeOverlay();
-    if (front) placeFront(r);
     let key, fit, pos = [0.5, 0.5];
     if (LAB) {
       key = opt.frame === 'auto' ? (ch > cw ? 'tall' : 'wide') : opt.frame;
@@ -1014,12 +972,12 @@ void main() { color = texture(tex, uv) * alpha; }`;
   toggle('pause', 'paused');
   }
 
-  // for checking by hand in the console: where the motes are on screen, and how fast they move; how many are lit and
-  // in front of the words; whether WebGL draws them; and what a frame costs (bench: n steps, then n draws, ms each)
+  // for checking by hand in the console: where the motes are on screen, and how fast they move; how many are lit;
+  // whether WebGL draws them; and what a frame costs (bench: n steps, then n draws, ms each)
   window.dustLab = {
     opt, trace, gl: !main.g,
     motes: () => ({ N, sx, sy, sd, vx, vy, vz, ee }),
-    lit: () => ({ shown, inFront }),
+    lit: () => ({ shown }),
     cost: () => ({ N, fps: Math.round(fps), step: +cost.step.toFixed(2), draw: +cost.draw.toFixed(2) }),
     bench(n = 120) {
       const a = performance.now();
@@ -1033,8 +991,6 @@ void main() { color = texture(tex, uv) * alpha; }`;
 
   const ro = new ResizeObserver(layout);
   ro.observe(hero);
-  if (words) ro.observe(words);                 // the words can reflow without the hero changing size
-  if (document.fonts) document.fonts.ready.then(layout);
   fetch(BASE + 'scene.json')
     .then((r) => r.json())
     .then((s) => { S = prep(s); layout(); run(); })

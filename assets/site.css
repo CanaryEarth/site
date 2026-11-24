@@ -344,10 +344,6 @@ a{ color:inherit }
 /* the dust (dust.js draws it fainter behind the words, so it does not
    crowd them) */
 .hero-dust{ z-index:-1; mix-blend-mode:screen; pointer-events:none }
-/* the motes nearer the lens than the words, over them, as if the words
-   hung in the air in line with the Canary's screen; dust.js sizes and
-   places this one round the words */
-.hero-dust.hero-dust--front{ z-index:1; inset:auto }
 /* The words line up with the page's column (the header's links) until
    the screen is so wide the column would walk into the Canary, which is
    always about 40% across the picture; from there they keep 10% from the
