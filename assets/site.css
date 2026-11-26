@@ -478,7 +478,7 @@ a{ color:inherit }
           mask-image:linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
 }
 .specs-track{
-  list-style:none; margin:0; padding:var(--s-3) 0;
+  list-style:none; margin:0; padding:var(--s-2) 0;   /* his pick (26 November): was --s-3 */
   display:flex; flex-wrap:nowrap; width:max-content;
   gap:0;
 }
