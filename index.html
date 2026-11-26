@@ -323,6 +323,41 @@
         </ul>
       </div>
     </div>
+
+    <!-- Scanner mode (his idea and sketch, 26 November): the RevA on its end, tilted
+         away as its holder sees it, walks through a dark world of line drawings while
+         sources of pollution go by. The screen is the firmware's own scanner, white
+         tubes and no scan lines (his picks), frame by frame. assets/scan.js moves the
+         world and the screen on one clock; a tap on the screen moves to the next
+         quantity, as on the device. tools/scanner-demo.py makes the frames and
+         assets/scan/scan.json; the picture under it all is a still of the demo, for
+         when it cannot run. The words are the redesign's, standing in. -->
+    <div class="scan reveal" data-scan="assets/scan/scan.json">
+      <div class="scan-head">
+        <h3>Hold it up. Sweep the room. Find the source.</h3>
+        <p class="lede">Turn Canary on its end and it becomes a handheld instrument: one reading at a time, live, with a trace of the last thirty, so you can walk towards whatever is making the number climb.</p>
+      </div>
+      <div class="scan-stage">
+        <picture>
+          <source media="(max-width:600px)" srcset="assets/img/scan/poster-phone.webp">
+          <img class="scan-poster" src="assets/img/scan/poster-1120.webp" width="1120" height="630" loading="lazy" decoding="async"
+               alt="Canary held on its end in scanner mode beside a lit cigarette drawn in glowing lines: its screen reads 58.7 PM2.5 and the trace is climbing.">
+        </picture>
+        <svg class="scan-world" aria-hidden="true" focusable="false"></svg>
+        <canvas class="scan-screen" width="480" height="800" aria-hidden="true"></canvas>
+        <img class="scan-device" src="assets/img/scan/device-420.webp" loading="lazy" decoding="async" alt="">
+        <button class="scan-tap" type="button"><span class="visually-hidden">Switch the scanner to the next quantity</span></button>
+        <p class="visually-hidden" data-scan-status aria-live="polite">Scanner showing particles.</p>
+      </div>
+      <div class="scan-ctl">
+        <button class="flow-btn" type="button" data-scan-play aria-pressed="false">
+          <span class="visually-hidden" data-label>Pause the scanner demo</span>
+          <svg data-icon-pause width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg data-icon-play width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M8 5.5v13a.5.5 0 0 0 .77.42l10-6.5a.5.5 0 0 0 0-.84l-10-6.5A.5.5 0 0 0 8 5.5z"/></svg>
+        </button>
+        <p class="scan-note">Tap the screen to switch to carbon dioxide or UV, as on the device. Simulated readings, drawn by Canary&rsquo;s own firmware.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1287,5 +1322,6 @@
 
 <script src="assets/site.js" defer></script>
 <script src="assets/dust.js" defer></script>
+<script src="assets/scan.js" defer></script>
 </body>
 </html>
