@@ -6,7 +6,10 @@
    assets/scan/scan.json carries the device's screen corners and horizon (from the render) and the walks: how fast,
    how long, and where each source stands. The same numbers made the readings, so the drawings and the screen agree.
    The frames come as one bit a pixel, each XORed with the one before and gzipped; the hatching the firmware draws is
-   turned into the grey it stands for, as tools/six-screens.py does for the Six things screens. */
+   turned into the grey it stands for, as tools/six-screens.py does for the Six things screens. The page is drawn
+   480 x 800 off screen, then scaled down with the browser's best filter to about the size it shows at, so the
+   perspective has next to no shrinking left to do: shrunk by the transform alone, the bitmap broke up (user,
+   26 November). No pause button (his call): it stops off screen, and holds a still when motion is reduced. */
 (function(){
   "use strict";
   var root = document.querySelector("[data-scan]");
@@ -14,10 +17,12 @@
 
   var stage = root.querySelector(".scan-stage"), svg = root.querySelector(".scan-world");
   var canvas = root.querySelector(".scan-screen"), dev = root.querySelector(".scan-device");
-  var tap = root.querySelector(".scan-tap"), play = root.querySelector("[data-scan-play]");
+  var tap = root.querySelector(".scan-tap");
   var status = root.querySelector("[data-scan-status]");
-  var ctx = canvas.getContext("2d");
-  if(!ctx) return;
+  var ctx = canvas.getContext("2d"), full = document.createElement("canvas");
+  full.width = 480; full.height = 800;
+  var fctx = full.getContext("2d"), over = new Image();
+  if(!ctx || !fctx) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var base = root.getAttribute("data-scan").replace(/[^\/]*$/, "");
   var NS = "http://www.w3.org/2000/svg";
@@ -101,13 +106,22 @@
       d[p] = INK[0] + (PAPER[0] - INK[0]) * a; d[p + 1] = INK[1] + (PAPER[1] - INK[1]) * a;
       d[p + 2] = INK[2] + (PAPER[2] - INK[2]) * a; d[p + 3] = 255;
     }
-    ctx.putImageData(img, 0, 0);
+    fctx.putImageData(img, 0, 0);
+    if(over.complete && over.naturalWidth) fctx.drawImage(over, 0, 0);   // the tubes' surround, smoothed once
+    blit();
+  }
+  /* the full page onto the on-screen canvas, at the size it is shown */
+  function blit(){
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(full, 0, 0, canvas.width, canvas.height);
   }
 
   /* ---------- the stage ---------- */
-  /* matrix3d taking the 480 x 800 canvas onto four points: tl, tr, br, bl */
-  function homography(P){
-    var src = [[0, 0], [480, 0], [480, 800], [0, 800]], M = [], b = [], i, r, c, k;
+  /* matrix3d taking a w x h box onto four points: tl, tr, br, bl */
+  function homography(w, h, P){
+    var src = [[0, 0], [w, 0], [w, h], [0, h]], M = [], b = [], i, r, c, k;
     for(i = 0; i < 4; i++){
       var x = src[i][0], y = src[i][1], u = P[i][0], v = P[i][1];
       M.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
@@ -135,7 +149,15 @@
     var c = [p(s.tl), p(s.tr), p(s.br), p(s.bl)], cx = 0, cy = 0;
     c.forEach(function(q){ cx += q[0] / 4; cy += q[1] / 4; });
     // a hair beyond the hole, so no sliver of the stage shows between the picture and the case
-    canvas.style.transform = homography(c.map(function(q){ return [cx + (q[0] - cx) * 1.012, cy + (q[1] - cy) * 1.008]; }));
+    // the canvas at about the size the screen shows at, in device pixels (a little over, never more than the page)
+    var dpr = window.devicePixelRatio || 1;
+    var tall = Math.max(c[3][1] - c[0][1], c[2][1] - c[1][1]), wide = Math.max(c[2][0] - c[3][0], c[1][0] - c[0][0]);
+    var sc = Math.min(1, 1.1 * dpr * Math.max(tall / 800, wide / 480));
+    var cw = Math.max(60, Math.round(480 * sc)), ch = Math.round(cw * 800 / 480);
+    if(canvas.width !== cw){ canvas.width = cw; canvas.height = ch; blit(); }
+    canvas.style.width = cw / dpr + "px"; canvas.style.height = ch / dpr + "px";
+    canvas.style.transform = homography(cw / dpr, ch / dpr,
+      c.map(function(q){ return [cx + (q[0] - cx) * 1.012, cy + (q[1] - cy) * 1.008]; }));
     var xs = c.map(function(q){ return q[0]; }), ys = c.map(function(q){ return q[1]; });
     Object.assign(tap.style, { left: Math.min.apply(0, xs) + "px", top: Math.min.apply(0, ys) + "px",
       width: (Math.max.apply(0, xs) - Math.min.apply(0, xs)) + "px", height: (Math.max.apply(0, ys) - Math.min.apply(0, ys)) + "px" });
@@ -322,15 +344,6 @@
   function start(){ if(running() && !raf){ lastTs = null; raf = requestAnimationFrame(tick); } }
   function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
 
-  function setPaused(p){
-    userPaused = p;
-    play.setAttribute("aria-pressed", String(p));
-    play.querySelector("[data-icon-pause]").style.display = p ? "none" : "";
-    play.querySelector("[data-icon-play]").style.display = p ? "" : "none";
-    play.querySelector("[data-label]").textContent = p ? "Play the scanner demo" : "Pause the scanner demo";
-    if(p) stop(); else start();
-  }
-
   function moment(){                                              // a telling still, for when it is not moving
     var w = cfg.walks[order[cur]];
     if(w.quantity === "UV-B") return 0;
@@ -350,14 +363,14 @@
     load(order[(cur + 1) % order.length]);                        // the one after, ready for the next tap
   }
 
+  over.onload = function(){ if(cfg){ shown = -1; show(); } };     // it may arrive before or after the frames
+  over.src = base + "surround.png";
   fetch(root.getAttribute("data-scan")).then(function(r){ return r.json(); }).then(function(c){
     cfg = c; order = c.order;
     order.forEach(function(n){ walks[n] = {}; });
     layout();
     if("ResizeObserver" in window) new ResizeObserver(function(){ layout(); show(); }).observe(stage);
     tap.addEventListener("click", next);
-    play.addEventListener("click", function(){ setPaused(!userPaused); });
-    setPaused(userPaused);
     if(userPaused) clock = moment();
     load(order[0]).then(function(){
       root.classList.add("is-live");

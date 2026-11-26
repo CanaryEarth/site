@@ -519,15 +519,22 @@ a{ color:inherit }
 /* --- scanner demo ("More than a monitor", assets/scan.js) ---------
    A dark stage of glowing line drawings around the black RevA, its screen the
    firmware's scanner. Until the script has its frames, the still picture shows. */
-.scan{ margin-top:clamp(var(--s-8), 9vw, var(--s-9)); container-type:inline-size }
-.scan-head{ max-width:40rem; margin-bottom:var(--s-6) }
+.scan{
+  margin-top:clamp(var(--s-8), 9vw, var(--s-9));
+  display:grid; gap:var(--s-6) clamp(var(--s-6), 5vw, var(--s-8)); align-items:center;
+}
+.scan-head{ max-width:40rem }
 .scan-head .lede{ margin-top:var(--s-4) }
+.scan-demo{ width:100%; max-width:30rem; justify-self:center }
+/* tall at every width: on a wide screen it stands beside the words, mirroring the photo and words above */
+@media (min-width:900px){
+  .scan{ grid-template-columns:minmax(0, 1fr) minmax(0, 30rem) }
+}
 .scan-stage{
-  position:relative; overflow:hidden; isolation:isolate; aspect-ratio:16 / 9;
+  position:relative; overflow:hidden; isolation:isolate; aspect-ratio:4 / 5;
   border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
   background:radial-gradient(120% 90% at 50% 30%, #12171A 0%, #08090A 70%);
 }
-@container (max-width:559px){ .scan-stage{ aspect-ratio:4 / 5 } }
 .scan-poster{ position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover }
 .scan-world,.scan-screen,.scan-device{ visibility:hidden }
 .scan.is-live .scan-poster{ visibility:hidden }
@@ -538,15 +545,12 @@ a{ color:inherit }
 .scan-src,.scan-smoke{ fill:none; stroke-linecap:round; stroke-linejoin:round }
 .scan-smoke{ stroke-width:1.4 }
 .scan-shade{ fill:rgb(92 225 255 / .045); stroke:rgb(92 225 255 / .22); stroke-dasharray:4 6 }
-.scan-screen{ position:absolute; left:0; top:0; width:480px; height:800px; max-width:none; transform-origin:0 0 }
+.scan-screen{ position:absolute; left:0; top:0; max-width:none; transform-origin:0 0 }
 .scan-device{ position:absolute; max-width:none; pointer-events:none }
 .scan-tap{ position:absolute; display:none; padding:0; border:0; background:none; cursor:pointer; border-radius:8px }
 .scan.is-live .scan-tap{ display:block }
 .scan-tap:focus-visible{ outline:2px solid var(--gold); outline-offset:4px }
-.scan-ctl{ display:flex; align-items:center; gap:var(--s-4); margin-top:var(--s-4) }
-.scan-ctl .flow-btn{ display:none }
-.scan.is-live .scan-ctl .flow-btn{ display:inline-flex }
-.scan-note{ margin:0; color:var(--muted); font-size:.92rem; max-width:44rem }
+.scan-note{ margin:var(--s-4) 0 0; color:var(--muted); font-size:.92rem; text-align:center }
 
 /* --- generic media + text split --------------------------------- */
 .split{ display:grid; gap:clamp(var(--s-6),5vw,var(--s-8)); align-items:center }
