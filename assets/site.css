@@ -1462,7 +1462,8 @@ html:has(.fb[open]){ overflow:hidden }
   transition:background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .flow-btn:hover{ background:var(--ink); border-color:var(--ink); color:var(--cream) }
-.flow-btn--soft{ border-color:var(--line); color:var(--muted); margin-left:var(--s-2) }
+/* pause/play is a button like the arrows, so it looks like them (his call, 26 November); only a little apart */
+.flow-btn--soft{ margin-left:var(--s-2) }
 .flow-dots{ display:flex; align-items:center }
 .flow-dots button{
   width:30px; height:44px; padding:0; border:0; background:none; cursor:pointer;
