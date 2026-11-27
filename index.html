@@ -159,7 +159,9 @@
 </section>
 
 <!-- ============================ WHY =============================== -->
-<section class="section band six" id="why" aria-labelledby="why-h">
+<!-- id "sensors" since "Every reading, plotted." was cut (his call, 27 November): the Sensors links on every page
+     land here, the six measurements -->
+<section class="section band six" id="sensors" aria-labelledby="why-h">
   <div class="wrap">
     <div class="carousel-head carousel-head--center reveal">
       <div class="section-head" style="margin-bottom:0">
@@ -345,227 +347,55 @@
     </div>
 
     <!-- Yours to reconfigure: a sub-heading of its own below scanner mode (his call,
-         26 November); it was the last point under the e-paper display. Words only
-         for now. -->
-    <div class="sub-more reveal">
-      <h3>Yours to reconfigure.</h3>
-      <p class="lede">Build your own screen layouts, choose which readings sit where, and set the units for each reading independently: temperature in &deg;C&nbsp;or&nbsp;&deg;F, pressure in hPa, kPa, inHg or&nbsp;mmHg, particles by mass or&nbsp;count.</p>
-    </div>
-  </div>
-</section>
-
-<!-- =========================== SENSORS ============================ -->
-<section class="section band" id="sensors">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2>Every reading, plotted.</h2>
-      <p class="lede">Sensor modules sourced from Switzerland, Germany and Korea. Each one draws its own 24&#8209;hour trace on the e&#8209;paper screen. <a href="science.html" style="color:var(--sage); text-decoration-color:var(--gold); text-underline-offset:3px">Why these measurements matter</a>.</p>
-    </div>
-
-    <div class="device-stage reveal" data-carousel
-         role="group" aria-roledescription="carousel" aria-label="Canary sensor readouts">
-
-      <div class="device js-only">
-        <div class="device-window">
-          <picture>
-            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-pm-420.webp 420w, assets/img/scr-pm-620.webp 620w, assets/img/scr-pm-900.webp 900w">
-            <img class="device-screen" data-slide="0" data-active src="assets/img/scr-pm-620.jpg"
-                 width="800" height="480" loading="lazy" decoding="async"
-                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-pm-420.jpg 420w, assets/img/scr-pm-620.jpg 620w, assets/img/scr-pm-900.jpg 900w"
-                 alt="Canary showing 2.5 PM10 with a day of particulate history, the fill shaded by particle size band.">
-          </picture>
-          <picture>
-            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-co2-420.webp 420w, assets/img/scr-co2-620.webp 620w, assets/img/scr-co2-900.webp 900w">
-            <img class="device-screen" data-slide="1" src="assets/img/scr-co2-620.jpg"
-                 width="800" height="480" loading="lazy" decoding="async"
-                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-co2-420.jpg 420w, assets/img/scr-co2-620.jpg 620w, assets/img/scr-co2-900.jpg 900w"
-                 alt="Canary showing 497 ppm carbon dioxide, the overnight curve climbing then dropping sharply at 05:00.">
-          </picture>
-          <picture>
-            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-temp-420.webp 420w, assets/img/scr-temp-620.webp 620w, assets/img/scr-temp-900.webp 900w">
-            <img class="device-screen" data-slide="2" src="assets/img/scr-temp-620.jpg"
-                 width="800" height="480" loading="lazy" decoding="async"
-                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-temp-420.jpg 420w, assets/img/scr-temp-620.jpg 620w, assets/img/scr-temp-900.jpg 900w"
-                 alt="Canary showing 26.5&deg;C beside a pinned note about wireless mice arriving tomorrow.">
-          </picture>
-          <picture>
-            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-humidity-420.webp 420w, assets/img/scr-humidity-620.webp 620w, assets/img/scr-humidity-900.webp 900w">
-            <img class="device-screen" data-slide="3" src="assets/img/scr-humidity-620.jpg"
-                 width="800" height="480" loading="lazy" decoding="async"
-                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-humidity-420.jpg 420w, assets/img/scr-humidity-620.jpg 620w, assets/img/scr-humidity-900.jpg 900w"
-                 alt="Canary showing 46.2% relative humidity with the day&rsquo;s curve rising from 43 to 61.">
-          </picture>
-          <picture>
-            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-pressure-420.webp 420w, assets/img/scr-pressure-620.webp 620w, assets/img/scr-pressure-900.webp 900w">
-            <img class="device-screen" data-slide="4" src="assets/img/scr-pressure-620.jpg"
-                 width="800" height="480" loading="lazy" decoding="async"
-                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-pressure-420.jpg 420w, assets/img/scr-pressure-620.jpg 620w, assets/img/scr-pressure-900.jpg 900w"
-                 alt="Canary showing 98.7 kPa ambient pressure with a fair-weather illustration of the Canary bird.">
-          </picture>
-          <picture>
-            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-light-420.webp 420w, assets/img/scr-light-620.webp 620w, assets/img/scr-light-900.webp 900w">
-            <img class="device-screen" data-slide="5" src="assets/img/scr-light-620.jpg"
-                 width="800" height="480" loading="lazy" decoding="async"
-                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-light-420.jpg 420w, assets/img/scr-light-620.jpg 620w, assets/img/scr-light-900.jpg 900w"
-                 alt="Canary showing 0.0 UV-B and 3% luminosity, with the light curve rising through the morning.">
-          </picture>
-          <picture>
-            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-photo-420.webp 420w, assets/img/scr-photo-620.webp 620w, assets/img/scr-photo-900.webp 900w">
-            <img class="device-screen" data-slide="6" src="assets/img/scr-photo-620.jpg"
-                 width="800" height="480" loading="lazy" decoding="async"
-                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-photo-420.jpg 420w, assets/img/scr-photo-620.jpg 620w, assets/img/scr-photo-900.jpg 900w"
-                 alt="Canary displaying a dithered black and white photograph of a bird beside a robot.">
-          </picture>
-          <picture>
-            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-clock-420.webp 420w, assets/img/scr-clock-620.webp 620w, assets/img/scr-clock-900.webp 900w">
-            <img class="device-screen" data-slide="7" src="assets/img/scr-clock-620.jpg"
-                 width="800" height="480" loading="lazy" decoding="async"
-                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-clock-420.jpg 420w, assets/img/scr-clock-620.jpg 620w, assets/img/scr-clock-900.jpg 900w"
-                 alt="Canary showing 6:00 PM and the date, Sunday August 23rd 2026.">
-          </picture>
-          <picture>
-            <source type="image/webp" sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-web-420.webp 420w, assets/img/scr-web-620.webp 620w, assets/img/scr-web-900.webp 900w">
-            <img class="device-screen" data-slide="8" src="assets/img/scr-web-620.jpg"
-                 width="800" height="480" loading="lazy" decoding="async"
-                 sizes="(min-width:820px) 608px, 72vw" srcset="assets/img/scr-web-420.jpg 420w, assets/img/scr-web-620.jpg 620w, assets/img/scr-web-900.jpg 900w"
-                 alt="Canary showing 23&deg;C outside in Willowdale, a waning gibbous moon, twilight ending at 7:07 pm and the day&rsquo;s high and low, with the sign of Libra in the corners, all pulled off the web.">
-          </picture>
-          <span class="device-well" aria-hidden="true"></span>
-        </div>
-        <picture>
-          <source type="image/webp" sizes="(min-width:820px) 720px, 92vw"
-                  srcset="assets/img/device-frame-520.webp 520w, assets/img/device-frame-760.webp 760w, assets/img/device-frame-1100.webp 1100w">
-          <img class="device-frame" src="assets/img/device-frame-760.png" width="948" height="578"
-               decoding="async" sizes="(min-width:820px) 720px, 92vw"
-               srcset="assets/img/device-frame-520.png 520w, assets/img/device-frame-760.png 760w, assets/img/device-frame-1100.png 1100w"
-               alt="" aria-hidden="true">
-        </picture>
+         26 November). Three of his own photos, black prototypes on one table: equals,
+         so a row on a wide screen and a stack on a phone. They stand in until the
+         shoot in shot-list.txt (shot 2) replaces them. -->
+    <div class="sub-more">
+      <div class="sub-more-head reveal">
+        <h3>Yours to reconfigure.</h3>
+        <p class="lede">Put anything on the screen: a photo, a clock, or a layout of your own that pulls live text and pictures from any web page, on the schedule you choose. Set the units for each reading independently: temperature in &deg;C&nbsp;or&nbsp;&deg;F, pressure in hPa, kPa, inHg or&nbsp;mmHg, particles by mass or&nbsp;count.</p>
       </div>
-
-      <div class="no-js-screens">
-        <img src="assets/img/scr-pm-620.jpg" width="800" height="480"
-             loading="lazy" decoding="async" alt="Canary showing 2.5 PM10 with a day of particulate history, the fill shaded by particle size band.">
-        <img src="assets/img/scr-co2-620.jpg" width="800" height="480"
-             loading="lazy" decoding="async" alt="Canary showing 497 ppm carbon dioxide, the overnight curve climbing then dropping sharply at 05:00.">
-        <img src="assets/img/scr-temp-620.jpg" width="800" height="480"
-             loading="lazy" decoding="async" alt="Canary showing 26.5&deg;C beside a pinned note about wireless mice arriving tomorrow.">
-        <img src="assets/img/scr-humidity-620.jpg" width="800" height="480"
-             loading="lazy" decoding="async" alt="Canary showing 46.2% relative humidity with the day&rsquo;s curve rising from 43 to 61.">
-        <img src="assets/img/scr-pressure-620.jpg" width="800" height="480"
-             loading="lazy" decoding="async" alt="Canary showing 98.7 kPa ambient pressure with a fair-weather illustration of the Canary bird.">
-        <img src="assets/img/scr-light-620.jpg" width="800" height="480"
-             loading="lazy" decoding="async" alt="Canary showing 0.0 UV-B and 3% luminosity, with the light curve rising through the morning.">
-        <img src="assets/img/scr-photo-620.jpg" width="800" height="480"
-             loading="lazy" decoding="async" alt="Canary displaying a dithered black and white photograph of a bird beside a robot.">
-        <img src="assets/img/scr-clock-620.jpg" width="800" height="480"
-             loading="lazy" decoding="async" alt="Canary showing 6:00 PM and the date, Sunday August 23rd 2026.">
-        <img src="assets/img/scr-web-620.jpg" width="800" height="480"
-             loading="lazy" decoding="async" alt="Canary showing 23&deg;C outside in Willowdale, a waning gibbous moon, twilight ending at 7:07 pm and the day&rsquo;s high and low, with the sign of Libra in the corners, all pulled off the web.">
-      </div>
-
-      <div class="rd-caps">
-        <div class="rd-cap" data-cap="0" data-active>
-          <span class="sensor-tag">Particulate matter</span>
-          <h3>It counts particles by size.</h3>
-          <p>A dual&#8209;laser sensor sorts what it finds into size bands, PM<sub>1.0</sub> through PM<sub>2.5</sub> to PM<sub>10</sub>. Those bands are the greys in the trace, so the screen shows not just how much is in the air but how big it is. That is what separates kitchen grease from road dust from smoke drifting in off a fire.</p>
-        </div>
-        <div class="rd-cap" data-cap="1">
-          <span class="sensor-tag">Carbon dioxide</span>
-          <h3>Sensitive enough to count the room.</h3>
-          <p>A Swiss laser&#8209;based CO<sub>2</sub> sensor, accurate enough that you can see how many people walked in. On this trace the line climbs all night behind a closed door and falls off a cliff the moment it opens.</p>
-        </div>
-        <div class="rd-cap" data-cap="2">
-          <span class="sensor-tag">Temperature</span>
-          <h3>The screen is yours to arrange.</h3>
-          <p>Readings do not have to fill the whole display. This one gives up part of the screen to a note pinned beside the curve, which is the sort of thing e&#8209;paper is good for: it costs nothing to leave sitting there for a week.</p>
-        </div>
-        <div class="rd-cap" data-cap="3">
-          <span class="sensor-tag">Relative humidity</span>
-          <h3>Reading the room, not the board.</h3>
-          <p>Humidity is easy to get wrong, because electronics make their own heat and dry the air immediately around them. This sensor sits vented and set apart from the warm side of the board. The curve here runs from 43 to 61% across a single day.</p>
-        </div>
-        <div class="rd-cap" data-cap="4">
-          <span class="sensor-tag">Ambient pressure</span>
-          <h3>A full day of barometer.</h3>
-          <p>Most barometers give you a number and a weather symbol. This one plots the whole day, so you see the slope rather than a snapshot, with an illustration that follows the trend and the reading in kilopascals, hectpascals or millibars.</p>
-        </div>
-        <div class="rd-cap" data-cap="5">
-          <span class="sensor-tag">Ultraviolet &amp; light</span>
-          <h3>Sunlight, measured twice.</h3>
-          <p>A true UV&#8209;B sensor, reading the 240&ndash;320&nbsp;nm band directly rather than estimating it from visible light the way most consumer sensors do. Luminosity shares the screen, so you can tell if your office suspiciously illuminates in the dead of night while you're not there.</p>
-        </div>
-        <div class="rd-cap" data-cap="6">
-          <span class="sensor-tag">Photo viewer</span>
-          <h3>A picture frame when you want one.</h3>
-          <p>Take a photo in the app and it lands on your own Canary. Or on one you gave to somebody else, sitting on a shelf across the country. Everything is dithered down to one bit, which is the newsprint look e&#8209;paper does better than any backlit screen in the house.</p>
-        </div>
-        <div class="rd-cap" data-cap="7">
-          <span class="sensor-tag">Clock</span>
-          <h3>And the rest of the time, it is a clock.</h3>
-          <p>Nothing to unlock, nothing to swipe away. When you are not asking it anything, Canary is a quiet desk clock that happens to be logging every reading in the background.</p>
-        </div>
-        <div class="rd-cap" data-cap="8">
-          <span class="sensor-tag">From the web</span>
-          <h3>Or anything you point it at.</h3>
-          <p>Lay out a screen in your browser, then tie any part of it to a page you like: give it the address and the text or image you want. Canary fetches that piece on the schedule you choose, every minute, once a day, a special anniversary, and redraws itself.</p>
-        </div>
-      </div>
-
-      <p class="visually-hidden" data-status role="status" aria-live="polite"></p>
-
-      <div class="rd-controls">
-        <div class="carousel-nav">
-          <button type="button" data-prev><span class="visually-hidden">Previous readout</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          </button>
-        </div>
-        <div class="rd-dots">
-          <button type="button" data-dot="0" aria-current="true">
-            <span class="visually-hidden">Show particulate matter</span>
-          </button>
-          <button type="button" data-dot="1" aria-current="false">
-            <span class="visually-hidden">Show carbon dioxide</span>
-          </button>
-          <button type="button" data-dot="2" aria-current="false">
-            <span class="visually-hidden">Show temperature</span>
-          </button>
-          <button type="button" data-dot="3" aria-current="false">
-            <span class="visually-hidden">Show relative humidity</span>
-          </button>
-          <button type="button" data-dot="4" aria-current="false">
-            <span class="visually-hidden">Show ambient pressure</span>
-          </button>
-          <button type="button" data-dot="5" aria-current="false">
-            <span class="visually-hidden">Show ultraviolet and light</span>
-          </button>
-          <button type="button" data-dot="6" aria-current="false">
-            <span class="visually-hidden">Show photo viewer</span>
-          </button>
-          <button type="button" data-dot="7" aria-current="false">
-            <span class="visually-hidden">Show clock</span>
-          </button>
-          <button type="button" data-dot="8" aria-current="false">
-            <span class="visually-hidden">Show a screen fetched from the web</span>
-          </button>
-        </div>
-        <span class="rd-count" data-count aria-hidden="true"></span>
-        <div class="carousel-nav">
-          <button type="button" data-play aria-pressed="false">
-            <span class="visually-hidden" data-play-label>Pause the readout carousel</span>
-            <svg data-icon-pause width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
-            <svg data-icon-play width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.2-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2z"/></svg>
-          </button>
-          <button type="button" data-next><span class="visually-hidden">Next readout</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
+      <ul class="screens reveal d1">
+        <li>
+          <figure>
+            <picture>
+              <source type="image/webp" sizes="(min-width:760px) 31vw, 92vw"
+                      srcset="assets/img/screens/screen-photo-440.webp 440w, assets/img/screens/screen-photo-880.webp 880w">
+              <img src="assets/img/screens/screen-photo-880.jpg" width="880" height="495" loading="lazy" decoding="async"
+                   alt="A black Canary prototype on a wooden table showing a black-and-white picture of a robot and a crow.">
+            </picture>
+            <figcaption>A photo</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <picture>
+              <source type="image/webp" sizes="(min-width:760px) 31vw, 92vw"
+                      srcset="assets/img/screens/screen-clock-440.webp 440w, assets/img/screens/screen-clock-880.webp 880w">
+              <img src="assets/img/screens/screen-clock-880.jpg" width="880" height="495" loading="lazy" decoding="async"
+                   alt="A black Canary prototype showing the time, 2:49 PM, and the date, Tuesday, November 26th 2024, in large type.">
+            </picture>
+            <figcaption>A clock</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <picture>
+              <source type="image/webp" sizes="(min-width:760px) 31vw, 92vw"
+                      srcset="assets/img/screens/screen-web-440.webp 440w, assets/img/screens/screen-web-880.webp 880w">
+              <img src="assets/img/screens/screen-web-880.jpg" width="880" height="495" loading="lazy" decoding="async"
+                   alt="A black Canary prototype showing a screen of its owner's design: Happy Father's Day over a drawing of a father and two children fishing, with the live temperature, 23&deg;C, and a high mosquito level for Muskoka, Ontario.">
+            </picture>
+            <figcaption>Your own screen, live from the web</figcaption>
+          </figure>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ========================== CAROUSEL ============================ -->
-<section class="section" aria-labelledby="lives-h">
+<section class="section band" aria-labelledby="lives-h">
   <div class="wrap">
     <div class="carousel-head reveal">
       <div>
@@ -745,7 +575,7 @@
     <div class="section-head reveal">
       <p class="eyebrow">Specifications</p>
       <h2>The numbers.</h2>
-      <p class="lede">Seven sensor modules, one e&#8209;paper screen, and a battery that charges over the same USB&#8209;C cable as everything else you own.</p>
+      <p class="lede">Seven sensor modules from Switzerland, Germany and Korea, one e&#8209;paper screen, and a battery that charges over the same USB&#8209;C cable as everything else you own.</p>
     </div>
 
     <!-- 3D model. The library is fetched by site.js only when this nears the
