@@ -551,6 +551,9 @@ a{ color:inherit }
 .scan.is-live .scan-tap{ display:block }
 .scan-tap:focus-visible{ outline:2px solid var(--gold); outline-offset:4px }
 .scan-note{ margin:var(--s-4) 0 0; color:var(--muted); font-size:.92rem; text-align:center }
+/* a further sub-heading of "More than a monitor", words only, spaced from the demo as the demo is from the photo */
+.sub-more{ margin-top:clamp(var(--s-8), 9vw, var(--s-9)); max-width:40rem }
+.sub-more .lede{ margin-top:var(--s-4) }
 
 /* --- generic media + text split --------------------------------- */
 .split{ display:grid; gap:clamp(var(--s-6),5vw,var(--s-8)); align-items:center }
@@ -560,7 +563,9 @@ a{ color:inherit }
 }
 .split-media img{ border-radius:var(--radius-lg); box-shadow:var(--shadow-lg) }
 @media (min-width:900px){
-  .split-media--tall img{ aspect-ratio:4/3; object-fit:cover; object-position:50% 50% }
+  /* the hand photo: trimmed a little at the sides only, centred on the Canary, so all of it shows (his call,
+     26 November; at 4:3 its right edge was cut off) */
+  .split-media--tall img{ aspect-ratio:16/9; object-fit:cover; object-position:66% 50% }
 }
 .split-body .lede{ margin-top:var(--s-4) }
 

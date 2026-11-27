@@ -119,15 +119,22 @@
      "off": 2.5
     },
     {
+     "kind": "cloud",
+     "lane": 0,
+     "at": 0.525,
+     "cut": 0.55,
+     "span": 3.2
+    },
+    {
      "kind": "shelter",
      "lane": 0,
-     "at": 0.7,
+     "at": 0.858,
      "cut": 0.985,
      "span": 3.2
     }
    ],
    "length": 23.04,
-   "start": 0.088
+   "start": -2.012
   }
  },
  "order": [
