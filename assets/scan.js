@@ -107,7 +107,7 @@
       d[p + 2] = INK[2] + (PAPER[2] - INK[2]) * a; d[p + 3] = 255;
     }
     fctx.putImageData(img, 0, 0);
-    if(over.complete && over.naturalWidth) fctx.drawImage(over, 0, 0);   // the tubes' surround, smoothed once
+    if(over.complete && over.naturalWidth) fctx.drawImage(over, 0, 0);   // the tubes' bevel and shadow, from his picture
     blit();
   }
   /* the full page onto the on-screen canvas, at the size it is shown */
