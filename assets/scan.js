@@ -250,12 +250,13 @@
     return s;
   }
 
-  /* the sleeper's Zs, drifting up off the pillow and fading, one after another */
+  /* the sleeper's Zs, drifting slowly up above the breath and fading: two at a time, a new one every 2.88 s, so five
+     to a loop and none jumps when it comes round ("too many and too fast", user, 26 November) */
   function zees(x0, y0, k, toward, t, h){
     var s = "";
-    for(var i = 0; i < 3; i++){
-      var p = (t * 0.42 + i / 3) % 1, z = (3.5 + 5.5 * p) * k;          // each grows as it rises
-      var x = x0 + toward * (2 + 24 * p) * k, y = y0 - (8 + 46 * p) * k;
+    for(var i = 0; i < 2; i++){
+      var p = (t * 5 / 28.8 + i / 2) % 1, z = (3.5 + 5 * p) * k;        // each grows as it rises
+      var x = x0 + toward * (2 + 12 * p) * k, y = y0 - (16 + 44 * p) * k;
       s += '<path d="M' + (x - z).toFixed(1) + ' ' + (y - z).toFixed(1) + ' L' + (x + z).toFixed(1) + ' ' + (y - z).toFixed(1) +
         ' L' + (x - z).toFixed(1) + ' ' + (y + z).toFixed(1) + ' L' + (x + z).toFixed(1) + ' ' + (y + z).toFixed(1) +
         '" opacity="' + Math.sin(Math.PI * p).toFixed(2) + '"/>';
@@ -319,9 +320,9 @@
       if(it.smoke){
         var o = SMOKE[s.kind], sx = q[0] + (s.lane > 0 ? -o[0] : o[0]) * k, sy = q[1] + o[1] * k;
         it.smoke.setAttribute("stroke", mix(h));
-        var bed = s.kind === "bed";
-        it.smoke.setAttribute("opacity", fade * (bed ? 0.6 + 0.4 * h : 0.35 + 0.65 * h));
-        it.smoke.innerHTML = bed ? zees(sx, sy, k, -s.lane, t, h) : wisps(sx, sy, k, -s.lane, 2 + Math.round(h * 4), t, h);
+        it.smoke.setAttribute("opacity", fade * (0.35 + 0.65 * h));
+        it.smoke.innerHTML = wisps(sx, sy, k, -s.lane, 2 + Math.round(h * 4), t, h) +    // the breath: carbon dioxide
+          (s.kind === "bed" ? zees(sx, sy, k, -s.lane, t, h) : "");
       }
     });
     if(uv){
