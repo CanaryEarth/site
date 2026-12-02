@@ -581,13 +581,14 @@
     <!-- 3D model. The library is fetched by site.js only when this nears the
          viewport, so the 1.4MB glb and ~300KB of script cost nothing above.
 
-         The 6 degree lean is baked into the glb's root node, not set here
-         with model-viewer's orientation attribute: that attribute is a viewer
-         setting, so AR received a Canary standing bolt upright while the page
-         showed it leaning back the way it sits on a desk. The upright export
-         is kept at media/MODEL/canary-upright.glb, and tools/bake-tilt.py
-         re-bakes from it. Hotspots ride the root node, so their positions and
-         normals still hold. -->
+         The model is the RevA production CAD (tools/spinner-glb.py, 2 December:
+         it was the 2023 prototype, and he did not want the spinner to disagree
+         with the renders). The 6 degree lean is in the model, not set here with
+         model-viewer's orientation attribute: that attribute is a viewer
+         setting, so AR would stand the Canary bolt upright while the page shows
+         it leaning back the way it sits on a desk. The hotspots below come from
+         the same script (media/MODEL/spinner-hotspots.json), cast onto the case
+         from the CAD's own features. -->
     <div class="model-stage js-only reveal" data-model-stage>
       <model-viewer
         src="assets/model/canary.glb"
@@ -609,19 +610,19 @@
              below the stage is ours, and site.js reveals it only where the
              phone can actually open AR. -->
         <div slot="ar-button"></div>
-        <button class="mv-anchor" slot="hotspot-9" data-position="0.010749253755736904m 0.058931931914884501m 0.0014588381942246204m" data-normal="-0.0013509719545387495m 0.090060504636039942m -0.99593537962032463m"
+        <button class="mv-anchor" slot="hotspot-9" data-position="-0.090884m 0.058527m -0.013967m" data-normal="0.0m 0.34202m -0.93969m"
                 data-visibility-attribute="visible" tabindex="-1" aria-hidden="true"></button>
-        <button class="mv-anchor" slot="hotspot-3" data-position="0.024719046237830264m -0.0018228102044590224m 0.0084341732500626317m" data-normal="3.7049084824173927e-05m -0.99999988715176347m 0.00047362836236675143m"
+        <button class="mv-anchor" slot="hotspot-3" data-position="-0.073852m -0.001593m -0.000675m" data-normal="0.0m -0.99452m 0.10453m"
                 data-visibility-attribute="visible" tabindex="-1" aria-hidden="true"></button>
-        <button class="mv-anchor" slot="hotspot-8" data-position="0.039367157100122646m 0.0039089080133512949m -0.0020574634515672869m" data-normal="-7.5497893125611745e-08m -0.10452832964483991m -0.99452190941258511m"
+        <button class="mv-anchor" slot="hotspot-8" data-position="-0.0635m 0.002587m -0.012338m" data-normal="0.0m -0.10453m -0.99452m"
                 data-visibility-attribute="visible" tabindex="-1" aria-hidden="true"></button>
-        <button class="mv-anchor" slot="hotspot-10" data-position="0.088890268085018181m 0.062740864513358294m 0.0024761975868481537m" data-normal="-0.0014249356273135423m 0.54406016651463551m -0.83904499567694546m"
+        <button class="mv-anchor" slot="hotspot-10" data-position="-0.01757m 0.058157m -0.014102m" data-normal="0.0m 0.34202m -0.93969m"
                 data-visibility-attribute="visible" tabindex="-1" aria-hidden="true"></button>
-        <button class="mv-anchor" slot="hotspot-1" data-position="0.081805929661780977m 0.033647710874047422m 0.011669580029792279m" data-normal="7.5497893125611745e-08m 0.10452832964483991m 0.99452190941258511m"
+        <button class="mv-anchor" slot="hotspot-1" data-position="-0.04922m 0.031388m -0.000417m" data-normal="-0.0m 0.10453m 0.99452m"
                 data-visibility-attribute="visible" tabindex="-1" aria-hidden="true"></button>
-        <button class="mv-anchor" slot="hotspot-6" data-position="0.1097972161528038m 0.022486640153345873m 0.0039180339415351975m" data-normal="0.99999999999999434m -8.2975997664520102e-08m -6.7192638047154571e-08m"
+        <button class="mv-anchor" slot="hotspot-6" data-position="0.001244m 0.004741m -0.006763m" data-normal="1.0m 0.0m 0.0m"
                 data-visibility-attribute="visible" tabindex="-1" aria-hidden="true"></button>
-        <button class="mv-anchor" slot="hotspot-4" data-position="0.10061678616864558m -0.0018226448494945602m 0.0096360678282700063m" data-normal="-5.0737586602105166e-05m -0.99999987999800588m 0.00048726755605080219m"
+        <button class="mv-anchor" slot="hotspot-4" data-position="-0.006096m -0.000837m 0.00016m" data-normal="0.0m -0.99452m 0.10453m"
                 data-visibility-attribute="visible" tabindex="-1" aria-hidden="true"></button>
       </model-viewer>
       <svg class="model-lines" aria-hidden="true" focusable="false"></svg>
