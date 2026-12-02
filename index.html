@@ -659,6 +659,67 @@
       </button>
     </p>
 
+  </div>
+
+  <!-- The sensors, before the detailed list (his call, 27 November): the blurbs that
+       were in "Every reading, plotted.", checked against the CAD and firmware, each
+       beside an x-ray close-up of that part of the production model with the sensor
+       in canary yellow (tools/sensor-xray.py, LOOK=dark). A rail, as "Where Canary
+       lives", so a phone swipes through them (his call, 1 December). Makers and
+       countries, no part numbers (his call, 1 December). -->
+  <div class="sensors-inside">
+    <div class="wrap"><h3 class="reveal">What&rsquo;s inside.</h3></div>
+    <ul class="rail sensor-rail" id="sensor-rail" data-rail tabindex="0" role="region" aria-label="Canary's sensors: scrollable">
+      <li class="sensor-card">
+        <div class="sensor-pic"><img src="assets/img/xray/xray-particles-800.webp" width="800" height="450" loading="lazy" decoding="async"
+             srcset="assets/img/xray/xray-particles-400.webp 400w, assets/img/xray/xray-particles-800.webp 800w" sizes="(min-width:1024px) 36vw, (min-width:640px) 56vw, 84vw"
+             alt="An x-ray view of Canary from behind, its case see-through, with the particle sensor, a square box filling the lower left, in yellow."></div>
+        <span class="sensor-tag">Particulate matter</span>
+        <p class="sensor-part">Sensirion &middot; Switzerland</p>
+        <h4>It counts particles by size.</h4>
+        <p>A laser counts each particle that drifts through and sorts it by size, from PM<sub>1.0</sub> through PM<sub>2.5</sub> to PM<sub>10</sub>. Those bands are the greys in the trace, so the screen shows not just how much is in the air but how big it is. That is what separates kitchen grease from road dust from smoke drifting in off a fire.</p>
+      </li>
+      <li class="sensor-card">
+        <div class="sensor-pic"><img src="assets/img/xray/xray-co2-800.webp" width="800" height="450" loading="lazy" decoding="async"
+             srcset="assets/img/xray/xray-co2-400.webp 400w, assets/img/xray/xray-co2-800.webp 800w" sizes="(min-width:1024px) 36vw, (min-width:640px) 56vw, 84vw"
+             alt="An x-ray view of Canary's lower corner, with the carbon dioxide sensor in yellow just inside the vents in its side."></div>
+        <span class="sensor-tag">Carbon dioxide, temperature, humidity</span>
+        <p class="sensor-part">Sensirion &middot; Switzerland</p>
+        <h4>Sensitive enough to count the room.</h4>
+        <p>A photoacoustic sensor that measures carbon dioxide itself, not an estimate worked out from other gases the way cheaper monitors do, and accurately enough that you can see how many people walked in. It reads temperature and humidity too, right by the vents, away from the warm side of the board.</p>
+      </li>
+      <li class="sensor-card">
+        <div class="sensor-pic"><img src="assets/img/xray/xray-pressure-800.webp" width="800" height="450" loading="lazy" decoding="async"
+             srcset="assets/img/xray/xray-pressure-400.webp 400w, assets/img/xray/xray-pressure-800.webp 800w" sizes="(min-width:1024px) 36vw, (min-width:640px) 56vw, 84vw"
+             alt="An x-ray view of the top of Canary's board, with the tiny pressure sensor in yellow."></div>
+        <span class="sensor-tag">Ambient pressure</span>
+        <p class="sensor-part">Bosch &middot; Germany</p>
+        <h4>A barometer with a memory.</h4>
+        <p>Most barometers give you a number and a weather symbol. This one plots the whole day, so you see the slope rather than a snapshot, and its weather picture turns to rain, or snow in winter, once the pressure has fallen 1.6&nbsp;hPa in three hours.</p>
+      </li>
+      <li class="sensor-card">
+        <div class="sensor-pic"><img src="assets/img/xray/xray-uv-800.webp" width="800" height="450" loading="lazy" decoding="async"
+             srcset="assets/img/xray/xray-uv-400.webp 400w, assets/img/xray/xray-uv-800.webp 800w" sizes="(min-width:1024px) 36vw, (min-width:640px) 56vw, 84vw"
+             alt="An x-ray view looking down into the top edge of Canary, with the UV-B sensor and the light sensor beside it in yellow."></div>
+        <span class="sensor-tag">UV-B and light</span>
+        <p class="sensor-part">GenUV &middot; Korea</p>
+        <h4>Sunlight, measured twice.</h4>
+        <p>A true UV&#8209;B sensor, reading the 240&ndash;320&nbsp;nm band directly rather than estimating it from visible light the way most consumer sensors do. A light sensor sits beside it, so you can tell if your office suspiciously lights up in the dead of night while you&rsquo;re not there.</p>
+      </li>
+    </ul>
+    <div class="wrap">
+      <div class="carousel-nav carousel-nav--under">
+        <button type="button" data-rail-prev="sensor-rail" aria-controls="sensor-rail"><span class="visually-hidden">Previous sensor</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" data-rail-next="sensor-rail" aria-controls="sensor-rail"><span class="visually-hidden">Next sensor</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
     <div class="spec-cols reveal">
       <div class="disclosure">
         <!-- Display is the only group open by default, at every width. -->
