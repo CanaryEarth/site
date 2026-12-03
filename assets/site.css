@@ -1574,3 +1574,39 @@ html:has(.fb[open]){ overflow:hidden }
   .flow.is-live .flow-card,
   .flow.is-live .flow-cap{ transition:none }
 }
+
+/* --- halftone transitions (user, 2026-12-03: more personality; his texture gradients). One texture, halftone dots:
+   how the e-paper draws grey, and the look of particles. Every section, the one after the hero included, rises out
+   of dots of its own colour over the bottom of the one above, so every change of background is the same transition
+   (assets/img/halftone-rise.png, tools/halftone-edge.py: 8 px pitch, 42 px from nothing to solid). On photos it
+   "doesn't work at all" (his words), so photos are square instead, with no shadow: he did not like the rounded
+   frames. --------------------------------------------------------------------------------------------------- */
+.split-media img, .dark .split-media img, .screens img, .card, .sensor-pic, .scan-stage{ border-radius:0; box-shadow:none }
+.section:not(.band):not(.dark), .section--tight:not(.band):not(.dark){ background:var(--cream) }
+.section, .section--tight, .footer{ position:relative }
+/* Falling (his "reverse", the same day, and his pick over the first version, which rose into the section above): each section's bottom edge breaks up into dots of its own colour over the
+   top of the next. The hero is a photograph, so its own picture breaks up instead (a mask), with Six things slid up
+   42 px behind it to show through. Sections with tight padding get a little more at the top to keep the dots off
+   their words. */
+.section::after, .section--tight::after{
+  content:""; position:absolute; left:0; right:0; top:calc(100% - 1px); height:42px; background:inherit;
+  pointer-events:none; z-index:1;
+  -webkit-mask:url(img/halftone-fall.png) 0 0 / 8px 42px repeat-x;
+          mask:url(img/halftone-fall.png) 0 0 / 8px 42px repeat-x;
+}
+.hero--sun{
+  z-index:1;
+  -webkit-mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
+          mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
+}
+.six{ margin-top:-42px; padding-top:calc(clamp(var(--s-7), 7vw, var(--s-9)) + 42px) }
+.section--tight{ padding-top:clamp(3.4rem, 5vw, var(--s-8)) }
+
+/* --- the units under each of the six screens (user, 2026-12-03: "the available units should be present when
+   scrolling between the screens"): a strip of cells right under the device, at the top of each caption, so it
+   changes with the screen. It replaces the strip that scrolled under the hero (PM1.0 smoke, PM2.5 fine dust...). */
+.cap-units{ list-style:none; margin:0 auto var(--s-4); padding:0 0 0 1px; display:flex; flex-wrap:wrap; justify-content:center }
+.cap-units li{ margin:-1px 0 0 -1px; padding:.42rem .85rem; border:1px solid var(--line);
+  font-family:var(--font-mono); font-size:.84rem; line-height:1.35; color:var(--ink); background:rgb(255 255 255 / .35) }
+.cap-units li span{ color:var(--muted) }
+@media (min-width:760px){ .cap-units li{ font-size:.92rem; padding:.48rem .95rem } }

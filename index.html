@@ -118,21 +118,6 @@
   <span class="hero-end" aria-hidden="true"></span>
 </section>
 
-<!-- ============================ SPECS ============================= -->
-<section class="specs" aria-label="What Canary measures">
-  <div class="specs-viewport" data-marquee>
-    <ul class="specs-track">
-	  <li><b>PM<sub>1.0</sub></b><span>Smoke</span></li>
-      <li><b>PM<sub>2.5</sub></b><span>Fine dust</span></li>
-      <li><b>PM<sub>10</sub></b><span>Pollen</span></li>
-      <li><b>CO<sub>2</sub></b><span>Stale air</span></li>
-      <li><b><sub></sub>UV&#8209;B</b><span>Sunburn</span></li>
-      <li><b><sub></sub>&deg;C&nbsp;/&nbsp;&deg;F</b><span>Temperature</span></li>
-      <li><b><sub></sub>%RH</b><span>Humidity</span></li>
-      <li><b><sub></sub>kPa&nbsp;/&nbsp;inHg</b><span>Pressure</span></li>
-    </ul>
-  </div>
-</section>
 
 <!-- ========================== HERO CTA =========================== -->
 <!-- Hidden rather than deleted, so it can come back: remove `hidden`.
@@ -232,31 +217,37 @@
 
     <div class="flow-caps">
       <div class="flow-cap" data-cap data-active>
+        <ul class="cap-units" aria-label="Units"><li>CO<sub>2</sub> <span>stale air</span></li><li>ppm</li></ul>
         <span class="sensor-tag">Carbon dioxide</span>
         <h3>The stuffiness you cannot smell.</h3>
         <p>You breathe it out, and behind a shut door it has nowhere to go. Outdoor air sits near 420&nbsp;ppm; a closed bedroom or a full meeting room passes 1,000&nbsp;ppm easily, which is roughly where people start reporting stuffiness and poor concentration. There is nothing to smell. Canary shows the climb, and how fast an open door undoes it.</p>
       </div>
       <div class="flow-cap" data-cap>
+        <ul class="cap-units" aria-label="Units"><li>PM<sub>1.0</sub> <span>smoke</span></li><li>PM<sub>2.5</sub> <span>fine dust</span></li><li>PM<sub>10</sub> <span>pollen</span></li><li>&micro;g/m&sup3; <span>or</span> #/cm&sup3;</li></ul>
         <span class="sensor-tag">Particulate matter</span>
         <h3>Smoke and dust too small to see.</h3>
         <p>Particles smaller than 2.5 micrometres reach deep into the lungs: wildfire smoke, pollen, road dust. The World Health Organization&rsquo;s guideline is 15&nbsp;&micro;g/m&sup3;, and frying a steak can take a kitchen past it. What matters is the recovery: a spike that clears in twenty minutes means your extractor works; three hours means it does not.</p>
       </div>
       <div class="flow-cap" data-cap>
+        <ul class="cap-units" aria-label="Units"><li>%RH</li></ul>
         <span class="sensor-tag">Relative humidity</span>
         <h3>Too dry, too damp, and the narrow band between.</h3>
         <p>Below about 30% and skin, sinuses and wooden instruments all start to complain. Above 60% and you are inviting mould and dust mites. Canary shows which way your rooms drift over a day, and how far.</p>
       </div>
       <div class="flow-cap" data-cap>
+        <ul class="cap-units" aria-label="Units"><li>&deg;C</li><li>&deg;F</li></ul>
         <span class="sensor-tag">Temperature</span>
         <h3>Your thermostat is measuring the hallway.</h3>
         <p>One number for a whole home hides a lot: a nursery on an outside wall, a top&#8209;floor bedroom in August. Sleep researchers tend to point at 16 to 19&nbsp;&deg;C (61 to 66&nbsp;&deg;F) for a bedroom, cooler than most people keep them. Canary reads the room it is actually in, and keeps the overnight curve.</p>
       </div>
       <div class="flow-cap" data-cap>
+        <ul class="cap-units" aria-label="Units"><li>hPa</li><li>kPa</li><li>inHg</li><li>mmHg</li></ul>
         <span class="sensor-tag">Ambient pressure</span>
         <h3>Weather you feel before you see it.</h3>
         <p>Barometric pressure falls ahead of a weather front, often a day before the rain arrives. Plenty of people with migraines or aching joints say they can tell; what they have never been able to do is check. Canary keeps the curve, so a suspicion becomes something you can point at.</p>
       </div>
       <div class="flow-cap" data-cap>
+        <ul class="cap-units" aria-label="Units"><li>UV&#8209;B <span>index</span></li><li>light <span>%</span></li></ul>
         <span class="sensor-tag">Ultraviolet</span>
         <h3>Sunburn has little to do with brightness.</h3>
         <p>UV&#8209;B is the narrow band, 240 to 320&nbsp;nm, that burns skin and drives vitamin&nbsp;D. It has little to do with how bright a day looks: a cool overcast afternoon can carry most of the ultraviolet of a clear one, and a sunny window blocks nearly all of it. Canary reads that band itself.</p>
