@@ -283,6 +283,38 @@
 
 </section>
 
+<!-- ========================= EARLY SIGN-UP ======================== -->
+<!-- A short sign-up band right after the six measurements (his call for the redesign, 21 November; on this page
+     2 December): the other form is near the bottom, about 13 phone screens down. The same form as #waitlist, tagged
+     source=index-band; the header's Join still goes to #waitlist. -->
+<section class="section--tight dark band-cta" aria-labelledby="early-h">
+  <div class="wrap band-cta-inner">
+    <div class="band-cta-text reveal">
+      <h2 id="early-h">Get the early-bird price.</h2>
+      <p id="note-band">One email when the founding batch opens. No other email, ever.</p>
+    </div>
+    <form class="hero-form reveal d1" action="https://canary-forms.canary-forms.workers.dev/" method="POST" data-waitlist novalidate>
+      <!-- EDIT-ME FORMS (above) -->
+      <label class="visually-hidden" for="email-band">Email address</label>
+      <div class="field-row">
+        <input id="email-band" type="email" name="email" required autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false"
+               inputmode="email" placeholder="you@example.com" aria-describedby="note-band">
+        <button class="btn" type="submit">
+          <span data-label>Join the waitlist</span>
+        </button>
+      </div>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="form" value="waitlist">
+      <input type="hidden" name="source" value="index-band">
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <div class="fb-invite" hidden>
+        <p>Want a little something extra in your box? Tell us what you would like.</p>
+        <button class="btn" type="button" data-open-feedback>Share your preferences</button>
+      </div>
+    </form>
+  </div>
+</section>
+
 <!-- =========================== PRODUCT ============================ -->
 <section class="section" id="product">
   <div class="wrap">
@@ -829,54 +861,8 @@
   </div>
 </section>
 
-<!-- ======================== ORGANIZATIONS ========================= -->
-<section class="section dark" id="organizations">
-  <div class="wrap">
-    <div class="split">
-      <div class="split-body reveal">
-        <p class="eyebrow eyebrow--dark">Canary for organizations</p>
-        <h2>One room, or two hundred.</h2>
-        <p class="lede lede--dark">Offices, schools and facilities run Canary on its own mesh, on their WiFi, or through canary.earth with every site on one dashboard.</p>
-        <ul class="point-list">
-          <li>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="6" r="1.8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M5.4 7.1L10.3 10.7M18.6 7.1L13.7 10.7M5.4 16.9L10.3 13.3M18.6 16.9L13.7 13.3"/></svg>
-            <div><b>Mesh networking</b><p>Units relay for each other across floors and outbuildings where WiFi does not reach.</p></div>
-          </li>
-          <!-- <li>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l7.5 3v6c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8v-6z"/><path d="M9.3 12.2l1.9 1.9 3.6-3.9"/></svg>
-            <div><b>Privacy-first by architecture</b><p>Nothing leaves the building unless you route it there. Straightforward when the rooms are classrooms.</p></div>
-          </li> -->
-          <li>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8.6l8-5 8 5V20"/><path d="M4 20h16"/><path d="M9.5 20v-5h5v5"/><path d="M8 11h1.5M14.5 11H16"/></svg>
-            <div><b>HVAC that answers to evidence</b><p>Find the meeting room that never clears, the wing the air handler forgot, the hour your filters stop coping.</p></div>
-          </li>
-          <li>
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.6L1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.2M12 17.3h.01"/></svg>
-            <div><b>Campus-wide smoke alerting</b><p>When wildfire smoke reaches the property line, every unit knows, and so does whoever decides about outdoor break.</p></div>
-          </li>
-        </ul>
-        <p style="margin-top:var(--s-7)">
-          <a class="btn btn--ghost" href="business.html">
-            Talk to us about a deployment
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </p>
-      </div>
-      <div class="split-media reveal d1">
-        <picture>
-          <source type="image/webp" sizes="(min-width:900px) 46vw, 92vw" srcset="assets/img/org-classroom-640.webp 640w, assets/img/org-classroom-1000.webp 1000w, assets/img/org-classroom-1536.webp 1536w">
-          <img src="assets/img/org-classroom-1000.jpg" width="1536" height="1024" loading="lazy" decoding="async"
-               sizes="(min-width:900px) 46vw, 92vw"
-               srcset="assets/img/org-classroom-640.jpg 640w, assets/img/org-classroom-1000.jpg 1000w, assets/img/org-classroom-1536.jpg 1536w"
-               alt="A Canary standing on a classroom desk beside an apple, a stack of books and a pot of pencils. The blackboard behind it is chalked with vape detection, HVAC optimization and low CO2 for learning, and the screen reads Coming soon.">
-        </picture>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- =========================== PRICING ============================ -->
-<section class="section band" id="pricing">
+<section class="section" id="pricing">
   <div class="wrap">
     <div class="section-head reveal">
       <h2>First units, first price.</h2>
@@ -1072,6 +1058,54 @@
     </div>
   </form>
 </dialog>
+
+<!-- ======================== ORGANIZATIONS ========================= -->
+<!-- moved below the sign-up, before the FAQ (2 December): a business detour no longer sits between the
+     product and its price; on the light band, so dark and light still alternate -->
+<section class="section band" id="organizations">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-body reveal">
+        <p class="eyebrow">Canary for organizations</p>
+        <h2>One room, or two hundred.</h2>
+        <p class="lede">Offices, schools and facilities run Canary on its own mesh, on their WiFi, or through canary.earth with every site on one dashboard.</p>
+        <ul class="point-list">
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="6" r="1.8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M5.4 7.1L10.3 10.7M18.6 7.1L13.7 10.7M5.4 16.9L10.3 13.3M18.6 16.9L13.7 13.3"/></svg>
+            <div><b>Mesh networking</b><p>Units relay for each other across floors and outbuildings where WiFi does not reach.</p></div>
+          </li>
+          <!-- <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l7.5 3v6c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8v-6z"/><path d="M9.3 12.2l1.9 1.9 3.6-3.9"/></svg>
+            <div><b>Privacy-first by architecture</b><p>Nothing leaves the building unless you route it there. Straightforward when the rooms are classrooms.</p></div>
+          </li> -->
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8.6l8-5 8 5V20"/><path d="M4 20h16"/><path d="M9.5 20v-5h5v5"/><path d="M8 11h1.5M14.5 11H16"/></svg>
+            <div><b>HVAC that answers to evidence</b><p>Find the meeting room that never clears, the wing the air handler forgot, the hour your filters stop coping.</p></div>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.6L1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.2M12 17.3h.01"/></svg>
+            <div><b>Campus-wide smoke alerting</b><p>When wildfire smoke reaches the property line, every unit knows, and so does whoever decides about outdoor break.</p></div>
+          </li>
+        </ul>
+        <p style="margin-top:var(--s-7)">
+          <a class="btn btn--ghost" href="business.html">
+            Talk to us about a deployment
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </p>
+      </div>
+      <div class="split-media reveal d1">
+        <picture>
+          <source type="image/webp" sizes="(min-width:900px) 46vw, 92vw" srcset="assets/img/org-classroom-640.webp 640w, assets/img/org-classroom-1000.webp 1000w, assets/img/org-classroom-1536.webp 1536w">
+          <img src="assets/img/org-classroom-1000.jpg" width="1536" height="1024" loading="lazy" decoding="async"
+               sizes="(min-width:900px) 46vw, 92vw"
+               srcset="assets/img/org-classroom-640.jpg 640w, assets/img/org-classroom-1000.jpg 1000w, assets/img/org-classroom-1536.jpg 1536w"
+               alt="A Canary standing on a classroom desk beside an apple, a stack of books and a pot of pencils. The blackboard behind it is chalked with vape detection, HVAC optimization and low CO2 for learning, and the screen reads Coming soon.">
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============================= FAQ ============================== -->
 <section class="section" id="faq">

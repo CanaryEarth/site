@@ -564,6 +564,21 @@ a{ color:inherit }
 .screens img{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover;
   border-radius:var(--radius-lg); box-shadow:var(--shadow-md) }
 .screens figcaption{ margin-top:var(--s-2); color:var(--muted); font-size:.92rem }
+/* on a phone the three swipe sideways, as the sensors do, rather than stacking (2 December) */
+@media (max-width:759px){
+  .screens{ display:flex; gap:var(--s-4); overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory;
+    margin-inline:-1.25rem; padding-inline:1.25rem; scroll-padding-inline:1.25rem; padding-bottom:var(--s-2);
+    scrollbar-width:none }
+  .screens::-webkit-scrollbar{ display:none }
+  .screens li{ flex:0 0 84%; scroll-snap-align:start }
+}
+
+/* --- early sign-up band, after Six things: a heading and the waitlist form side by side on a wide screen ------ */
+.band-cta-inner{ display:grid; gap:var(--s-5) var(--s-8); align-items:center }
+@media (min-width:900px){ .band-cta-inner{ grid-template-columns:minmax(0, 1fr) minmax(0, 32rem) } }
+.band-cta h2{ font-size:clamp(1.55rem, 2.8vw, 2.1rem) }
+.band-cta-text p{ margin-top:var(--s-2); color:var(--muted-dark) }
+.band-cta .hero-form{ margin:0; max-width:none }
 
 /* --- the sensors in Specs, before the detailed list: x-ray close-ups of the CAD (tools/sensor-xray.py) on dark
    cards like the scanner stage, on a rail like "Where Canary lives" (a phone swipes through them) -------------- */
