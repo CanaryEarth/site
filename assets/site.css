@@ -1610,3 +1610,25 @@ html:has(.fb[open]){ overflow:hidden }
   font-family:var(--font-mono); font-size:.84rem; line-height:1.35; color:var(--ink); background:rgb(255 255 255 / .35) }
 .cap-units li span{ color:var(--muted) }
 @media (min-width:760px){ .cap-units li{ font-size:.92rem; padding:.48rem .95rem } }
+
+/* --- photo frames (user, 2026-12-03, after seeing four options mixed on the page: "Soft lift is great... Except for
+   'Where Canary lives.' I prefer D, the photo frame there"). Photos stay square and get a soft lift; the cards in
+   that rail get viewfinder corners instead, inset over photo and caption alike. ------------------------------- */
+.split-media img, .screens img{ box-shadow:0 1px 2px rgb(20 23 26 / .06), 0 22px 44px -22px rgb(20 23 26 / .45) }
+.dark .split-media img{ box-shadow:0 22px 44px -18px rgb(0 0 0 / .7) }
+/* the phone swipe row clips below itself: room for the shadow */
+@media (max-width:759px){ .screens{ padding-bottom:var(--s-6) } }
+/* a faint shadow keeps the cream corners visible on pale photos */
+.card::after{
+  content:""; position:absolute; inset:12px; z-index:3; pointer-events:none; opacity:.85;
+  filter:drop-shadow(0 0 1px rgb(20 23 26 / .55));
+  --c:rgb(246 244 238 / .9); --l:18px; --w:1.5px;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--w) var(--l) no-repeat }
