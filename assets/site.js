@@ -58,8 +58,11 @@
      (from the redesign) The frame stands still; the pages move behind its
      window, and the two either side stay in view. Every change writes each
      card's final place, so hammering the buttons cannot strand one half
-     way. It turns by itself every 7 seconds while on screen, and stops for
-     a pointer, focus, the pause button or reduced motion. */
+     way. It turns by itself every 7 seconds while on screen (longer on a
+     page whose units line drifts, below), and stops for a pointer, focus,
+     the pause button or reduced motion. A sideways swipe on the screens, or
+     by touch on the words under them, turns it (user, 3 December: "the way
+     it works for 'What's inside.'"). */
   document.querySelectorAll("[data-flow]").forEach(function(root){
     var cards = [].slice.call(root.querySelectorAll("[data-slide]"));
     var caps  = [].slice.call(root.querySelectorAll("[data-cap]"));
@@ -100,7 +103,45 @@
       caps.forEach(function(c, k){ if(k === active){ c.setAttribute("data-active", ""); } else { c.removeAttribute("data-active"); } });
       dots.forEach(function(d, k){ d.setAttribute("aria-current", k === active ? "true" : "false"); });
       if(count){ count.textContent = (active + 1) + " / " + n; }
+      drift();
     }
+
+    /* The units line under the screen (user, 3 December: "It should scroll slowly on its own"): when it is longer
+       than its box (on a phone only the particle sizes are) it drifts to its end and back, resting at each end, and
+       the carousel waits on that page until the end has been shown. It rests with the pause button and off screen;
+       under reduced motion it does not move and wraps instead (site.css). */
+    var SPEED = 28, REST = 1500, drifts = [];
+    function overBy(c){
+      var u = c && c.querySelector(".cap-units"), dl = u && u.querySelector("dl");
+      return dl ? Math.max(0, Math.round(dl.getBoundingClientRect().width - u.clientWidth)) : 0;
+    }
+    function dwell(i){
+      var o = reduce.matches ? 0 : overBy(caps[i]);
+      return o > 1 ? Math.max(DELAY, 2 * REST + o / SPEED * 1000) : DELAY;
+    }
+    function sync(){
+      var a = drifts[active];
+      if(a){ if(userPaused || !onScreen){ a.pause(); } else { a.play(); } }
+    }
+    function drift(){
+      drifts.forEach(function(a, k){
+        // the old line holds still while its caption fades out, then lets go
+        if(a && k !== active){ a.pause(); drifts[k] = null; window.setTimeout(function(){ a.cancel(); }, 450); }
+      });
+      var dl = caps[active] && caps[active].querySelector(".cap-units dl"), o = overBy(caps[active]);
+      if(!drifts[active] && dl && dl.animate && o > 1 && !reduce.matches){
+        var m = o / SPEED * 1000, T = 2 * (REST + m), x = "translateX(" + (-o) + "px)";
+        drifts[active] = dl.animate([
+          { transform: "translateX(0)", offset: 0 },
+          { transform: "translateX(0)", offset: REST / T, easing: "ease-in-out" },
+          { transform: x, offset: (REST + m) / T },
+          { transform: x, offset: (2 * REST + m) / T, easing: "ease-in-out" },
+          { transform: "translateX(0)", offset: 1 }
+        ], { duration: T, iterations: Infinity });
+      }
+      sync();
+    }
+    function redrift(){ drifts.forEach(function(a){ if(a){ a.cancel(); } }); drifts = []; drift(); }
     function show(i, dir, announceIt){
       i = ((i % n) + n) % n;
       if(i === active){ return; }
@@ -111,18 +152,18 @@
         status.textContent = (active + 1) + " of " + n + ": " + (tag ? tag.textContent : "");
       }
     }
-    function stop(){ window.clearInterval(timer); timer = null; }
+    function stop(){ window.clearTimeout(timer); timer = null; }
     function start(){
       stop();
       if(userPaused || reduce.matches || !onScreen){ return; }
-      timer = window.setInterval(function(){ show(active + 1, 1, false); }, DELAY);
+      timer = window.setTimeout(function(){ show(active + 1, 1, false); start(); }, dwell(active));
     }
     function setPaused(p){
       userPaused = p;
       play.setAttribute("aria-pressed", String(p));
       playLabel.textContent = p ? "Play the carousel" : "Pause the carousel";
       iPause.style.display = p ? "none" : ""; iPlay.style.display = p ? "" : "none";
-      start();
+      start(); sync();
     }
 
     // the captions take their places without fading over each other on load
@@ -147,19 +188,31 @@
       else if(e.key === "ArrowRight"){ e.preventDefault(); show(active + 1, 1, true); }
     });
 
-    var dragX = null, stage = root.querySelector(".flow-stage");
-    stage.addEventListener("pointerdown", function(e){ dragX = e.clientX; });
-    stage.addEventListener("pointerup", function(e){
-      if(dragX === null){ return; }
-      var dx = e.clientX - dragX; dragX = null;
-      if(Math.abs(dx) > 40){ show(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, true); start(); }
-    });
-    stage.addEventListener("pointercancel", function(){ dragX = null; });
+    // a sideways swipe turns the page: on the screens by any pointer, on the words under them by touch only, so a
+    // mouse can still select the text
+    function swipe(el, touchOnly){
+      var x0 = null;
+      if(!el){ return; }
+      el.addEventListener("pointerdown", function(e){ x0 = touchOnly && e.pointerType === "mouse" ? null : e.clientX; });
+      el.addEventListener("pointerup", function(e){
+        if(x0 === null){ return; }
+        var dx = e.clientX - x0; x0 = null;
+        if(Math.abs(dx) > 40){ show(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, true); start(); }
+      });
+      el.addEventListener("pointercancel", function(){ x0 = null; });
+    }
+    var stage = root.querySelector(".flow-stage");
+    swipe(stage, false);
+    swipe(root.querySelector(".flow-caps"), true);
 
     if("IntersectionObserver" in window){
-      new IntersectionObserver(function(en){ onScreen = en[0].isIntersecting; start(); }, { threshold: 0.5 }).observe(stage);
-    } else { onScreen = true; start(); }
-    if(reduce.addEventListener){ reduce.addEventListener("change", start); }
+      new IntersectionObserver(function(en){ onScreen = en[0].isIntersecting; start(); sync(); }, { threshold: 0.5 }).observe(stage);
+    } else { onScreen = true; start(); sync(); }
+    if(reduce.addEventListener){ reduce.addEventListener("change", function(){ redrift(); start(); }); }
+    // the line's length changes with the web font and the width of the screen
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(redrift); }
+    var resized = null;
+    window.addEventListener("resize", function(){ window.clearTimeout(resized); resized = window.setTimeout(redrift, 250); });
   });
 
   /* ---------- mobile menu ---------- */
