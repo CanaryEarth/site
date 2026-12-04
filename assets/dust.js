@@ -156,7 +156,9 @@
       t: [M[0][3], M[1][3], M[2][3]],
       right: [M[0][0], M[1][0], M[2][0]], up: [M[0][1], M[1][1], M[2][1]], back: [M[0][2], M[1][2], M[2][2]],
       W, H, fpx: (c.lens / span) * across,
-      shx: -c.shift[0] * big, shy: c.shift[1] * big,
+      // Blender scales a lens shift by the side the sensor fits (2026-12-03: the hero's renders gained room at the
+      // foot by shifting down, and the 2.4:1 one fits its height)
+      shx: -c.shift[0] * across, shy: c.shift[1] * across,
       focus: c.focus,
       coc: ((f * f) / (fstop * (c.focus - f)) / (span / 1000)) * across,   // blur diameter, render px, per |d−s|/d
     };

@@ -23,8 +23,8 @@
   ===================================================================
 -->
 
-<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-wide.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-tall.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-foot-wide.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-foot-tall.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 
@@ -102,12 +102,16 @@
      with the dust in the shafts drawn live over it by assets/dust.js,
      through the render's own camera (assets/img/hero/scene.json). The
      words sit on the dark side; the header sits over the top of the
-     picture and scrolls away with it. The
+     picture and scrolls away with it. The frame runs 8% taller than
+     the approved render (more table and reflection, 3 December: strips
+     rendered with hero-concepts.py FOOT=0.08 and joined by
+     tools/hero-foot-stitch.py) so the hero can run 3.5rem past the
+     screen and its halftone edge starts out of sight. The
      photo of three Canaries this replaced is assets/img/hero-*.webp. -->
 <section class="hero hero--sun" id="top" data-dust="assets/img/hero/">
   <picture>
-    <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/hero/sunbeam-tall.webp" width="900" height="1600">
-    <img class="hero-pic" data-dust-img src="assets/img/hero/sunbeam-wide.webp" width="2160" height="900" fetchpriority="high"
+    <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/hero/sunbeam-foot-tall.webp" width="900" height="1728">
+    <img class="hero-pic" data-dust-img src="assets/img/hero/sunbeam-foot-wide.webp" width="2160" height="972" fetchpriority="high"
          alt="A black Canary on a walnut table in a dark room, crossed by late sunbeams. Its screen reads 7.34 PM2.5, particulate matter, with the last day drawn underneath.">
   </picture>
   <canvas class="hero-dust" data-dust-canvas aria-hidden="true"></canvas>

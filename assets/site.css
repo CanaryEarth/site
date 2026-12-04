@@ -326,13 +326,16 @@ a{ color:inherit }
    is 2.4:1, wider than any usual window, so only its dark sides are ever
    cropped and the reflections under the Canary stay. The hero fills the
    screen below the announcement bar (its height, which wraps on a phone,
-   is measured by site.js into --announce-h); the header is 69px (57px
-   below 1024) and floats over it. */
+   is measured by site.js into --announce-h), and runs --hero-foot past the
+   bottom of it, so its halftone edge starts out of sight on the first
+   screen (user, 2026-12-03); the renders have as much more table at their
+   foot, so the Canary stays where it was. The header is 69px (57px below
+   1024) and floats over it. */
 .hero--sun{
-  --head-h:69px;
+  --head-h:69px; --hero-foot:3.5rem;
   position:relative; isolation:isolate; overflow:hidden;
   margin-top:calc(-1 * var(--head-h)); padding:0;
-  min-height:max(calc(100svh - var(--announce-h, 44px)), 41.7vw);
+  min-height:max(calc(100svh - var(--announce-h, 44px) + var(--hero-foot)), 41.7vw);
   display:flex; align-items:center; text-align:left;
   background:#0B0B0C; color:var(--cream);
 }
@@ -354,7 +357,7 @@ a{ color:inherit }
 .hero-copy{
   position:relative; width:100%;
   padding-inline:min(max(1.25rem, (100% - var(--wrap)) / 2), 10vw) 1.25rem;
-  padding-block:calc(var(--head-h) + var(--s-6)) clamp(var(--s-8), 16vh, 11rem);
+  padding-block:calc(var(--head-h) + var(--s-6)) calc(clamp(var(--s-8), 16vh, 11rem) + var(--hero-foot));
 }
 /* The redesign's headline (his pick, 2026-11-24): a medium weight at the
    redesign's size, and its canary yellow. The lede under it stays in the
