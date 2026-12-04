@@ -1606,7 +1606,7 @@ html:has(.fb[open]){ overflow:hidden }
    scrolling between the screens"; then, after mock-ups: "lines, tight under the device, and scroll them if it
    doesn't fit"). One line between two hairlines just under the frame, so it changes with the screen: what is
    measured and in which units, with their plain names. On a phone it runs edge to edge, and when it is longer than
-   the screen (only the particle sizes are) it drifts once to its end on its own and stays (site.js, "It should
+   the screen (only the particle sizes are) it drifts to its end and back on its own (site.js, "It should
    scroll slowly on its own"); the faded ends say there is more. A swipe there turns the carousel instead of the line. */
 .flow-caps{ grid-template-columns:minmax(0, 1fr) }   /* a long line scrolls inside the column, never widens it */
 .cap-units{

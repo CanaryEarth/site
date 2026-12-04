@@ -107,11 +107,12 @@
     }
 
     /* The units line under the screen (user, 3 December: "It should scroll slowly on its own"): when it is longer
-       than its box (on a phone only the particle sizes are) it rests a moment, drifts slowly to its end and stays
-       there, and the carousel waits on that page until the end has been shown. It goes back to its start only once
-       the reader has moved on: "More than a monitor" in view, or the page back at the top ("The scroll resets too
-       easily"). Turning pages, the pause button and a phone's address bar leave it where it is; off screen it holds.
-       Under reduced motion it does not move and wraps instead (site.css). */
+       than its box (on a phone only the particle sizes are) it drifts slowly to its end and back, resting at each
+       end ("Let it drift back. I like that effect."), and the carousel waits on that page until the end has been
+       shown once. It jumps back to its start only once the reader has moved on: "More than a monitor" up the screen,
+       or the page back at the top ("The scroll resets too easily"). Turning pages, the pause button and a phone's
+       address bar leave it where it is; off screen it holds. Under reduced motion it does not move and wraps
+       instead (site.css). */
     var SPEED = 28, REST = 1500, drifts = [];
     function overBy(c){
       var u = c && c.querySelector(".cap-units"), dl = u && u.querySelector("dl");
@@ -119,25 +120,28 @@
     }
     function dwell(i){
       var a = drifts[i], o = reduce.matches ? 0 : overBy(caps[i]);
-      if(o <= 1 || (a && a.playState === "finished")){ return DELAY; }
-      return Math.max(DELAY, 2 * REST + o / SPEED * 1000);
+      if(o <= 1){ return DELAY; }
+      var shown = 2 * REST + o / SPEED * 1000, t = a ? (a.currentTime || 0) : 0;   // until the end has rested once
+      return t >= shown ? DELAY : Math.max(DELAY, shown - t);
     }
     function sync(){
       // only the line on the page in view moves; the others hold wherever they are
       drifts.forEach(function(a, k){
-        if(!a || a.playState === "finished"){ return; }
+        if(!a){ return; }
         if(k === active && onScreen){ a.play(); } else { a.pause(); }
       });
     }
     function drift(){
       var c = caps[active], dl = c && c.querySelector(".cap-units dl"), o = overBy(c);
       if(!drifts[active] && dl && dl.animate && o > 1 && !reduce.matches){
-        var m = o / SPEED * 1000;
+        var m = o / SPEED * 1000, T = 2 * (REST + m), x = "translateX(" + (-o) + "px)";
         drifts[active] = dl.animate([
           { transform: "translateX(0)", offset: 0 },
-          { transform: "translateX(0)", offset: REST / (REST + m), easing: "ease-in-out" },
-          { transform: "translateX(" + (-o) + "px)", offset: 1 }
-        ], { duration: REST + m, fill: "forwards" });
+          { transform: "translateX(0)", offset: REST / T, easing: "ease-in-out" },
+          { transform: x, offset: (REST + m) / T },
+          { transform: x, offset: (2 * REST + m) / T, easing: "ease-in-out" },
+          { transform: "translateX(0)", offset: 1 }
+        ], { duration: T, iterations: Infinity });
         drifts[active].over = o;
       }
       sync();
