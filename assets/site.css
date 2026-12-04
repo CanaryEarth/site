@@ -1603,13 +1603,31 @@ html:has(.fb[open]){ overflow:hidden }
 .section--tight{ padding-top:clamp(3.4rem, 5vw, var(--s-8)) }
 
 /* --- the units under each of the six screens (user, 2026-12-03: "the available units should be present when
-   scrolling between the screens"): a strip of cells right under the device, at the top of each caption, so it
-   changes with the screen. It replaces the strip that scrolled under the hero (PM1.0 smoke, PM2.5 fine dust...). */
-.cap-units{ list-style:none; margin:0 auto var(--s-4); padding:0 0 0 1px; display:flex; flex-wrap:wrap; justify-content:center }
-.cap-units li{ margin:-1px 0 0 -1px; padding:.42rem .85rem; border:1px solid var(--line);
-  font-family:var(--font-mono); font-size:.84rem; line-height:1.35; color:var(--ink); background:rgb(255 255 255 / .35) }
-.cap-units li span{ color:var(--muted) }
-@media (min-width:760px){ .cap-units li{ font-size:.92rem; padding:.48rem .95rem } }
+   scrolling between the screens"; then, after mock-ups: "lines, tight under the device, and scroll them if it
+   doesn't fit"). One line between two hairlines just under the frame, so it changes with the screen: what is
+   measured and in which units, with their plain names. On a phone it runs edge to edge and scrolls sideways when it
+   is longer than the screen (only the particle sizes are); the faded ends say there is more. */
+.flow-caps{ grid-template-columns:minmax(0, 1fr) }   /* a long line scrolls inside the column, never widens it */
+.cap-units{
+  justify-self:center; max-width:100%; margin:0 0 var(--s-3); display:flex; overflow-x:auto;
+  overscroll-behavior-x:contain; scrollbar-width:none; border-block:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+          mask-image:linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+}
+.cap-units::-webkit-scrollbar{ display:none }
+.cap-units:focus-visible{ outline-offset:-3px; border-radius:0 }
+/* about 14 px under the black frame at any width: the frame render's empty margin grows with the device, about 4%
+   of its width, on top of the stage's fixed 2.5rem */
+.flow.is-live .cap-units{ margin-top:calc(-1.75rem - min(76vw, 34rem) * .04) }
+.cap-units dl{ margin:0 auto; display:flex; gap:1.7rem; padding:.55rem 1.4rem; white-space:nowrap }
+.cap-units dl > div{ display:flex; gap:.6rem; align-items:baseline }
+.cap-units dt{ font-family:var(--font-mono); font-size:.64rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted) }
+.cap-units dd{ margin:0; font-family:var(--font-mono); font-size:.88rem; color:var(--ink) }
+.cap-units dd span{ color:var(--muted) }
+.cap-units .dot{ margin:0 .2em }
+/* wider screens: the particle line is a touch longer than the 40rem column, so the strip may run 3rem past it each side */
+@media (min-width:760px){ .cap-units{ margin-inline:-3rem; max-width:calc(100% + 6rem) } }
+@media (max-width:759px){ .cap-units{ justify-self:stretch; max-width:none; margin-inline:-1.25rem } }
 
 /* --- photo frames (user, 2026-12-03, after seeing four options mixed on the page: "Soft lift is great... Except for
    'Where Canary lives.' I prefer D, the photo frame there"). Photos stay square and get a soft lift; the cards in
