@@ -108,8 +108,8 @@
 
     /* The units line under the screen (user, 3 December: "It should scroll slowly on its own"): when it is longer
        than its box (on a phone only the particle sizes are) it drifts to its end and back, resting at each end, and
-       the carousel waits on that page until the end has been shown. It rests with the pause button and off screen;
-       under reduced motion it does not move and wraps instead (site.css). */
+       the carousel waits on that page until the end has been shown. It rests only off screen: the pause button holds
+       the pages, not the line (user, 3 December). Under reduced motion it does not move and wraps instead (site.css). */
     var SPEED = 28, REST = 1500, drifts = [];
     function overBy(c){
       var u = c && c.querySelector(".cap-units"), dl = u && u.querySelector("dl");
@@ -121,7 +121,7 @@
     }
     function sync(){
       var a = drifts[active];
-      if(a){ if(userPaused || !onScreen){ a.pause(); } else { a.play(); } }
+      if(a){ if(onScreen){ a.play(); } else { a.pause(); } }
     }
     function drift(){
       drifts.forEach(function(a, k){
@@ -163,7 +163,7 @@
       play.setAttribute("aria-pressed", String(p));
       playLabel.textContent = p ? "Play the carousel" : "Pause the carousel";
       iPause.style.display = p ? "none" : ""; iPlay.style.display = p ? "" : "none";
-      start(); sync();
+      start();
     }
 
     // the captions take their places without fading over each other on load
