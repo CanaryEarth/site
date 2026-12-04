@@ -107,41 +107,47 @@
     }
 
     /* The units line under the screen (user, 3 December: "It should scroll slowly on its own"): when it is longer
-       than its box (on a phone only the particle sizes are) it drifts to its end and back, resting at each end, and
-       the carousel waits on that page until the end has been shown. It rests only off screen: the pause button holds
-       the pages, not the line (user, 3 December). Under reduced motion it does not move and wraps instead (site.css). */
+       than its box (on a phone only the particle sizes are) it rests a moment, drifts slowly to its end and stays
+       there, and the carousel waits on that page until the end has been shown. It goes back to its start only once
+       the reader has moved on: "More than a monitor" in view, or the page back at the top ("The scroll resets too
+       easily"). Turning pages, the pause button and a phone's address bar leave it where it is; off screen it holds.
+       Under reduced motion it does not move and wraps instead (site.css). */
     var SPEED = 28, REST = 1500, drifts = [];
     function overBy(c){
       var u = c && c.querySelector(".cap-units"), dl = u && u.querySelector("dl");
       return dl ? Math.max(0, Math.round(dl.getBoundingClientRect().width - u.clientWidth)) : 0;
     }
     function dwell(i){
-      var o = reduce.matches ? 0 : overBy(caps[i]);
-      return o > 1 ? Math.max(DELAY, 2 * REST + o / SPEED * 1000) : DELAY;
+      var a = drifts[i], o = reduce.matches ? 0 : overBy(caps[i]);
+      if(o <= 1 || (a && a.playState === "finished")){ return DELAY; }
+      return Math.max(DELAY, 2 * REST + o / SPEED * 1000);
     }
     function sync(){
-      var a = drifts[active];
-      if(a){ if(onScreen){ a.play(); } else { a.pause(); } }
+      // only the line on the page in view moves; the others hold wherever they are
+      drifts.forEach(function(a, k){
+        if(!a || a.playState === "finished"){ return; }
+        if(k === active && onScreen){ a.play(); } else { a.pause(); }
+      });
     }
     function drift(){
-      drifts.forEach(function(a, k){
-        // the old line holds still while its caption fades out, then lets go
-        if(a && k !== active){ a.pause(); drifts[k] = null; window.setTimeout(function(){ a.cancel(); }, 450); }
-      });
-      var dl = caps[active] && caps[active].querySelector(".cap-units dl"), o = overBy(caps[active]);
+      var c = caps[active], dl = c && c.querySelector(".cap-units dl"), o = overBy(c);
       if(!drifts[active] && dl && dl.animate && o > 1 && !reduce.matches){
-        var m = o / SPEED * 1000, T = 2 * (REST + m), x = "translateX(" + (-o) + "px)";
+        var m = o / SPEED * 1000;
         drifts[active] = dl.animate([
           { transform: "translateX(0)", offset: 0 },
-          { transform: "translateX(0)", offset: REST / T, easing: "ease-in-out" },
-          { transform: x, offset: (REST + m) / T },
-          { transform: x, offset: (2 * REST + m) / T, easing: "ease-in-out" },
-          { transform: "translateX(0)", offset: 1 }
-        ], { duration: T, iterations: Infinity });
+          { transform: "translateX(0)", offset: REST / (REST + m), easing: "ease-in-out" },
+          { transform: "translateX(" + (-o) + "px)", offset: 1 }
+        ], { duration: REST + m, fill: "forwards" });
+        drifts[active].over = o;
       }
       sync();
     }
-    function redrift(){ drifts.forEach(function(a){ if(a){ a.cancel(); } }); drifts = []; drift(); }
+    function reset(){ drifts.forEach(function(a){ if(a){ a.cancel(); } }); drifts = []; drift(); }
+    function refit(){
+      // a line whose length changed (the web font arriving, the phone turned) starts again; the rest stay put
+      drifts.forEach(function(a, k){ if(a && a.over !== overBy(caps[k])){ a.cancel(); drifts[k] = null; } });
+      drift();
+    }
     function show(i, dir, announceIt){
       i = ((i % n) + n) % n;
       if(i === active){ return; }
@@ -208,11 +214,30 @@
     if("IntersectionObserver" in window){
       new IntersectionObserver(function(en){ onScreen = en[0].isIntersecting; start(); sync(); }, { threshold: 0.5 }).observe(stage);
     } else { onScreen = true; start(); sync(); }
-    if(reduce.addEventListener){ reduce.addEventListener("change", function(){ redrift(); start(); }); }
-    // the line's length changes with the web font and the width of the screen
-    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(redrift); }
-    var resized = null;
-    window.addEventListener("resize", function(){ window.clearTimeout(resized); resized = window.setTimeout(redrift, 250); });
+    if(reduce.addEventListener){ reduce.addEventListener("change", function(){ reset(); start(); }); }
+    // the line's length changes with the web font and the width of the screen, not its height
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(refit); }
+    var resized = null, lastW = window.innerWidth;
+    window.addEventListener("resize", function(){
+      window.clearTimeout(resized);
+      resized = window.setTimeout(function(){ if(window.innerWidth !== lastW){ lastW = window.innerWidth; refit(); } }, 250);
+    });
+    // back to the start once the reader has moved on: "More than a monitor" up in the top half of the screen (or
+    // jumped past), or the page back at the top, the hero three quarters in view. On a phone the heading peeks in at
+    // the bottom as soon as the carousel is left, which is too soon.
+    if("IntersectionObserver" in window){
+      var onward = document.querySelector("#product .section-head") || document.getElementById("product");
+      var hero = document.getElementById("top");
+      if(onward){
+        new IntersectionObserver(function(en){
+          var e = en[0];
+          if(e.isIntersecting || (e.rootBounds && e.boundingClientRect.bottom <= e.rootBounds.top)){ reset(); }
+        }, { rootMargin: "0px 0px -50% 0px" }).observe(onward);
+      }
+      if(hero){
+        new IntersectionObserver(function(en){ if(en[0].intersectionRatio >= 0.75){ reset(); } }, { threshold: 0.75 }).observe(hero);
+      }
+    }
   });
 
   /* ---------- mobile menu ---------- */
