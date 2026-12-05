@@ -45,10 +45,12 @@
      1.5mm radius on an 18.7mm-deep body, 8% of its thickness; 8% of a 48px
      control is 4px. The object is a slab with crisp edges, not a capsule. */
   --radius-control: 4px;
-  /* Surfaces round tighter than that ratio would imply. A card corner crops
-     the photograph inside it, and a dark card reads rounder than a light one
-     at the same value, so the photo cards set this and the panels follow. */
-  --radius-lg: 16px;
+  /* Surfaces are square (user, 2026-12-05: "we steered away from rounded
+     corners... The device itself is rounded so the framing shouldn't be
+     rounded so that the device is emphasized"). Photos, cards, panels,
+     figures and the price card all take this; only controls keep a corner.
+     It was 16px. */
+  --radius-lg: 0;
   --ease: cubic-bezier(.22,.61,.36,1);
   --dur: 240ms;
 
@@ -114,7 +116,7 @@ a{ color:inherit }
   position:fixed; top:var(--s-3); left:var(--s-3); z-index:var(--z-skip);
   transform:translateY(-160%); transition:transform 160ms var(--ease);
   background:var(--ink); color:var(--cream); padding:.7rem 1.1rem;
-  border-radius:10px; font-family:var(--font-display); font-weight:600; text-decoration:none;
+  border-radius:var(--radius-control); font-family:var(--font-display); font-weight:600; text-decoration:none;
 }
 .skip:focus-visible{ transform:none }
 :focus-visible{ outline:3px solid var(--ink); outline-offset:3px; border-radius:4px }
@@ -216,7 +218,7 @@ a{ color:inherit }
 .icon-btn{
   display:inline-flex; align-items:center; justify-content:center;
   width:44px; height:44px; border:0; background:transparent;
-  border-radius:10px; cursor:pointer; color:var(--ink);
+  border-radius:var(--radius-control); cursor:pointer; color:var(--ink);
   transition:background var(--dur) var(--ease);
 }
 .icon-btn:hover{ background:color-mix(in srgb, var(--ink) 7%, transparent) }
@@ -290,8 +292,18 @@ a{ color:inherit }
   margin-top:clamp(var(--s-7),6vw,var(--s-8));
   width:100vw; margin-left:50%; transform:translateX(-50%);
 }
-.hero-media img{ width:100%; object-fit:cover; aspect-ratio:2.16/1 }
-@media (max-width:640px){ .hero-media img{ aspect-ratio:4/3; object-position:52% 50% } }
+/* business.html's room photo (user, 2026-12-05): his 4000 x 2000 copy has 152 px more table at the foot than the
+   old 2.16:1 one, so the picture is shown whole, from the top, and its bottom 42 px break up into dots over the page
+   like the home hero, without cutting into the Canary. Phones crop the sides, and at 4:3 the dots still bit into
+   the Canary's bottom edge (it ends 10% above the photo's foot, under 42 px there), so phones get 11:10: the whole
+   height, larger, the Canary centred (it spans 14% to 60% of the width; the old 52% cut its left edge off). */
+.hero-media img{ width:100%; object-fit:cover; aspect-ratio:2/1; object-position:50% 0 }
+@media (max-width:840px){ .hero-media img{ aspect-ratio:16/9 } }   /* small tablets: the same margin under the Canary */
+@media (max-width:640px){ .hero-media img{ aspect-ratio:11/10; object-position:21% 0 } }
+.hero-media{
+  -webkit-mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
+          mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
+}
 @media (max-width:640px){
   /* On a phone the first screen has to reach the product. Half the air
      above the headline, a headline that never breaks past its own two
@@ -759,7 +771,7 @@ a{ color:inherit }
 /* no JS: show every readout as a plain grid instead of a dead device */
 .no-js-screens{ display:grid; gap:var(--s-4); grid-template-columns:repeat(auto-fit,minmax(260px,1fr)) }
 .js .no-js-screens{ display:none }
-.no-js-screens img{ border:1px solid var(--line); border-radius:8px }
+.no-js-screens img{ border:1px solid var(--line) }
 .js-only{ display:none }
 .js .js-only{ display:block }
 
@@ -1385,7 +1397,7 @@ html:has(.fb[open]){ overflow:hidden }
 .biz-extra label span{ opacity:.7; font-weight:500 }
 .biz-extra input{
   width:100%; min-height:48px; padding:.7rem 1rem;
-  border:1.5px solid var(--line-dark); border-radius:12px;
+  border:1.5px solid var(--line-dark); border-radius:var(--radius-control);
   background:var(--ink-2); color:var(--cream);
   font-family:var(--font-display); font-size:1rem;
   transition:border-color var(--dur) var(--ease);
@@ -1604,6 +1616,15 @@ html:has(.fb[open]){ overflow:hidden }
   -webkit-mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
           mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
 }
+/* The other pages open on a plain hero, which is no section and drops no dots of its own. When the section after it
+   has a colour (Science, user 2026-12-05: its bands now start on the first section, "Particulate matter"), the
+   hero's dots fall over that section's top from the inside, the same geometry as a section's ::after. */
+.hero:not(.hero--sun) + .section.band::before, .hero:not(.hero--sun) + .section.dark::before{
+  content:""; position:absolute; left:0; right:0; top:-1px; height:42px; background:var(--cream);
+  pointer-events:none; z-index:1;
+  -webkit-mask:url(img/halftone-fall.png) 0 0 / 8px 42px repeat-x;
+          mask:url(img/halftone-fall.png) 0 0 / 8px 42px repeat-x;
+}
 /* Every section's top 42 px sits under the dots falling from the one above, while its own dots hang below it, so
    with equal padding its words sat high between the two dot edges (user, 2026-12-05: short dark sections looked
    "unbalanced"; after a comparison, previews/band-balance/, "Your plan sounds perfect"). 15 px of each section's
@@ -1653,8 +1674,10 @@ html:has(.fb[open]){ overflow:hidden }
 /* --- photo frames (user, 2026-12-03, after seeing four options mixed on the page: "Soft lift is great... Except for
    'Where Canary lives.' I prefer D, the photo frame there"). Photos stay square and get a soft lift; the cards in
    that rail get viewfinder corners instead, inset over photo and caption alike. The scanner demo gets the same lift
-   (2026-12-05: "Add the drop shadow we use for images to this too"). ------------------------------------------- */
-.split-media img, .screens img, .scan-stage{ box-shadow:0 1px 2px rgb(20 23 26 / .06), 0 22px 44px -22px rgb(20 23 26 / .45) }
+   (2026-12-05: "Add the drop shadow we use for images to this too"). The same day, after a site-wide check: the
+   History photos ("our new photo style. The regular one, not the white corner photo frames"), Science's figure
+   plates and the Organizations dashboard chart take the same lift, so every picture on the site sits the same way. */
+.split-media img, .screens img, .scan-stage, .tl-media img, .sci-fig--plate, .sci-fig--art, .biz-chart{ box-shadow:0 1px 2px rgb(20 23 26 / .06), 0 22px 44px -22px rgb(20 23 26 / .45) }
 .dark .split-media img{ box-shadow:0 22px 44px -18px rgb(0 0 0 / .7) }
 /* the phone swipe row clips below itself: room for the shadow */
 @media (max-width:759px){ .screens{ padding-bottom:var(--s-6) } }
