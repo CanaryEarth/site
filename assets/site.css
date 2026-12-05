@@ -1604,8 +1604,17 @@ html:has(.fb[open]){ overflow:hidden }
   -webkit-mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
           mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
 }
+/* Every section's top 42 px sits under the dots falling from the one above, while its own dots hang below it, so
+   with equal padding its words sat high between the two dot edges (user, 2026-12-05: short dark sections looked
+   "unbalanced"; after a comparison, previews/band-balance/, "Your plan sounds perfect"). 15 px of each section's
+   padding moves from the bottom to the top, so no section grows. Tight sections keep at least their 3.4rem top
+   (phones) and 1.5rem below. Six things keeps its own top, below. */
+.section{ padding-top:calc(clamp(var(--s-7), 7vw, var(--s-9)) + 15px); padding-bottom:calc(clamp(var(--s-7), 7vw, var(--s-9)) - 15px) }
+.section--tight{
+  padding-top:max(3.4rem, calc(clamp(var(--s-6), 5vw, var(--s-8)) + 15px));
+  padding-bottom:max(var(--s-5), calc(clamp(var(--s-6), 5vw, var(--s-8)) - 15px));
+}
 .six{ margin-top:-42px; padding-top:calc(clamp(var(--s-7), 7vw, var(--s-9)) + 42px) }
-.section--tight{ padding-top:clamp(3.4rem, 5vw, var(--s-8)) }
 
 /* --- the units under each of the six screens (user, 2026-12-03: "the available units should be present when
    scrolling between the screens"; then, after mock-ups: "lines, tight under the device, and scroll them if it
