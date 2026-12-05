@@ -1641,8 +1641,9 @@ html:has(.fb[open]){ overflow:hidden }
 
 /* --- photo frames (user, 2026-12-03, after seeing four options mixed on the page: "Soft lift is great... Except for
    'Where Canary lives.' I prefer D, the photo frame there"). Photos stay square and get a soft lift; the cards in
-   that rail get viewfinder corners instead, inset over photo and caption alike. ------------------------------- */
-.split-media img, .screens img{ box-shadow:0 1px 2px rgb(20 23 26 / .06), 0 22px 44px -22px rgb(20 23 26 / .45) }
+   that rail get viewfinder corners instead, inset over photo and caption alike. The scanner demo gets the same lift
+   (2026-12-05: "Add the drop shadow we use for images to this too"). ------------------------------------------- */
+.split-media img, .screens img, .scan-stage{ box-shadow:0 1px 2px rgb(20 23 26 / .06), 0 22px 44px -22px rgb(20 23 26 / .45) }
 .dark .split-media img{ box-shadow:0 22px 44px -18px rgb(0 0 0 / .7) }
 /* the phone swipe row clips below itself: room for the shadow */
 @media (max-width:759px){ .screens{ padding-bottom:var(--s-6) } }
