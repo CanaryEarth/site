@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Voxel test</title>
+<!-- Lab page (user, 2026-12-05): the scanner demo exactly as on the home page, with a corner breaking into cubes
+     over it (lab/voxels/voxels.js) and a panel to play with. Everything resolves from the site's root, so the
+     demo's own files load as they do on the home page. -->
+<base href="../../">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  body.vx-lab { margin: 0; background: var(--cream); }
+  .vx-shell { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 100vh; }
+  .vx-page { background: var(--cream); padding: 40px 0 56px; }
+  .vx-page .scan { margin-top: 0; grid-template-columns: minmax(0, 1fr); }
+  .vx-phone .vx-page .wrap { width: 350px; }
+  .vx-phone .vx-page .scan { grid-template-columns: minmax(0, 1fr); }
+  .vx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; z-index: 2; }
+  .vx-canvas.placing { pointer-events: auto; cursor: crosshair; }
+
+  .panel {
+    position: sticky; top: 0; height: 100vh; overflow: auto; box-sizing: border-box;
+    background: #E4E8E1; color: var(--ink); border-left: 1px solid var(--line);
+    font: 500 14px/1.4 "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  .panel header { padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
+  .panel h1 { margin: 0; font: 700 17px/1.2 "Plus Jakarta Sans", sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+  .read { display: block; margin-top: 6px; font: 500 11px/1.3 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); }
+  .grp { padding: 4px 18px 14px; border-bottom: 1px solid var(--line); }
+  .grp h2 { margin: 12px 0 0; font: 700 11px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .row { display: grid; grid-template-columns: 62px 1fr 52px; align-items: center; gap: 10px; margin-top: 10px; }
+  .row label { font-weight: 600; font-size: 13px; }
+  .row output { font: 500 12px/1 "JetBrains Mono", monospace; text-align: right; color: var(--muted); }
+  input[type=range] { width: 100%; accent-color: var(--ink); }
+  .seg { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .seg button {
+    font: 600 12.5px/1 "Plus Jakarta Sans", sans-serif; color: var(--ink); background: transparent;
+    border: 1px solid #B9BEB5; border-radius: 999px; padding: 7px 10px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+  .seg button:focus-visible, input:focus-visible, .plain:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+  .foot { padding: 12px 18px 24px; display: flex; justify-content: space-between; gap: 12px; }
+  .plain { background: none; border: 0; padding: 0; color: var(--ink); font: 600 13px/1.4 "Plus Jakarta Sans", sans-serif; text-decoration: underline; cursor: pointer; }
+  @media (max-width: 900px) {
+    .vx-shell { grid-template-columns: minmax(0, 1fr); }
+    .panel { position: static; height: auto; border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body class="vx-lab">
+<div class="vx-shell">
+<main class="vx-page">
+  <div class="wrap">
+    <div class="scan" data-scan="assets/scan/scan.json">
+      <div class="scan-demo">
+        <div class="scan-stage">
+          <img class="scan-poster" src="assets/img/scan/poster-tall.webp" width="960" height="1200" decoding="async" alt="">
+          <svg class="scan-world" aria-hidden="true" focusable="false"></svg>
+          <canvas class="scan-screen" width="480" height="800" aria-hidden="true"></canvas>
+          <img class="scan-device" src="assets/img/scan/device-420.webp" decoding="async" alt="">
+          <button class="scan-tap" type="button"><span class="visually-hidden">Switch the scanner to the next quantity</span></button>
+          <p class="visually-hidden" data-scan-status aria-live="polite">Scanner showing particles.</p>
+        </div>
+        <p class="scan-note">Click the screen to switch readings.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<aside class="panel" id="panel" aria-label="Voxel settings">
+  <header>
+    <h1>Voxel test</h1>
+    <span class="read" id="read" aria-live="off">…</span>
+  </header>
+
+  <div class="grp">
+    <h2>Where</h2>
+    <div class="seg" role="group" aria-label="Corner">
+      <button type="button" data-set="c=tl">Top left</button>
+      <button type="button" data-set="c=tr">Top right</button>
+      <button type="button" data-set="c=bl">Bottom left</button>
+      <button type="button" data-set="c=br">Bottom right</button>
+    </div>
+    <div class="seg"><button type="button" id="place">Click the demo to place a spot</button></div>
+  </div>
+
+  <div class="grp">
+    <h2>How many</h2>
+    <div class="row"><label for="n">Cubes</label><input id="n" type="range" min="2" max="60" step="1"><output id="n-out"></output></div>
+    <div class="row"><label for="s">Size</label><input id="s" type="range" min="4" max="32" step="1"><output id="s-out"></output></div>
+    <div class="row"><label for="r">Reach</label><input id="r" type="range" min="30" max="320" step="5"><output id="r-out"></output></div>
+    <p class="note">Cubes: how many leave over one lifetime, so about how many are in the air at once. Reach: how far from the corner cells can break off.</p>
+  </div>
+
+  <div class="grp">
+    <h2>Motion</h2>
+    <div class="row"><label for="l">Life</label><input id="l" type="range" min="1" max="8" step="0.1"><output id="l-out"></output></div>
+    <div class="row"><label for="d">Depth</label><input id="d" type="range" min="-1" max="2" step="0.05"><output id="d-out"></output></div>
+    <div class="row"><label for="dr">Drift</label><input id="dr" type="range" min="0" max="2" step="0.05"><output id="dr-out"></output></div>
+    <div class="row"><label for="t">Tumble</label><input id="t" type="range" min="0" max="2" step="0.05"><output id="t-out"></output></div>
+    <p class="note">Depth above 0 sends cubes into the scene, towards the vanishing point; below 0, towards you. Drift carries them in from the corner.</p>
+  </div>
+
+  <div class="grp">
+    <h2>Look</h2>
+    <div class="seg" role="group" aria-label="Cube look">
+      <button type="button" data-set="k=line">Line</button>
+      <button type="button" data-set="k=glass">Glass</button>
+      <button type="button" data-set="k=solid">Solid</button>
+      <button type="button" data-set="k=paper">Paper</button>
+    </div>
+    <div class="seg" role="group" aria-label="Left behind">
+      <button type="button" data-set="h=void">Leaves a void</button>
+      <button type="button" data-set="h=page">Leaves the page</button>
+      <button type="button" data-set="h=none">Leaves nothing</button>
+    </div>
+    <div class="row"><label for="g">Glow</label><input id="g" type="range" min="0" max="2" step="0.05"><output id="g-out"></output></div>
+    <div class="row"><label for="la">Lattice</label><input id="la" type="range" min="0" max="1" step="0.05"><output id="la-out"></output></div>
+    <p class="note">Line is the scene's own style: dark solids with cyan edges. Lattice draws the cell grid round the corner.</p>
+  </div>
+
+  <div class="grp">
+    <h2>View</h2>
+    <div class="seg" role="group" aria-label="Frame">
+      <button type="button" data-frame="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-frame="phone" aria-pressed="false">Phone width</button>
+    </div>
+    <div class="seg">
+      <button type="button" id="pause">Pause cubes</button>
+      <button type="button" id="burst">Burst</button>
+    </div>
+    <p class="note">Settings live in the address, so a reload keeps them and the link shares them.</p>
+  </div>
+
+  <div class="foot"><button type="button" id="reset" class="plain">Reset</button><a class="plain" href="index.html">Back to the site</a></div>
+</aside>
+</div>
+
+<script src="assets/scan.js"></script>
+<script src="lab/voxels/voxels.js"></script>
+</body>
+</html>
