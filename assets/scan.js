@@ -167,6 +167,7 @@
     L = { W: W, H: H, vx: vx, vy: vy, F: H - vy, lane: narrow ? 0.5 : 0.6, half: dw / 2, narrow: narrow };
     build();
     draw(true);
+    voxBuild();
   }
 
   /* where a point X camera-heights to the side, z ahead and `up` above the floor lands (camera height 1) */
@@ -412,6 +413,116 @@
     it.g.setAttribute("opacity", Math.min(1, (far - zz) / 2.5));
   }
 
+  /* ---------- the corner breaking into cubes ---------- */
+  /* (user, 5 December, after playing with lab/voxels/: "a corner dissolving into pixels to emphasize the simulation
+     aspect", then "Ok, I love it! Lock these settings in.") Cells of a lattice in the top left corner lift off as
+     cubes and drift into the scene, seen through the same camera as the drawings, so they show their tops as the
+     drawings do; the page shows through where each one was until its cell fills again. His settings, at the 480 px
+     desktop stage, scaling with it. It runs on this file's clock, so it stops off screen, and with reduced motion
+     there is none: the corner stays whole. lab/voxels/ has every setting to try others. */
+  var VX = { n: 5, size: 12, reach: 110, life: 3, depth: 0.1, drift: 0.45, tumble: 0.6, lattice: 0.1 };
+  var VON = root.getAttribute("data-voxels") !== "off";               // the lab draws its own
+  var vcv = document.createElement("canvas"), vctx = vcv.getContext("2d");
+  vcv.className = "scan-voxels"; vcv.setAttribute("aria-hidden", "true");
+  if(VON) stage.appendChild(vcv);
+  var vcells = [], vcubes = [], vacc = 0, vt = 0, vdpr = 1, vk = 1, vpage = "", vpageAt = -1e9;
+  var VFACES = [[0, 2, 6, 4, -1, 0, 0], [1, 3, 7, 5, 1, 0, 0], [0, 1, 5, 4, 0, -1, 0], [2, 3, 7, 6, 0, 1, 0], [0, 1, 3, 2, 0, 0, -1], [4, 5, 7, 6, 0, 0, 1]];
+  var VLIGHT = [-0.35, -1, -0.6].map(function(x){ return x / Math.hypot(0.35, 1, 0.6); });
+
+  function voxBuild(){
+    if(!VON) return;
+    vdpr = Math.min(2, window.devicePixelRatio || 1);
+    vcv.width = Math.round(L.W * vdpr); vcv.height = Math.round(L.H * vdpr);
+    vk = L.W / 480; vcells = []; vcubes = []; vacc = 0;
+    var s = VX.size * vk, R = VX.reach * vk;
+    for(var i = 0; i * s < R + s; i++) for(var j = 0; j * s < R + s; j++){
+      var x = i * s, y = j * s, d = Math.hypot(x + s / 2, y + s / 2);
+      if(x + s <= L.W + 0.01 && y + s <= L.H + 0.01 && d < R) vcells.push({ x: x, y: y, w: 1 - d / R, empty: false, back: 0, fill: 1 });
+    }
+    voxFrame(0);
+  }
+  /* the page's own colour, for the holes (re-read now and then: the palette can change under it) */
+  function voxPage(){
+    for(var e = root; e && e !== document.documentElement; e = e.parentElement){
+      var b = getComputedStyle(e).backgroundColor;
+      if(b && b !== "transparent" && !/,\s*0\)$/.test(b)) return b;
+    }
+    return getComputedStyle(document.body).backgroundColor;
+  }
+  /* a cube leaves a cell near the corner (the nearer, the likelier), its cell empty a while */
+  function voxLaunch(now){
+    var sum = 0, i, c;
+    for(i = 0; i < vcells.length; i++){ c = vcells[i]; if(!c.empty) sum += c.w * c.w; }
+    if(sum <= 0) return;
+    var pick = Math.random() * sum;
+    for(i = 0; i < vcells.length; i++){ c = vcells[i]; if(c.empty) continue; pick -= c.w * c.w; if(pick <= 0) break; }
+    if(!c || c.empty) return;
+    var s = VX.size * vk, life = VX.life * (0.75 + Math.random() * 0.5);
+    c.empty = true; c.fill = 0; c.back = now + life * 1000 * (0.35 + 1.5 * c.w * c.w) * (0.7 + Math.random() * 0.6);
+    var cx = c.x + s / 2, cy = c.y + s / 2, a = s / L.F;                 // its front face on its cell, 1 camera height off
+    var ang = Math.atan2(L.H / 2, L.W / 2) + (Math.random() - 0.5) * 1.1, far = VX.drift * VX.reach * vk * (0.4 + Math.random() * 0.9);
+    var ax = Math.random() - 0.5, ay = Math.random() - 0.5, az = Math.random() - 0.5, al = Math.hypot(ax, ay, az) || 1;
+    vcubes.push({ X: (cx - L.vx) / L.F, Y: (cy - L.vy) / L.F, Z: 1 + a / 2, a: a,
+      dX: Math.cos(ang) * far / L.F, dY: (Math.sin(ang) * far - far * 0.25) / L.F, dZ: VX.depth * 0.9 * (0.7 + Math.random() * 0.6),
+      axis: [ax / al, ay / al, az / al], spin: VX.tumble * Math.PI * (0.6 + Math.random() * 0.8) * (Math.random() < 0.5 ? -1 : 1),
+      born: now, life: life * 1000 });
+  }
+  function voxTurn(v, k, th){                                        // v turned th about the unit axis k
+    var c = Math.cos(th), s = Math.sin(th), d = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+    return [v[0] * c + (k[1] * v[2] - k[2] * v[1]) * s + k[0] * d * (1 - c),
+            v[1] * c + (k[2] * v[0] - k[0] * v[2]) * s + k[1] * d * (1 - c),
+            v[2] * c + (k[0] * v[1] - k[1] * v[0]) * s + k[2] * d * (1 - c)];
+  }
+  /* one cube: eased out of its cell, turning, shrinking and fading over its last 40%; only its near faces drawn,
+     each lit from above and in front, dark teal with the faintest cyan edge */
+  function voxCube(q, now){
+    var t = Math.min(1, (now - q.born) / q.life), e = Math.pow(t, 1.5);
+    var X = q.X + q.dX * e, Y = q.Y + q.dY * e, Z = q.Z + q.dZ * e;
+    if(Z < 0.2) return;
+    var th = q.spin * Math.pow(t, 1.3), h = q.a / 2 * (1 - 0.35 * Math.max(0, (t - 0.6) / 0.4)), V = [], Q = [], i;
+    for(i = 0; i < 8; i++){
+      var v = voxTurn([i & 1 ? h : -h, i & 2 ? h : -h, i & 4 ? h : -h], q.axis, th);
+      V.push([X + v[0], Y + v[1], Z + v[2]]);
+      Q.push([L.vx + L.F * V[i][0] / V[i][2], L.vy + L.F * V[i][1] / V[i][2]]);
+    }
+    vctx.globalAlpha = t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4;
+    VFACES.forEach(function(f){
+      var n = voxTurn([f[4], f[5], f[6]], q.axis, th), fc = [0, 0, 0], k;
+      for(k = 0; k < 4; k++){ fc[0] += V[f[k]][0]; fc[1] += V[f[k]][1]; fc[2] += V[f[k]][2]; }
+      if(n[0] * fc[0] + n[1] * fc[1] + n[2] * fc[2] >= 0) return;   // facing away
+      var lit = Math.max(0, n[0] * VLIGHT[0] + n[1] * VLIGHT[1] + n[2] * VLIGHT[2]), m = 0.35 + 0.65 * lit;
+      vctx.beginPath(); vctx.moveTo(Q[f[0]][0], Q[f[0]][1]);
+      for(k = 1; k < 4; k++) vctx.lineTo(Q[f[k]][0], Q[f[k]][1]);
+      vctx.closePath();
+      vctx.fillStyle = "rgb(" + Math.round(40 * m) + "," + Math.round(86 * m) + "," + Math.round(96 * m) + ")"; vctx.fill();
+      vctx.strokeStyle = "rgba(127, 233, 255, " + (0.25 * lit).toFixed(3) + ")"; vctx.lineWidth = 1; vctx.stroke();
+    });
+    vctx.globalAlpha = 1;
+  }
+  function voxFrame(dt){
+    if(!vcells.length && !vcubes.length) return;
+    vctx.setTransform(vdpr, 0, 0, vdpr, 0, 0);
+    vctx.clearRect(0, 0, L.W, L.H);
+    if(reduce.matches) return;
+    vt += dt * 1000; var now = vt, s = VX.size * vk;
+    vacc += dt * VX.n / VX.life;
+    while(vacc >= 1){ vacc -= 1; voxLaunch(now); }
+    vcubes = vcubes.filter(function(q){ return now - q.born < q.life; });
+    if(now - vpageAt > 1000 || !vpage){ vpage = voxPage(); vpageAt = now; }
+    vcells.forEach(function(c){
+      if(c.empty && now > c.back) c.empty = false;
+      c.fill = c.empty ? 0 : Math.min(1, c.fill + dt / 0.35);
+      if(c.fill < 1){ vctx.globalAlpha = 1 - c.fill; vctx.fillStyle = vpage; vctx.fillRect(c.x, c.y, s, s); vctx.globalAlpha = 1; }
+      var la = VX.lattice * c.w * 0.5;
+      if(la > 0.005){
+        vctx.strokeStyle = "rgba(127, 233, 255, " + la.toFixed(3) + ")"; vctx.lineWidth = 1 / vdpr;
+        vctx.strokeRect(c.x + 0.5 / vdpr, c.y + 0.5 / vdpr, s - 1 / vdpr, s - 1 / vdpr);
+      }
+    });
+    vcubes.sort(function(a, b){ return b.Z + b.dZ * 0.5 - (a.Z + a.dZ * 0.5); });
+    vcubes.forEach(function(q){ voxCube(q, now); });
+  }
+
   /* ---------- time ---------- */
   function frameAt(w){ return Math.floor(clock * cfg.fps) % w.frames; }
   function show(){
@@ -422,12 +533,14 @@
   }
   function tick(ts){
     raf = 0;
-    if(lastTs !== null) clock += Math.min(0.1, (ts - lastTs) / 1000);
+    var dt = lastTs !== null ? Math.min(0.1, (ts - lastTs) / 1000) : 0;
+    clock += dt;
     lastTs = ts;
     var w = cfg.walks[order[cur]], T = w.frames / cfg.fps;
     if(clock >= T){ clock -= T; shown = -1; }
     draw(false);
     show();
+    voxFrame(dt);
     if(running()) raf = requestAnimationFrame(tick);
   }
   function running(){ return !userPaused && onScreen && walks[order[cur]].data; }

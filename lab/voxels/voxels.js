@@ -11,7 +11,8 @@
   var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
   cv.className = "vx-canvas"; cv.setAttribute("aria-hidden", "true"); stage.appendChild(cv);
 
-  var DEFAULTS = { c:"br", px:0.85, py:0.85, n:14, s:12, r:120, l:3, d:0.45, dr:0.45, t:0.6, k:"line", h:"void", g:1, la:0.25 };
+  // his pick, locked into the home page (assets/scan.js, VX) on 5 December: Reset comes back here
+  var DEFAULTS = { c:"tl", px:0.85, py:0.85, n:5, s:12, r:110, l:3, d:0.1, dr:0.45, t:0.6, k:"solid", h:"page", g:1, la:0.1 };
   var KEYS = { c:"s", px:"f", py:"f", n:"f", s:"f", r:"f", l:"f", d:"f", dr:"f", t:"f", k:"s", h:"s", g:"f", la:"f" };
   var S = read();
   function read(){
@@ -38,6 +39,8 @@
     cam.dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * cam.dpr); cv.height = Math.round(H * cam.dpr);
   }
+  // sizes are at the 480 px desktop stage and scale with it, as on the home page
+  function K(){ return cam.W / 480; }
   function project(X, Y, Z){ return [cam.vx + cam.F * X / Z, cam.vy + cam.F * Y / Z]; }
 
   /* ---------- the cells round the corner or spot ---------- */
@@ -46,7 +49,7 @@
     if(!dev) return;
     camera();
     cells = []; cubes = []; acc = 0;
-    var W = cam.W, H = cam.H, s = S.s, R = S.r, i, j;
+    var W = cam.W, H = cam.H, s = S.s * K(), R = S.r * K(), i, j;
     if(S.c === "spot"){
       origin = [S.px * W, S.py * H];
       var n = Math.ceil(R / s) + 1;
@@ -74,14 +77,14 @@
     var pick = Math.random() * sum;
     for(i = 0; i < cells.length; i++){ c = cells[i]; if(c.empty) continue; pick -= c.w * c.w; if(pick <= 0) break; }
     if(!c || c.empty) return;
-    var s = S.s, life = S.l * (0.75 + Math.random() * 0.5);
+    var s = S.s * K(), life = S.l * (0.75 + Math.random() * 0.5);
     if(S.h !== "none"){ c.empty = true; c.fill = 0; c.back = now + life * 1000 * (0.35 + 1.5 * c.w * c.w) * (0.7 + Math.random() * 0.6); }
     var cx = c.x + s / 2, cy = c.y + s / 2, a = s * Z0 / cam.F;
     // away from the corner (or spot), spread a little; in px at the picture plane, turned into world units
     var ux = cx - origin[0], uy = cy - origin[1];
     if(S.c !== "spot"){ ux = cam.W / 2 - origin[0]; uy = cam.H / 2 - origin[1]; }
     var ul = Math.hypot(ux, uy) || 1, ang = Math.atan2(uy / ul, ux / ul) + (Math.random() - 0.5) * 1.1;
-    var reach = S.dr * S.r * (0.4 + Math.random() * 0.9);
+    var reach = S.dr * S.r * K() * (0.4 + Math.random() * 0.9);
     var ax = Math.random() - 0.5, ay = Math.random() - 0.5, az = Math.random() - 0.5, al = Math.hypot(ax, ay, az) || 1;
     var dz = S.d >= 0 ? S.d * 0.9 : S.d * 0.45;
     cubes.push({
@@ -164,7 +167,7 @@
     cubes = cubes.filter(function(q){ return now - q.born < q.life; });
     ctx.setTransform(cam.dpr, 0, 0, cam.dpr, 0, 0);
     ctx.clearRect(0, 0, cam.W, cam.H);
-    var s = S.s;
+    var s = S.s * K();
     // the empty cells: unrendered (void) or cut through to the page; they fade back in when refilled
     cells.forEach(function(c){
       if(c.empty && now > c.back){ c.empty = false; }

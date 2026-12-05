@@ -539,9 +539,11 @@ a{ color:inherit }
   background:radial-gradient(120% 90% at 50% 30%, #12171A 0%, #08090A 70%);
 }
 .scan-poster{ position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover }
-.scan-world,.scan-screen,.scan-device{ visibility:hidden }
+.scan-world,.scan-screen,.scan-device,.scan-voxels{ visibility:hidden }
 .scan.is-live .scan-poster{ visibility:hidden }
-.scan.is-live .scan-world,.scan.is-live .scan-screen,.scan.is-live .scan-device{ visibility:visible }
+.scan.is-live .scan-world,.scan.is-live .scan-screen,.scan.is-live .scan-device,.scan.is-live .scan-voxels{ visibility:visible }
+/* the top left corner coming apart into cubes (assets/scan.js, his settings from lab/voxels/) */
+.scan-voxels{ position:absolute; inset:0; width:100%; height:100%; max-width:none; pointer-events:none }
 .scan-world{ position:absolute; inset:0; width:100%; height:100%; overflow:visible }
 .scan-grid line{ stroke:rgb(92 225 255 / .3); stroke-width:1 }
 .scan-grid .scan-horizon{ stroke:rgb(92 225 255 / .45) }
