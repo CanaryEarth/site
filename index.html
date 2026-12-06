@@ -569,12 +569,16 @@
   <div class="wrap">
     <div class="split split--flip">
       <div class="split-media reveal">
+        <!-- his 6 December shots on the cutting mat, which echoes the scanner demo; graded D (tools/repair_photo_grade.py,
+             sizes by tools/build-repair.py): 16:9 here, the tall 2:3 crop on phones so the parts show twice as large -->
         <picture>
+          <source media="(max-width:640px)" type="image/webp" sizes="92vw" width="1280" height="1920" srcset="assets/img/repair-tall-640.webp 640w, assets/img/repair-tall-960.webp 960w, assets/img/repair-tall-1280.webp 1280w">
+          <source media="(max-width:640px)" sizes="92vw" width="1280" height="1920" srcset="assets/img/repair-tall-640.jpg 640w, assets/img/repair-tall-960.jpg 960w, assets/img/repair-tall-1280.jpg 1280w">
           <source type="image/webp" sizes="(min-width:900px) 46vw, 92vw" srcset="assets/img/repair-800.webp 800w, assets/img/repair-1200.webp 1200w, assets/img/repair-1920.webp 1920w">
-          <img src="assets/img/repair-1200.jpg" width="1920" height="887" loading="lazy" decoding="async"
+          <img src="assets/img/repair-1200.jpg" width="1920" height="1080" loading="lazy" decoding="async"
                sizes="(min-width:900px) 46vw, 92vw"
                srcset="assets/img/repair-800.jpg 800w, assets/img/repair-1200.jpg 1200w, assets/img/repair-1920.jpg 1920w"
-               alt="A Canary laid out in parts on a wooden bench: the assembled unit, a spare e-paper panel, battery, antenna, USB-C board, sensor module, speaker and ribbon cables.">
+               alt="A Canary laid out in parts on a cutting mat: the assembled unit reading carbon dioxide, a spare e-paper panel, the battery, the particle sensor, the flex that carries the UV-B and light sensors, the antenna and a short cable.">
         </picture>
       </div>
       <div class="split-body reveal d1">
