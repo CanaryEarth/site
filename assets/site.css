@@ -1307,10 +1307,13 @@ html:has(.fb[open]){ overflow:hidden }
   font-family:var(--font-mono); font-size:.72rem; font-weight:700;
   letter-spacing:.1em; opacity:.7; white-space:nowrap;
 }
-.sci-note{ max-width:46rem; margin-inline:auto; text-align:center }
-.sci-note h2{ font-size:clamp(1.4rem,2.6vw,1.9rem); margin-bottom:var(--s-4) }
-.sci-note p{ color:var(--muted) }
-.sci-note p + p{ margin-top:var(--s-4) }
+.sci-note, .founder-note{ max-width:46rem; margin-inline:auto; text-align:center }
+.sci-note h2, .founder-note h2{ font-size:clamp(1.4rem,2.6vw,1.9rem); margin-bottom:var(--s-4) }
+.sci-note p, .founder-note p{ color:var(--muted) }
+.sci-note p + p, .founder-note p + p{ margin-top:var(--s-4) }
+/* under the main sign-up form: who is behind it, linking to the note at the end of History */
+.founder-line{ margin-top:var(--s-6); font-family:var(--font-display); font-size:.92rem; color:var(--muted-dark) }
+.founder-line a{ color:var(--paper); text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px }
 
 /* --- business page ----------------------------------------------- */
 .sci-fig-wrap--wide picture{ max-width:520px }
