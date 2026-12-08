@@ -335,7 +335,7 @@
         <ul class="point-list">
           <li>
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h9.5a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V10L8 7.5Z"/><path d="M10.5 5v3M13.25 5v3M16 5v3"/></svg>
-            <div><b>Logs to a microSD card</b><p>Years of readings written locally. Pull the card, open the file. Nothing is held hostage behind an account.</p></div>
+            <div><b>Logs to a microSD card</b><p>Years of readings written locally as plain CSV files. Pull the card, open the file. Nothing is held hostage behind an account.</p></div>
           </li>
           <li>
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><mask id="ico-offline-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M3 3l18 18" stroke="#000" stroke-width="3.6"/></mask><g mask="url(#ico-offline-gap)"><path d="M2.81 9.81A13 13 0 0 1 21.19 9.81"/><path d="M5.99 12.99A8.5 8.5 0 0 1 18.01 12.99"/><path d="M9.17 16.17A4 4 0 0 1 14.83 16.17"/></g><path d="M12 19h.01"/><path d="M3 3l18 18"/></svg>
@@ -709,7 +709,7 @@
              srcset="assets/img/xray/xray-particles-400.webp 400w, assets/img/xray/xray-particles-800.webp 800w" sizes="(min-width:1024px) 36vw, (min-width:640px) 56vw, 84vw"
              alt="An x-ray view of Canary from behind, its case see-through, with the particle sensor, a square box filling the lower left, in yellow."></div>
         <span class="sensor-tag">Particulate matter</span>
-        <p class="sensor-part">Sensirion &middot; Switzerland</p>
+        <p class="sensor-part">Sensirion&nbsp;SPS30 &middot; Switzerland</p>
         <h4>It counts particles by size.</h4>
         <p>A laser counts each particle that drifts through and sorts it by size, from PM<sub>1.0</sub> through PM<sub>2.5</sub> to PM<sub>10</sub>. Those bands are the greys in the trace, so the screen shows not just how much is in the air but how big it is. That is what separates kitchen grease from road dust from smoke drifting in off a fire.</p>
       </li>
@@ -718,7 +718,7 @@
              srcset="assets/img/xray/xray-co2-400.webp 400w, assets/img/xray/xray-co2-800.webp 800w" sizes="(min-width:1024px) 36vw, (min-width:640px) 56vw, 84vw"
              alt="An x-ray view of Canary's lower corner, with the carbon dioxide sensor in yellow just inside the vents in its side."></div>
         <span class="sensor-tag">Carbon dioxide, temperature, humidity</span>
-        <p class="sensor-part">Sensirion &middot; Switzerland</p>
+        <p class="sensor-part">Sensirion&nbsp;SCD43 &middot; Switzerland</p>
         <h4>Sensitive enough to count the room.</h4>
         <p>A photoacoustic sensor that measures carbon dioxide itself, not an estimate worked out from other gases the way cheaper monitors do, and accurately enough that you can see how many people walked in. It reads temperature and humidity too, right by the vents, away from the warm side of the board.</p>
       </li>
@@ -727,7 +727,7 @@
              srcset="assets/img/xray/xray-pressure-400.webp 400w, assets/img/xray/xray-pressure-800.webp 800w" sizes="(min-width:1024px) 36vw, (min-width:640px) 56vw, 84vw"
              alt="An x-ray view of the top of Canary's board, with the tiny pressure sensor in yellow."></div>
         <span class="sensor-tag">Ambient pressure</span>
-        <p class="sensor-part">Bosch &middot; Germany</p>
+        <p class="sensor-part">Bosch&nbsp;BMP581 &middot; Germany</p>
         <h4>A barometer with a memory.</h4>
         <p>Most barometers give you a number and a weather symbol. This one plots the whole day, so you see the slope rather than a snapshot, and its weather picture turns to rain, or snow in winter, once the pressure has fallen 1.6&nbsp;hPa in three hours.</p>
       </li>
@@ -736,7 +736,7 @@
              srcset="assets/img/xray/xray-uv-400.webp 400w, assets/img/xray/xray-uv-800.webp 800w" sizes="(min-width:1024px) 36vw, (min-width:640px) 56vw, 84vw"
              alt="An x-ray view looking down into the top edge of Canary, with the UV-B sensor and the light sensor beside it in yellow."></div>
         <span class="sensor-tag">UV-B and light</span>
-        <p class="sensor-part">GenUV &middot; Korea, Everlight &middot; Taiwan</p>
+        <p class="sensor-part">GenUV&nbsp;GUVB&#8209;C21SD &middot; Korea, Everlight&nbsp;ALS&#8209;PT19 &middot; Taiwan</p>
         <h4>Sunlight, measured twice.</h4>
         <p>A true UV&#8209;B sensor, reading the 240&ndash;320&nbsp;nm band directly rather than estimating it from visible light the way most consumer sensors do. A light sensor sits beside it, so you can tell if your office suspiciously lights up in the dead of night while you&rsquo;re not there.</p>
       </li>
@@ -819,21 +819,21 @@
             <div><dt>Mass concentration</dt><dd>PM<sub>1.0</sub> &middot; PM<sub>2.5</sub> &middot; PM<sub>4.0</sub> &middot; PM<sub>10</sub></dd></div>
             <div><dt>Number concentration</dt><dd>PM<sub>0.5</sub> &middot; PM<sub>1.0</sub> &middot; PM<sub>2.5</sub> &middot; PM<sub>4.0</sub> &middot; PM<sub>10</sub></dd></div>
             <div><dt>Typical particle size</dt><dd>Reported</dd></div>
-            <div><dt>Method</dt><dd>Dual&#8209;laser scattering</dd></div>
+            <div><dt>Method</dt><dd>Laser scattering</dd></div>
             <div><dt>Range</dt><dd>0 to 1000 &micro;g/m&sup3;</dd></div>
-            <div><dt>Accuracy</dt><dd>&plusmn;10 %</dd></div>
+            <div><dt>PM<sub>2.5</sub> precision</dt><dd>&plusmn;(5 &micro;g/m&sup3; + 5 %) to 100 &micro;g/m&sup3;, &plusmn;10 % above</dd></div>
           </dl>
         </details>
 
         <details class="spec-group">
           <summary><h3>Air &amp; climate</h3><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <dl>
-            <div><dt>Carbon dioxide</dt><dd>ppm, NDIR</dd></div>
+            <div><dt>Carbon dioxide</dt><dd>ppm, photoacoustic NDIR</dd></div>
             <div><dt>Temperature</dt><dd>&deg;C / &deg;F</dd></div>
             <div><dt>Relative humidity</dt><dd>%RH</dd></div>
             <div><dt>Barometric pressure</dt><dd>hPa / kPa / inHg / mmHg</dd></div>
-            <div><dt>CO2 range</dt><dd>0 to 5,000 ppm</dd></div>
-            <div><dt>CO2 accuracy</dt><dd>&plusmn;3 %</dd></div>
+            <div><dt>CO2 range</dt><dd>400 to 5,000 ppm</dd></div>
+            <div><dt>CO2 accuracy</dt><dd>&plusmn;(30 ppm + 3 %)</dd></div>
             <div><dt>Temp accuracy</dt><dd>&plusmn;0.8 &deg;C (&plusmn;1.4 &deg;F)</dd></div>
             <div><dt>RH accuracy</dt><dd>&plusmn;6 %RH</dd></div>
           </dl>
@@ -1162,7 +1162,7 @@
 
       <details>
         <summary><span>How accurate is it?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div class="faq-a"><p>Each reading comes from a sensor module made for continuous monitoring, and the specifications give its accuracy: carbon dioxide within &plusmn;3&nbsp;%, particles within &plusmn;10&nbsp;% and temperature within &plusmn;0.8&nbsp;&deg;C. The carbon dioxide sensor is sensitive enough that you can see how many people walked into a room. Just as important, the readings are consistent from hour to hour, so a change on the graph is a change in the room.</p></div>
+        <div class="faq-a"><p>Each unit is checked and calibrated on a test jig before it ships, and every reading comes from a sensor module made for continuous monitoring. Their datasheets give the accuracy: carbon dioxide within 30&nbsp;ppm plus 3&nbsp;% of the reading, fine particles within 5&nbsp;&micro;g/m&sup3; plus 5&nbsp;%, and temperature within 0.8&nbsp;&deg;C. The carbon dioxide sensor is sensitive enough that you can see how many people walked into a room. Just as important, the readings are consistent from hour to hour, so a change on the graph is a change in the room.</p></div>
       </details>
 
       <details>
