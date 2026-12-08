@@ -1121,6 +1121,11 @@
 
     <div class="faq disclosure reveal">
       <details>
+        <summary><span>How is Canary different from other air monitors?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="faq-a"><p>Most monitors are good at one of two things. Small e-paper monitors run on batteries but measure only carbon dioxide and the room&rsquo;s climate. All-in-one monitors measure more, but show a number or a coloured light and keep the history in an app. Canary measures particles by size, carbon dioxide, UV&#8209;B, temperature, humidity and pressure, keeps the last 24 hours of each on its own screen, logs everything to a card you can read, and needs no account or subscription.</p></div>
+      </details>
+
+      <details>
         <summary><span>What does Canary measure?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="faq-a"><p>Fine particulate matter (PM<sub>2.5</sub>, and coarser and finer fractions), carbon dioxide, UV&#8209;B, temperature, relative humidity and ambient pressure. Particulates are the tiny airborne particles produced by wildfire smoke, traffic, wood burning and cooking, and they are one of the most important indicators of air quality.</p></div>
       </details>
@@ -1162,7 +1167,7 @@
 
       <details>
         <summary><span>How accurate is it?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div class="faq-a"><p>Each unit is checked and calibrated on a test jig before it ships, and every reading comes from a sensor module made for continuous monitoring. Their datasheets give the accuracy: carbon dioxide within 30&nbsp;ppm plus 3&nbsp;% of the reading, fine particles within 5&nbsp;&micro;g/m&sup3; plus 5&nbsp;%, and temperature within 0.8&nbsp;&deg;C. The carbon dioxide sensor is sensitive enough that you can see how many people walked into a room. Just as important, the readings are consistent from hour to hour, so a change on the graph is a change in the room.</p></div>
+        <div class="faq-a"><p>Each unit is checked and calibrated before it ships, and every reading comes from a sensor module made for continuous monitoring. Their datasheets give the accuracy: carbon dioxide within 30&nbsp;ppm plus 3&nbsp;% of the reading, fine particles within 5&nbsp;&micro;g/m&sup3; plus 5&nbsp;%, and temperature within 0.8&nbsp;&deg;C. The carbon dioxide sensor is sensitive enough that you can see how many people walked into a room. Just as important, the readings are consistent from hour to hour, so a change on the graph is a change in the room.</p></div>
       </details>
 
       <details>
@@ -1183,6 +1188,16 @@
       <details>
         <summary><span>Do I need an app, or WiFi?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="faq-a"><p>No. Everything Canary measures is on its own screen, with the last 24 hours of each reading, from the moment you switch it on. Join it to your WiFi if you want more: the same graphs on your phone or computer, like the <a href="business.html#demo">demo on our business page</a>, and a notification on your phone when a room needs attention. Canary also works with Home Assistant and Matter. All of it is free, and none of it is required.</p></div>
+      </details>
+
+      <details>
+        <summary><span>Does it work with Home Assistant?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="faq-a"><p>Yes, locally. Canary announces its readings over Bluetooth (BTHome) and over WiFi (MQTT), so Home Assistant finds it without our cloud. Matter works too, and a documented local API covers anything else.</p></div>
+      </details>
+
+      <details>
+        <summary><span>Can I write my own firmware?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="faq-a"><p>Yes. Canary runs on an ESP32&#8209;S3 and flashes over USB&#8209;C, with nothing locked. Updates arrive over WiFi, and later through the phone app.</p></div>
       </details>
 
       <details>
