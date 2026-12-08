@@ -418,7 +418,7 @@ a{ color:inherit }
 .header.is-over .nav-link,
 .header.is-over .icon-btn{ color:var(--cream) }
 .header.is-over .icon-btn:hover{ background:rgb(239 242 236 / .1) }
-.header.is-over .brand path{ stroke:var(--cream) }
+.header.is-over .brand path{ fill:var(--cream) }
 .header.is-over .nav-cta{ --btn-bg:transparent; --btn-fg:var(--cream); --btn-bd:var(--cream) }
 .header.is-over .nav-cta:hover{ background:var(--cream); color:var(--ink); border-color:var(--cream) }
 .header.is-over :focus-visible{ outline-color:var(--gold) }
