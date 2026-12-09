@@ -45,6 +45,15 @@
      1.5mm radius on an 18.7mm-deep body, 8% of its thickness; 8% of a 48px
      control is 4px. The object is a slab with crisp edges, not a capsule. */
   --radius-control: 4px;
+  /* The sign-up field's outer corner: the control radius plus the field's 5px
+     padding, so the button inside it sits concentric. The carousel buttons
+     share it (user, 2026-12-08: the same corner as the form). */
+  --radius-field: calc(var(--radius-control) + 5px);
+  /* Carousel buttons: a 2px border, light above and left, dark below and
+     right, the look of Chrome's own button border, which he preferred to the
+     1.5px ink line (user, 2026-12-08). 1.5px drew as 1px on most screens. */
+  --bevel-hi: #817F84;
+  --bevel-lo: #565558;
   /* Surfaces are square (user, 2026-12-05: "we steered away from rounded
      corners... The device itself is rounded so the framing shouldn't be
      rounded so that the device is emphasized"). Photos, cards, panels,
@@ -437,7 +446,7 @@ a{ color:inherit }
 @media (min-width:560px){
   .field-row{
     flex-direction:row; background:var(--paper);
-    border:1.5px solid var(--line); border-radius:calc(var(--radius-control) + 5px); padding:5px;
+    border:1.5px solid var(--line); border-radius:var(--radius-field); padding:5px;
     box-shadow:var(--shadow-sm);
     transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
@@ -660,12 +669,14 @@ a{ color:inherit }
    decoration and a thumb reaching for them covers the first card. */
 .carousel-nav--under{ justify-content:center; margin-top:var(--s-5) }
 .carousel-nav button{
-  width:46px; height:46px; border-radius:50%; cursor:pointer;
-  border:1.5px solid var(--ink); background:transparent; color:var(--ink);
+  width:46px; height:46px; border-radius:var(--radius-field); cursor:pointer;
+  border:2px solid; border-color:var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+  background:transparent; color:var(--ink);
   display:inline-flex; align-items:center; justify-content:center;
-  transition:background var(--dur) var(--ease), color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+             opacity var(--dur) var(--ease);
 }
-.carousel-nav button:hover:not([disabled]){ background:var(--ink); color:var(--cream) }
+.carousel-nav button:hover:not([disabled]){ background:var(--ink); border-color:var(--ink); color:var(--cream) }
 .carousel-nav button[disabled]{ opacity:.3; cursor:not-allowed }
 .rail{
   display:flex; gap:var(--s-4); overflow-x:auto;
@@ -1556,10 +1567,11 @@ html:has(.fb[open]){ overflow:hidden }
 .flow.is-live .flow-ctl{
   display:flex; align-items:center; justify-content:center; gap:var(--s-2); margin-top:var(--s-5);
 }
-/* the site's round carousel buttons (.carousel-nav) */
+/* the site's carousel buttons (.carousel-nav) */
 .flow-btn{
-  width:46px; height:46px; flex:none; border-radius:50%; cursor:pointer; padding:0;
-  border:1.5px solid var(--ink); background:transparent; color:var(--ink);
+  width:46px; height:46px; flex:none; border-radius:var(--radius-field); cursor:pointer; padding:0;
+  border:2px solid; border-color:var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
+  background:transparent; color:var(--ink);
   display:inline-flex; align-items:center; justify-content:center;
   transition:background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
