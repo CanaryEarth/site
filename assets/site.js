@@ -378,10 +378,10 @@
        to, and `phase` staggers the slow drift on top of it, so no two Canaries
        ever report exactly the same number. */
     var ROOMS = [
-      { name:"Lena's Canary",  x:.08, y:.29, bias:-.012, phase:0.4 },
+      { name:"Lena’s Canary",  x:.08, y:.29, bias:-.012, phase:0.4 },
       { name:"Rooster",        x:.82, y:.16, bias: .016, phase:2.2 },
-      { name:"Tom's Canary",   x:.45, y:.47, bias:-.007, phase:3.9 },
-      { name:"Renée's Canary", x:.59, y:.57, bias: .011, phase:1.3 },
+      { name:"Tom’s Canary",   x:.45, y:.47, bias:-.007, phase:3.9 },
+      { name:"Renée’s Canary", x:.59, y:.57, bias: .011, phase:1.3 },
       { name:"Small Room",     x:.40, y:.86, bias:-.018, phase:5.1 },
       { name:"Conference",     x:.76, y:.87, bias: .006, phase:0.9 }
     ];
