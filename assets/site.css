@@ -409,7 +409,8 @@ a{ color:inherit }
    (tools/build-page-heroes.py). His photos are centred on the Canary with the room above it, so the words sit at the
    top over a shade; on Business they sit on the right, over the wall (his call), and the Canary keeps the left.
    Phones and upright tablets get an upright picture with the Canary at its foot. --pos and --pos-tall, set on the
-   section, say where each picture is cropped from. */
+   section, say where each picture is cropped from. A phone shows the upright picture's whole height, so --pos-tall
+   matters on near-square screens: there it picks the slice that puts the Canary below the words. */
 .hero--photo{ align-items:flex-start }
 .hero--photo .hero-pic{ object-position:var(--pos, 50% 100%) }
 .hero--photo::before{
@@ -437,6 +438,19 @@ a{ color:inherit }
   .hero--photo .hero-copy{ padding-inline:1.25rem; padding-block:calc(var(--head-h) + var(--s-4)) var(--s-6) }
   .hero--right .hero-copy{ align-items:flex-start; text-align:left }
   .hero--photo .lede{ max-width:34rem; font-size:1rem; line-height:1.55 }
+  /* Behind the words, the photo goes soft (user, 2026-12-09: the paragraph was hard to read over the busy chart on
+     History; a see-through box was the other option, previews/page-heroes/hero-legibility-options-*). The blur runs
+     from the top to the last line of text and fades back to sharp in the copy's bottom padding, so the Canary below
+     stays crisp (his call: "keep the bottom cutoff of B in line with the bottom of the text"). Phones and upright
+     tablets only: on a laptop the words sit on a calm, dark area and the blur would smear the bird on History. */
+  .hero--photo .hero-copy::before{
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:rgb(8 9 10 / .2);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    -webkit-mask:linear-gradient(#000 calc(100% - var(--s-6)), transparent);
+            mask:linear-gradient(#000 calc(100% - var(--s-6)), transparent);
+  }
+  .hero--photo .lede{ text-shadow:0 1px 10px rgb(8 9 10 / .55) }
 }
 
 /* Over the sunbeam the header drops its frosted ground: the room shows
