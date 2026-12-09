@@ -27,8 +27,8 @@
   ===================================================================
 -->
 
-<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-foot-wide.webp" media="(min-aspect-ratio: 1/1)">
-<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-foot-tall.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-foot-wide.webp" imagesrcset="assets/img/hero/sunbeam-foot-wide.webp 2160w, assets/img/hero/sunbeam-foot-3240-wide.webp 3240w, assets/img/hero/sunbeam-foot-4320-wide.webp 4320w" imagesizes="(min-aspect-ratio: 20/9) 100vw, 225vh" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/img/hero/sunbeam-foot-tall.webp" imagesrcset="assets/img/hero/sunbeam-foot-tall.webp 900w, assets/img/hero/sunbeam-foot-1350-tall.webp 1350w, assets/img/hero/sunbeam-foot-1800-tall.webp 1800w" imagesizes="(max-aspect-ratio: 25/48) 54vh, 100vw" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 
@@ -111,11 +111,15 @@
      rendered with hero-concepts.py FOOT=0.08 and joined by
      tools/hero-foot-stitch.py) so the hero can run 3.5rem past the
      screen and its halftone edge starts out of sight. The
-     photo of three Canaries this replaced is assets/img/hero-*.webp. -->
+     photo of three Canaries this replaced is assets/img/hero-*.webp. The 3240/4320 wide and 1350/1800 tall sizes
+     are the 3200 render, for retina screens (tools/build-hero-hires.py). -->
 <section class="hero hero--sun" id="top" data-dust="assets/img/hero/">
   <picture>
-    <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/hero/sunbeam-foot-tall.webp" width="900" height="1728">
+    <source media="(max-aspect-ratio: 1/1)" sizes="(max-aspect-ratio: 25/48) 54vh, 100vw" width="900" height="1728"
+            srcset="assets/img/hero/sunbeam-foot-tall.webp 900w, assets/img/hero/sunbeam-foot-1350-tall.webp 1350w, assets/img/hero/sunbeam-foot-1800-tall.webp 1800w">
     <img class="hero-pic" data-dust-img src="assets/img/hero/sunbeam-foot-wide.webp" width="2160" height="972" fetchpriority="high"
+         sizes="(min-aspect-ratio: 20/9) 100vw, 225vh"
+         srcset="assets/img/hero/sunbeam-foot-wide.webp 2160w, assets/img/hero/sunbeam-foot-3240-wide.webp 3240w, assets/img/hero/sunbeam-foot-4320-wide.webp 4320w"
          alt="A black Canary on a walnut table in a dark room, crossed by late sunbeams. Its screen reads 7.34 PM2.5, particulate matter, with the last day drawn underneath.">
   </picture>
   <canvas class="hero-dust" data-dust-canvas aria-hidden="true"></canvas>
