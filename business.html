@@ -84,19 +84,24 @@
 
 <main id="main">
 
-<section class="hero wrap" id="top" style="padding-bottom:0">
-  <h1>Find the room<br><span class="stroke-gold">that never clears.</span></h1>
-  <p class="lede">Every building has one. The room where an hour in feels like three, where nobody
-    can say why the afternoon session goes badly. It is not a mystery, it is a measurement, and
-    until somebody takes it the room stays broken.</p>
-
-  <div class="hero-media">
-    <picture>
-      <source type="image/webp" sizes="100vw" srcset="assets/img/biz-room-900.webp 900w, assets/img/biz-room-1400.webp 1400w, assets/img/biz-room-2000.webp 2000w">
-      <img src="assets/img/biz-room-1400.png" width="4000" height="2000" fetchpriority="high"
-           decoding="async" sizes="100vw" srcset="assets/img/biz-room-900.png 900w, assets/img/biz-room-1400.png 1400w, assets/img/biz-room-2000.png 2000w" alt="A Canary on a boardroom table reading 817 ppm carbon dioxide, its 24-hour curve flat overnight and climbing steadily through the afternoon, with a presentation running on screens behind it.">
-    </picture>
+<!-- A real meeting room (user, 2026-12-09), full screen like the home page; the words on the right, over the wall,
+     on a laptop (his call). Phones get an upright photo from the same room. Pictures from tools/build-page-heroes.py. -->
+<section class="hero hero--photo hero--right" id="top" style="--pos:70% 100%; --pos-tall:50% 100%">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" type="image/webp" sizes="110vw" width="1500" height="3247"
+            srcset="assets/img/hero/business-tall-1000.webp 1000w, assets/img/hero/business-tall-1500.webp 1500w">
+    <img class="hero-pic" src="assets/img/hero/business-wide-2400.webp" width="3200" height="1478" fetchpriority="high"
+         sizes="(min-aspect-ratio: 2/1) 100vw, 160vw"
+         srcset="assets/img/hero/business-wide-1600.webp 1600w, assets/img/hero/business-wide-2400.webp 2400w, assets/img/hero/business-wide-3200.webp 3200w"
+         alt="A Canary on a meeting-room table during a session, its carbon dioxide curve for the last 24 hours on screen, the room and its presentation screens out of focus behind it.">
+  </picture>
+  <div class="hero-copy">
+    <h1>Find the room<br><span class="hl">that never clears.</span></h1>
+    <p class="lede">Every building has one. The room where an hour in feels like three, where nobody
+      can say why the afternoon session goes badly. It is not a mystery, it is a measurement, and
+      until somebody takes it the room stays broken.</p>
   </div>
+  <span class="hero-end" aria-hidden="true"></span>
 </section>
 
 <!-- ========================= THE FLOOR PLAN ======================= -->

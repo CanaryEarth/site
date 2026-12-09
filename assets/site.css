@@ -352,7 +352,7 @@ a{ color:inherit }
    screen (user, 2026-12-03); the renders have as much more table at their
    foot, so the Canary stays where it was. The header is 69px (57px below
    1024) and floats over it. */
-.hero--sun{
+.hero--sun, .hero--photo{
   --head-h:69px; --hero-foot:3.5rem;
   position:relative; isolation:isolate; overflow:hidden;
   margin-top:calc(-1 * var(--head-h)); padding:0;
@@ -360,7 +360,7 @@ a{ color:inherit }
   display:flex; align-items:center; text-align:left;
   background:#0B0B0C; color:var(--cream);
 }
-@media (max-width:1023px){ .hero--sun{ --head-h:57px } }
+@media (max-width:1023px){ .hero--sun, .hero--photo{ --head-h:57px } }
 .hero-pic,.hero-dust{ position:absolute; inset:0; width:100%; height:100%; max-width:none }
 .hero-pic{ object-fit:cover; object-position:40% 100%; z-index:-2; user-select:none; -webkit-user-drag:none }
 /* a little more dark behind the words; the dust is drawn over it */
@@ -383,14 +383,14 @@ a{ color:inherit }
 /* The redesign's headline (his pick, 2026-11-24): a medium weight at the
    redesign's size, and its canary yellow. The lede under it stays in the
    serif, which suits e-paper. */
-.hero--sun h1{
+.hero--sun h1, .hero--photo h1{
   margin-bottom:var(--s-5); color:var(--cream);
   font-weight:600; letter-spacing:-.03em; line-height:1.08;
   font-size:clamp(1.95rem, 8.2vw, 3.4rem);
 }
-.hero--sun .hl{ color:#FFD21E }
-.hero--sun .lede{ margin:0; max-width:min(27rem, 32vw); color:rgb(239 242 236 / .84) }
-.hero--sun :focus-visible{ outline-color:var(--gold) }
+.hero--sun .hl, .hero--photo .hl{ color:#FFD21E }
+.hero--sun .lede, .hero--photo .lede{ margin:0; max-width:min(27rem, 32vw); color:rgb(239 242 236 / .84) }
+.hero--sun :focus-visible, .hero--photo :focus-visible{ outline-color:var(--gold) }
 /* where the header stops floating over the hero (site.js) */
 .hero-end{ position:absolute; left:0; bottom:var(--head-h); width:1px; height:1px; pointer-events:none }
 /* Tall windows get the tall render: the words at the top, in the dark,
@@ -403,6 +403,41 @@ a{ color:inherit }
   .hero--sun .lede{ max-width:34rem }
 }
 @media (max-width:640px){ .hero--sun h1{ margin-bottom:var(--s-4) } }
+
+/* --- hero: a photograph (History, Business; user 2026-12-09: "the same structure as the homepage with a large photo
+   as the hero and then content below it"; previews/page-heroes). The sunbeam's frame, above, with one of his photos
+   (tools/build-page-heroes.py). His photos are centred on the Canary with the room above it, so the words sit at the
+   top over a shade; on Business they sit on the right, over the wall (his call), and the Canary keeps the left.
+   Phones and upright tablets get an upright picture with the Canary at its foot. --pos and --pos-tall, set on the
+   section, say where each picture is cropped from. */
+.hero--photo{ align-items:flex-start }
+.hero--photo .hero-pic{ object-position:var(--pos, 50% 100%) }
+.hero--photo::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg, rgb(8 9 10 / .55), rgb(8 9 10 / .25) 38%, rgb(8 9 10 / 0) 60%),
+             linear-gradient(90deg, rgb(8 9 10 / .55), rgb(8 9 10 / .15) 45%, rgb(8 9 10 / 0) 65%);
+}
+.hero--photo .hero-copy{ padding-block:calc(var(--head-h) + clamp(var(--s-4), 4vh, var(--s-6))) var(--s-6) }
+.hero--photo h1{ margin-bottom:var(--s-4) }
+.hero--photo .lede{ max-width:min(40rem, 52vw) }
+.hero--right::before{
+  background:linear-gradient(180deg, rgb(8 9 10 / .5), rgb(8 9 10 / .15) 35%, rgb(8 9 10 / 0) 55%),
+             linear-gradient(270deg, rgb(8 9 10 / .62), rgb(8 9 10 / .25) 40%, rgb(8 9 10 / 0) 60%);
+}
+.hero--right .hero-copy{
+  display:flex; flex-direction:column; align-items:flex-end; text-align:right;
+  padding-inline:1.25rem min(max(1.25rem, (100% - var(--wrap)) / 2), 10vw);
+}
+.hero--right .lede{ max-width:min(30rem, 36vw) }
+@media (max-aspect-ratio:1/1){
+  .hero--photo .hero-pic{ object-position:var(--pos-tall, 50% 100%) }
+  .hero--photo::before, .hero--right::before{
+    background:linear-gradient(180deg, rgb(8 9 10 / .74), rgb(8 9 10 / .45) 33%, rgb(8 9 10 / 0) 48%);
+  }
+  .hero--photo .hero-copy{ padding-inline:1.25rem; padding-block:calc(var(--head-h) + var(--s-4)) var(--s-6) }
+  .hero--right .hero-copy{ align-items:flex-start; text-align:left }
+  .hero--photo .lede{ max-width:34rem; font-size:1rem; line-height:1.55 }
+}
 
 /* Over the sunbeam the header drops its frosted ground: the room shows
    through and its words turn light. The Join button, whose usual pale
@@ -1623,7 +1658,7 @@ html:has(.fb[open]){ overflow:hidden }
   -webkit-mask:url(img/halftone-fall.png) 0 0 / 8px 42px repeat-x;
           mask:url(img/halftone-fall.png) 0 0 / 8px 42px repeat-x;
 }
-.hero--sun{
+.hero--sun, .hero--photo{
   z-index:1;
   -webkit-mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
           mask:linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 41px) no-repeat, url(img/halftone-fall.png) 0 100% / 8px 42px repeat-x;
@@ -1631,7 +1666,7 @@ html:has(.fb[open]){ overflow:hidden }
 /* The other pages open on a plain hero, which is no section and drops no dots of its own. When the section after it
    has a colour (Science, user 2026-12-05: its bands now start on the first section, "Particulate matter"), the
    hero's dots fall over that section's top from the inside, the same geometry as a section's ::after. */
-.hero:not(.hero--sun) + .section.band::before, .hero:not(.hero--sun) + .section.dark::before{
+.hero:not(.hero--sun):not(.hero--photo) + .section.band::before, .hero:not(.hero--sun):not(.hero--photo) + .section.dark::before{
   content:""; position:absolute; left:0; right:0; top:-1px; height:42px; background:var(--cream);
   pointer-events:none; z-index:1;
   -webkit-mask:url(img/halftone-fall.png) 0 0 / 8px 42px repeat-x;
@@ -1648,6 +1683,8 @@ html:has(.fb[open]){ overflow:hidden }
   padding-bottom:max(var(--s-5), calc(clamp(var(--s-6), 5vw, var(--s-8)) - 15px));
 }
 .six{ margin-top:-42px; padding-top:calc(clamp(var(--s-7), 7vw, var(--s-9)) + 42px) }
+/* the same under a photo hero: the section rises 42 px behind the picture's dots */
+.hero--photo + .section{ margin-top:-42px; padding-top:calc(clamp(var(--s-7), 7vw, var(--s-9)) + 42px) }
 
 /* --- the units under each of the six screens (user, 2026-12-03: "the available units should be present when
    scrolling between the screens"; then, after mock-ups: "lines, tight under the device, and scroll them if it

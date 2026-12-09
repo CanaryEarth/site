@@ -84,10 +84,23 @@
 
 <main id="main">
 
-<section class="hero wrap" id="top" style="padding-bottom:0">
-  <h1>It started in half a<br><span class="stroke-gold">toothpaste box.</span></h1>
-  <p class="lede">Canary was not designed in one go. It was nine prototypes over five years, each one
-    answering a question the last one raised. Here they are, in order, with the dates they were built.</p>
+<!-- The old home page's hero photo, full size (user, 2026-12-09): the three prototypes and the bird. Pictures from
+     tools/build-page-heroes.py; phones get an upright cut from its middle. -->
+<section class="hero hero--photo" id="top" style="--pos:50% 100%; --pos-tall:50% 100%">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" type="image/webp" sizes="170vw" width="1386" height="1848"
+            srcset="assets/img/hero/history-tall-1000.webp 1000w, assets/img/hero/history-tall-1386.webp 1386w">
+    <img class="hero-pic" src="assets/img/hero/history-wide-2400.webp" width="3200" height="1478" fetchpriority="high"
+         sizes="(min-aspect-ratio: 2/1) 100vw, 160vw"
+         srcset="assets/img/hero/history-wide-1600.webp 1600w, assets/img/hero/history-wide-2400.webp 2400w, assets/img/hero/history-wide-3200.webp 3200w"
+         alt="Three Canary prototypes side by side on a wooden desk, white, black and clear, reading particles, carbon dioxide and air pressure, with a cartoon canary in glasses on a screen behind them.">
+  </picture>
+  <div class="hero-copy">
+    <h1>It started in half a<br><span class="hl">toothpaste box.</span></h1>
+    <p class="lede">Canary was not designed in one go. It was nine prototypes over five years, each one
+      answering a question the last one raised. Here they are, in order, with the dates they were built.</p>
+  </div>
+  <span class="hero-end" aria-hidden="true"></span>
 </section>
 
 <section class="section">
