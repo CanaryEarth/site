@@ -430,6 +430,26 @@ a{ color:inherit }
   padding-inline:1.25rem min(max(1.25rem, (100% - var(--wrap)) / 2), 10vw);
 }
 .hero--right .lede{ max-width:min(30rem, 36vw) }
+/* Science: the words sit low, over the treetops, on a blur (user 2026-12-09, "move the text lower and give it a
+   blur"; previews/page-heroes/science-smoke-sky-words-low-blur-*), so the orange smoke above them stays clear. On a
+   laptop the blur covers only the corner behind the words, fading out upward and to the right. */
+.hero--low{ align-items:flex-end }
+.hero--low::before{
+  background:linear-gradient(180deg, rgb(8 9 10 / .5), rgb(8 9 10 / 0) 24%),
+             linear-gradient(0deg, rgb(8 9 10 / .45), rgb(8 9 10 / 0) 55%);
+}
+.hero--low .hero-copy{ padding-block:var(--head-h) calc(clamp(var(--s-7), 9vh, var(--s-9)) + var(--hero-foot)) }
+.hero--low .hero-copy::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; z-index:-1; pointer-events:none;
+  width:min(100%, calc(min(max(1.25rem, (100% - var(--wrap)) / 2), 10vw) + min(40rem, 52vw) + 12rem));
+  background:rgb(8 9 10 / .22);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  -webkit-mask:linear-gradient(90deg, #000 calc(100% - 12rem), transparent), linear-gradient(180deg, transparent, #000 calc(var(--head-h) + 1rem));
+  -webkit-mask-composite:source-in;
+          mask:linear-gradient(90deg, #000 calc(100% - 12rem), transparent), linear-gradient(180deg, transparent, #000 calc(var(--head-h) + 1rem));
+          mask-composite:intersect;
+}
+.hero--low .lede{ text-shadow:0 1px 10px rgb(8 9 10 / .55) }
 @media (max-aspect-ratio:1/1){
   .hero--photo .hero-pic{ object-position:var(--pos-tall, 50% 100%) }
   .hero--photo::before, .hero--right::before{
@@ -451,6 +471,16 @@ a{ color:inherit }
             mask:linear-gradient(#000 calc(100% - var(--s-6)), transparent);
   }
   .hero--photo .lede{ text-shadow:0 1px 10px rgb(8 9 10 / .55) }
+  .hero--low::before{
+    background:linear-gradient(180deg, rgb(8 9 10 / .5), rgb(8 9 10 / 0) 22%),
+               linear-gradient(0deg, rgb(8 9 10 / .4), rgb(8 9 10 / 0) 60%);
+  }
+  .hero--low .hero-copy{ padding-block:var(--head-h) calc(var(--s-6) + var(--hero-foot)) }
+  .hero--low .hero-copy::before{
+    width:100%;
+    -webkit-mask:linear-gradient(180deg, transparent, #000 calc(var(--head-h) + 1rem));
+            mask:linear-gradient(180deg, transparent, #000 calc(var(--head-h) + 1rem));
+  }
 }
 
 /* Over the sunbeam the header drops its frosted ground: the room shows

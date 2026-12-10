@@ -84,12 +84,25 @@
 
 <main id="main">
 
-<section class="hero wrap" id="top" style="padding-bottom:0">
-  <h1>Every reading has<br><span class="stroke-gold">a paper behind it.</span></h1>
-  <p class="lede">Particulates, carbon dioxide, ultraviolet, temperature, humidity, pressure. Each
-    one is on the screen because published research says it matters, not because the sensor was
-    easy to add. Four white papers cover the six measurements. Here is the short version of each,
-    with the full text to download.</p>
+<!-- Wildfire smoke over Toronto, July 15, 2026 (his photo), full screen like the home page; the words low over the
+     treetops on a blur (his call). Pictures from tools/build-page-heroes.py. -->
+<section class="hero hero--photo hero--low" id="top" style="--pos:50% 100%; --pos-tall:50% 100%">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" type="image/webp" sizes="170vw" width="1386" height="1848"
+            srcset="assets/img/hero/science-tall-1000.webp 1000w, assets/img/hero/science-tall-1386.webp 1386w">
+    <img class="hero-pic" src="assets/img/hero/science-wide-2400.webp" width="3200" height="1478" fetchpriority="high"
+         sizes="(min-aspect-ratio: 2/1) 100vw, 160vw"
+         srcset="assets/img/hero/science-wide-1600.webp 1600w, assets/img/hero/science-wide-2400.webp 2400w, assets/img/hero/science-wide-3200.webp 3200w"
+         alt="Treetops under an orange sky thick with wildfire smoke, Toronto, July 2026.">
+  </picture>
+  <div class="hero-copy">
+    <h1>Every reading has<br><span class="hl">a paper behind it.</span></h1>
+    <p class="lede">Particulates, carbon dioxide, ultraviolet, temperature, humidity, pressure. Each
+      one is on the screen because published research says it matters, not because the sensor was
+      easy to add. Four white papers cover the six measurements. Here is the short version of each,
+      with the full text to download.</p>
+  </div>
+  <span class="hero-end" aria-hidden="true"></span>
 </section>
 
 <!-- ===================== PARTICULATE MATTER ====================== -->
