@@ -2,6 +2,9 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* iOS Safari applies :active (the buttons' pressed look) only when the page listens for touches. */
+  document.addEventListener("touchstart", function(){}, { passive:true });
+
   /* ---------- year ---------- */
   var yearEl = document.getElementById("year");
   if(yearEl){ yearEl.textContent = new Date().getFullYear(); }

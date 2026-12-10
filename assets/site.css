@@ -153,11 +153,16 @@ a{ color:inherit }
              box-shadow var(--dur) var(--ease);
   touch-action:manipulation;
 }
-.btn:hover{ background:var(--gold-deep); transform:translateY(-1px); box-shadow:var(--shadow-md) }
-.btn:active{ transform:translateY(0) scale(.985) }
+/* Hover styles only where a pointer can hover: a phone keeps :hover on the last thing tapped, so a tapped button
+   stayed lit (user, 2026-12-09: "On mobile they stay pressed"). */
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{ background:var(--gold-deep); transform:translateY(-1px); box-shadow:var(--shadow-md) }
+}
+.btn:active{ transform:translateY(0) scale(.97); transition-duration:60ms }
 .btn[disabled]{ opacity:.5; cursor:not-allowed; transform:none; box-shadow:none }
 .btn--ghost{ --btn-bg:transparent; --btn-fg:var(--ink); --btn-bd:var(--ink) }
-.btn--ghost:hover{ background:var(--ink); color:var(--cream); border-color:var(--ink) }
+@media (hover:hover) and (pointer:fine){ .btn--ghost:hover{ background:var(--ink); color:var(--cream); border-color:var(--ink) } }
+.btn--ghost:active{ background:var(--ink); color:var(--cream); border-color:var(--ink) }
 .dark .btn--ghost{ --btn-fg:var(--cream); --btn-bd:#6E7478 }
 .dark .btn--ghost:hover{ background:var(--cream); color:var(--ink); border-color:var(--cream) }
 .btn .ico{ width:1.05em; height:1.05em; flex:none }
@@ -753,9 +758,17 @@ a{ color:inherit }
   background:transparent; color:var(--ink);
   display:inline-flex; align-items:center; justify-content:center;
   transition:background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease),
-             opacity var(--dur) var(--ease);
+             opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  touch-action:manipulation;
 }
-.carousel-nav button:hover:not([disabled]){ background:var(--ink); border-color:var(--ink); color:var(--cream) }
+/* Dark on hover only where there is a mouse (a phone kept the last tapped arrow dark); every device sees the press:
+   dark and a little smaller while held, springing back on release (user, 2026-12-09: no sign of a press on desktop). */
+@media (hover:hover) and (pointer:fine){
+  .carousel-nav button:hover:not([disabled]){ background:var(--ink); border-color:var(--ink); color:var(--cream) }
+}
+.carousel-nav button:active:not([disabled]){
+  background:var(--ink); border-color:var(--ink); color:var(--cream); transform:scale(.9); transition-duration:60ms;
+}
 .carousel-nav button[disabled]{ opacity:.3; cursor:not-allowed }
 .rail{
   display:flex; gap:var(--s-4); overflow-x:auto;
@@ -1652,9 +1665,13 @@ html:has(.fb[open]){ overflow:hidden }
   border:2px solid; border-color:var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
   background:transparent; color:var(--ink);
   display:inline-flex; align-items:center; justify-content:center;
-  transition:background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+             transform var(--dur) var(--ease);
+  touch-action:manipulation;
 }
-.flow-btn:hover{ background:var(--ink); border-color:var(--ink); color:var(--cream) }
+/* as .carousel-nav button: hover only with a mouse, the press on every device */
+@media (hover:hover) and (pointer:fine){ .flow-btn:hover{ background:var(--ink); border-color:var(--ink); color:var(--cream) } }
+.flow-btn:active{ background:var(--ink); border-color:var(--ink); color:var(--cream); transform:scale(.9); transition-duration:60ms }
 /* pause/play is a button like the arrows, so it looks like them (his call, 26 November); only a little apart */
 .flow-btn--soft{ margin-left:var(--s-2) }
 .flow-dots{ display:flex; align-items:center }
